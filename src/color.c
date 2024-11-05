@@ -38,6 +38,31 @@ const char* color_start(enum color_t c){
 const char* color_stop(){
   return  "\x1b[0m" ;
 }
+const char* color_to_string(enum color_t c){
+   case 0 :
+    return  "BLACK" ;
+  case 1 :
+    return "WHITE" ;
+  case 2:
+    return "ORANGE" ;
+  case 3:
+    return "PINK" ;
+  case 4:
+    return "VIOLET" ;
+  case 5:
+    return "YELLOW" ;
+  case 6:
+    return "BLUE" ;
+  case 7:
+    return "BROWN" ;
+  case 8:
+    return "GREEN" ;
+  case 9 :
+    return "RED" ;
+  case 10:
+    return "SHINY" ;
+
+  
 int main (int argc ,char* argv){
   printf("%s azul %s normal \n ",color_start(GREEN),color_stop()) ;
   return 0;
