@@ -20,8 +20,19 @@ const char* color_start(enum color_t c){
     return  "\x1b[30m" ;
   case 1 :
     return "\x1b[37m" ;
-  case 8 :
+  case 2:
+    return 
+  case 3:
+  case 4:
+  case 5:
+  case 6:
+  case 7:
+  case 8:
     return "\x1b[32m" ;
+  case 9 :
+  case 10:
+  case 11:
+    return  ;
 }
 }
 const char* color_stop(){
