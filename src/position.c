@@ -33,6 +33,7 @@ unsigned int position_y(const struct position_t* p) {
 int main() {
     struct position_t* pos = make_position(2, 4);
     printf("Position: (%u, %u)\n", position_x(pos), position_y(pos));
+    printf("%p \n", make_position(2,4));
 
     struct position_t* invalid_pos = make_invalid_position();
     printf("Invalid Position: (%u, %u)\n", position_x(invalid_pos), position_y(invalid_pos));
