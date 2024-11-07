@@ -1,11 +1,17 @@
 #include <stdio.h>
 #include "position.h"
+
 struct position_t {
-  int x ;
-  int y ;
+  unsigned int x ;
+  unsigned int y ;
 };
+
+/*
+void init_positions(unsigned int seed)
+*/
+
 struct position_t* make_position(unsigned int x, unsigned int y){
-  static struct position_t p;
+  struct position_t p;
   p.x = x;
   p.y = y;
   return &p ;
@@ -28,6 +34,9 @@ unsigned int position_y(const struct position_t* p) {
   if ( p != NULL )
     return p->y ;
   return 0;
+}
+
+void position_to_string(const struct position_t* p, char* buf) {
 }
 
 int main() {
