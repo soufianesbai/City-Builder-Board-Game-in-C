@@ -11,9 +11,9 @@ void init_positions(unsigned int seed){
 }
 
 struct position_t* make_position(unsigned int x, unsigned int y){
-  struct position_t p;
-  p.x = x;
-  p.y = y;
+  struct position_t* p = malloc(sizeof(struct position_t));
+  p->x = x;
+  p->y = y;
   return &p ;
 }
 
