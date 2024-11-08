@@ -6,9 +6,7 @@ struct position_t {
   unsigned int y ;
 };
 
-/*
 void init_positions(unsigned int seed)
-*/
 
 struct position_t* make_position(unsigned int x, unsigned int y){
   struct position_t p;
@@ -37,6 +35,7 @@ unsigned int position_y(const struct position_t* p) {
 }
 
 void position_to_string(const struct position_t* p, char* buf) {
+  sprintf(buf, "(%u, %u)", p->x, p->y);
 }
 
 int main() {
