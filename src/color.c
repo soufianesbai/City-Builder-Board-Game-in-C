@@ -24,7 +24,7 @@ const char* color_stop(){
 
 const char* color_to_string(enum color_t c){
   switch(c){
-  case BLACK : return "BLack" ;
+  case BLACK : return "Black" ;
   case WHITE : return "White" ;
   case ORANGE : return "Orange" ;
   case PINK : return "Pink" ;
