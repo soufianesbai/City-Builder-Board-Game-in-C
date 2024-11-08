@@ -6,9 +6,11 @@ struct position_t {
   unsigned int y ;
 };
 
-/*
-void init_positions(unsigned int seed)
-*/
+
+void init_positions(unsigned int seed){
+  
+  
+
 
 struct position_t* make_position(unsigned int x, unsigned int y){
   struct position_t p;
