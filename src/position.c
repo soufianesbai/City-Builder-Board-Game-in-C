@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "position.h"
 
 struct position_t {
@@ -11,42 +12,62 @@ void init_positions(unsigned int seed){
 }
 
 struct position_t* make_position(unsigned int x, unsigned int y){
-  struct position_t* p = malloc(sizeof(struct position_t));
-  p->x = x;
-  p->y = y;
-  return &p ;
+  struct position_t* p = (struct position_t*)malloc(sizeof(struct position_t));
+  if (p != NULL) {
+    p->x = x;
+    p->y = y;
+  }
+  return p ;
 }
 
 struct position_t* make_invalid_position(){
-  static struct position_t invalid_position;
-  invalid_position.x = MAX_X;
-  invalid_position.y = MAX_Y;
-  return &invalid_position ;
+  struct position_t* pos = (struct position_t*)malloc(sizeof(struct position_t));
+  if (pos != NULL) {
+    int x, y;
+    do {
+      x = rand() % 10;
+      y = rand() % 10;
+    }
+    while (x < MAX_X || y < MAX_Y) {
+      pos->x = x;
+      pos->y = y;
+    }
+    return pos;
+  }
 }
 
 unsigned int position_x(const struct position_t* p) {
   if ( p != NULL )
-    return p->x ;
+    return (unsigned int)(p->x) ;
   return 0;
 }
 
 unsigned int position_y(const struct position_t* p) {
-  if ( p != NULL )
-    return p->y ;
+  if ( p != NULL ) 
+    return (unsigned int)(p->y) ;
   return 0;
 }
 
 void position_to_string(const struct position_t* p, char* buf) {
-  sprintf(buf, "(%u, %u)", p->x, p->y);
+  if (p != NULL && buf != NULL) {
+    snprintf(buf, MAX_POS_STR-1, "(%u, %u)", p->x, p->y);
+  }
 }
 
-int main() {
-    struct position_t* pos = make_position(2, 4);
-    printf("Position: (%u, %u)\n", position_x(pos), position_y(pos));
-    printf("%p \n", make_position(2,4));
-
-    struct position_t* invalid_pos = make_invalid_position();
-    printf("Invalid Position: (%u, %u)\n", position_x(invalid_pos), position_y(invalid_pos));
-
-    return 0;
+int is_valid_position(const struct position_t* p){
+    return p != NULL && p->x < MAX_X && p->y < MAX_Y;
 }
+
+void list_neighbors(const struct position_t* p, struct position_t** ns) {
+    ns[0] = make_position(p->x + 1, p->y);   
+    ns[1] = make_position(p->x - 1, p->y);    
+    ns[2] = make_position(p->x, p->y + 1);   
+    ns[3] = make_position(p->x, p->y - 1);   
+    ns[4] = make_position(p->x + 1, p->y + 1); 
+    ns[5] = make_position(p->x - 1, p->y - 1); 
+    ns[6] = make_position(p->x - 1, p->y + 1);
+    ns[7] = make_position(p->x + 1, p->y - 1); 
+}
+
+  
+
