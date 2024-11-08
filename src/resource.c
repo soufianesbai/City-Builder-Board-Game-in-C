@@ -53,23 +53,24 @@ const char* resource_color_stop(){
   return "\x1b[0m";
 
 int resource_le_than(unsigned int r1[NUM_RESOURCES],unsigned int r2[NUM_RESOURCES]){
-  for(int i=0;i<=NUM_RESOURCES;++i){
-    if (r2[i]>r1[i])
-      return 0;
+  for(int i = 0; i < NUM_RESOURCES; i++) {
+    if (r1[i] > r2[i]) return 1;
   }
-  return 1;
+  return 0;
 }
+ 
 void resource_add(unsigned int r1[NUM_RESOURCES],unsigned int r2[NUM_RESOURCES],unsigned int res[NUM_RESOURCES]){
-  for(int i=0;i<=NUM_RESOURCES;++i){
-    res[i]=r1[i]+r2[i] ;
+  for(int i = 0; i < NUM_RESOURCES; i++){
+    res[i] =r1[i] + r2[i] ;
   }
 }
+ 
 void resource_sub(unsigned int r1[NUM_RESOURCES],
                   unsigned int r2[NUM_RESOURCES],
                   unsigned int res[NUM_RESOURCES]){
-  while(resource_le_than(r2, r1)){
-      for(int i=0;i<=NUM_RESOURCES;++i){
-          res[i]=r1[i]-r2[i] ;
+  while (resource_le_than(r1, r2)){
+      for(int i = 0; i < NUM_RESOURCES; i++){
+          res[i] = r1[i] - r2[i] ;
       }
   }
 }
