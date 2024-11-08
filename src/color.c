@@ -39,9 +39,3 @@ const char* color_to_string(enum color_t c){
   }
 }
 
-/*
-int main (int argc ,char* argv[]){
-  printf("%s azul %s normal \n ",color_start(9),color_stop()) ;
-  return 0;
-}
-*/

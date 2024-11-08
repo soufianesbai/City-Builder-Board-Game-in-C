@@ -12,7 +12,7 @@ const char* resource_to_string(enum resource_t r){
   case GOLD : return "GOLD" ;
   case RUBY : return "RUBY" ;
   case SILVER : return "SILVER" ;
-  case SAPHIRE : return "SAPHIRE" ;
+  case SAPPHIRE : return "SAPHIRE" ;
   case EMERALD : return "EMERALD" ;
   default: return "Unknown"; 
   }
@@ -28,7 +28,7 @@ const char* resource_to_short_string(enum resource_t r){
   case GOLD : return "G" ;
   case RUBY : return "R" ;
   case SILVER : return "SI" ;
-  case SAPHIRE : return "SA" ;
+  case SAPPHIRE : return "SA" ;
   case EMERALD : return "E" ;
   default: return "Unknown";
     }
@@ -43,7 +43,7 @@ const char* resource_color_start(enum resource_t r){
   case GOLD: return "\x1b[33m";         // Jaune doré pour l'or
   case RUBY: return "\x1b[31m";         // Rouge pour le rubis
   case SILVER: return "\x1b[37m";       // Gris clair pour l'argent
-  case SAPHIRE: return "\x1b[36m";      // Bleu clair pour le saphir
+  case SAPPHIRE: return "\x1b[36m";      // Bleu clair pour le saphir
   case EMERALD: return "\x1b[32m";      // Vert clair pour l'émeraude
   default: return "\x1b[0m";            // Réinitialiser la couleur pour une valeur inconnue
   }
@@ -51,6 +51,7 @@ const char* resource_color_start(enum resource_t r){
 
 const char* resource_color_stop(){
   return "\x1b[0m";
+}
 
 int resource_le_than(unsigned int r1[NUM_RESOURCES],unsigned int r2[NUM_RESOURCES]){
   for(int i = 0; i < NUM_RESOURCES; i++) {
@@ -74,6 +75,8 @@ void resource_sub(unsigned int r1[NUM_RESOURCES],
       }
   }
 }
+
+
 
   
 			    

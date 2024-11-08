@@ -28,12 +28,12 @@ struct position_t* make_invalid_position(){
       x = rand() % 10;
       y = rand() % 10;
     }
-    while (x < MAX_X || y < MAX_Y) {
-      pos->x = x;
-      pos->y = y;
-    }
+    while (x < MAX_X || y < MAX_Y);
+    pos->x = x;
+    pos->y = y;
     return pos;
   }
+  return NULL;
 }
 
 unsigned int position_x(const struct position_t* p) {
