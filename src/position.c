@@ -55,7 +55,7 @@ void position_to_string(const struct position_t* p, char* buf) {
 }
 
 int is_valid_position(const struct position_t* p){
-    return p != NULL && p->x < MAX_X && p->y < MAX_Y;
+  return (p != NULL && p->x < MAX_X && p->y < MAX_Y);
 }
 
 void list_neighbors(const struct position_t* p, struct position_t** ns) {
@@ -66,7 +66,14 @@ void list_neighbors(const struct position_t* p, struct position_t** ns) {
     ns[4] = make_position(p->x + 1, p->y + 1); 
     ns[5] = make_position(p->x - 1, p->y - 1); 
     ns[6] = make_position(p->x - 1, p->y + 1);
-    ns[7] = make_position(p->x + 1, p->y - 1); 
+    ns[7] = make_position(p->x + 1, p->y - 1);
+    
+    for (int i = 0; i < MAX_NEIGHBORS; i++) {
+      if (ns[i] != NULL && !is_valid_position(ns[i])) {
+	free(ns[i]);
+	ns[i] = NULL;
+      }
+    }
 }
 
   
