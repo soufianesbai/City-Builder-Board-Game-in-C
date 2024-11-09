@@ -1,0 +1,34 @@
+#ifndef BUILDING_H
+#define BUILDING_H
+
+#include "resource.h"
+#include "position.h"
+
+#define MAX_BUILDING_NAME 50  
+
+struct building_t {
+    char name[MAX_BUILDING_NAME];        // Nom du bâtiment (tableau de taille fixe)
+    unsigned int value[NUM_RESOURCES];   // Valeur en ressources pour construire
+    unsigned int earns[NUM_RESOURCES];   // Ressources générées par le bâtiment
+    unsigned int costs[NUM_RESOURCES];   // Coûts de construction en ressources
+    unsigned int supplies[NUM_RESOURCES]; // Quantité de ressources dans le bâtiment
+    struct position_t position;          // Position du bâtiment
+};
+
+// Fonction pour créer un bâtiment avec les informations données
+void initialize_building(struct building_t* building, 
+                         const char* name, 
+                         unsigned int value[NUM_RESOURCES], 
+                         unsigned int earns[NUM_RESOURCES], 
+                         unsigned int costs[NUM_RESOURCES], 
+                         unsigned int supplies[NUM_RESOURCES]);
+
+// Fonction pour construire un bâtiment si les ressources sont suffisantes
+int build_building(struct building_t* building, 
+                   struct player_t* player, 
+                   struct position_t* position);
+
+// Fonction pour afficher les informations d'un bâtiment
+void print_building_info(const struct building_t* building);
+
+#endif // BUILDING_H

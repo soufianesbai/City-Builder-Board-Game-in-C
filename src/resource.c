@@ -69,9 +69,8 @@ void resource_add(unsigned int r1[NUM_RESOURCES],unsigned int r2[NUM_RESOURCES],
 void resource_sub(unsigned int r1[NUM_RESOURCES],
                   unsigned int r2[NUM_RESOURCES],
                   unsigned int res[NUM_RESOURCES]){
-  while (resource_le_than(r1, r2)){
-      for(int i = 0; i < NUM_RESOURCES; i++){
-          res[i] = r1[i] - r2[i] ;
+  for (int i = 0; i < NUM_RESOURCES; i++) {
+    res[i] = (r1[i] >= r2[i]) ? r1[i] - r2[i] : 0;
       }
   }
 }
