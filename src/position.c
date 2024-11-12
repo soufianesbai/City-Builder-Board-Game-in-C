@@ -8,8 +8,7 @@ struct position_t random_positions[MAX_POSITIONS];
 // Fonction pour initialiser les positions avec des valeurs aléatoires
 // `seed` est utilisé pour initialiser le générateur de nombres aléatoires
 void init_positions(struct position_t random_positions[], unsigned int seed) {
-  srand(seed); // Initialisation du générateur de nombres aléatoires
-  // Remplir le tableau de positions aléatoires
+
   for (int i = 0; i < MAX_POSITIONS; i++) {
     random_positions[i].x = rand() % MAX_X; // Génère une abscisse aléatoire
     random_positions[i].y = rand() % MAX_Y; // Génère une ordonnée aléatoire
@@ -91,9 +90,17 @@ void list_neighbors(const struct position_t* p, struct position_t** ns) {
   int count = 0;  // Compteur pour les voisins valides
   // Vérifie chaque voisin potentiel et ajoute ceux qui sont valides
   for (int i = 0; i < MAX_NEIGHBORS; i++) {
+
     if (neighbors[i] != NULL && is_valid_position(neighbors[i])) {  // Si voisin valide
       ns[count] = neighbors[i];  // Ajoute le voisin dans le tableau `ns`
       count++;  // Incrémente le compteur
+
+
+    if (is_valid_position(&neighbors[i])) {
+      ns[count] = neighbors[i];
+      count++;
+>
     }
+  }
   }
 }
