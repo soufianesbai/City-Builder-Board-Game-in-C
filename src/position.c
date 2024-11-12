@@ -94,13 +94,10 @@ void list_neighbors(const struct position_t* p, struct position_t** ns) {
     if (neighbors[i] != NULL && is_valid_position(neighbors[i])) {  // Si voisin valide
       ns[count] = neighbors[i];  // Ajoute le voisin dans le tableau `ns`
       count++;  // Incrémente le compteur
-
-
-    if (is_valid_position(&neighbors[i])) {
-      ns[count] = neighbors[i];
-      count++;
->
+      if (is_valid_position(&neighbors[i])) {
+	ns[count] = neighbors[i];
+	count++;
+      }
     }
-  }
   }
 }
