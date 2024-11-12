@@ -104,5 +104,12 @@ void list_neighbors(const struct position_t* p, struct position_t* ns) {
   }
 }
 
+<<<<<<< HEAD
+=======
+
+    
+
+
+>>>>>>> d87610e (	modifié :         position)
   
 
