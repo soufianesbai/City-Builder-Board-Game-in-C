@@ -66,20 +66,13 @@ int is_valid_position(const struct position_t* p){
 }
 
 void list_neighbors(const struct position_t* p, struct position_t** ns) {
-    ns[0] = make_position(p->x + 1, p->y);   
-    ns[1] = make_position(p->x - 1, p->y);    
-    ns[2] = make_position(p->x, p->y + 1);   
-    ns[3] = make_position(p->x, p->y - 1);   
-    ns[4] = make_position(p->x + 1, p->y + 1); 
-    ns[5] = make_position(p->x - 1, p->y - 1); 
-    ns[6] = make_position(p->x - 1, p->y + 1);
-    ns[7] = make_position(p->x + 1, p->y - 1);
+  
+  struct position a[]={make_position(p->x + 1, p->y),make_position(p->x - 1, p->y),make_position(p->x, p->y + 1),make_position(p->x, p->y - 1),make_position(p->x + 1, p->y + 1), make_position(p->x - 1, p->y - 1), make_position(p->x - 1, p->y + 1),make_position(p->x + 1, p->y - 1)};
     
     for (int i = 0; i < MAX_NEIGHBORS; i++) {
-      if (ns[i] != NULL && !is_valid_position(ns[i])) {
-	free(ns[i]);
-	ns[i] = NULL;
-      }
+      if (is_valid_position(a[i])) {
+	ns[i]=a[i];
+	}
     }
 }
 
