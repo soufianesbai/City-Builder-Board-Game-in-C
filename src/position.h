@@ -25,11 +25,14 @@
 /** Abstract struct representing a position. A position is identified
     by its two coordinates in the plane, the abscissa in [0, MAX_X[
     and the ordinate in [0, MAX_Y[ */
-struct position_t;
+struct position_t {
+  unsigned int x ;
+  unsigned int y ;
+};
 
 /** Initializes the positions depending on an integer `seed`.
     Can be called multiple times. Can also do nothing. */
-void init_positions(unsigned int seed);
+void init_positions(struct position_t random_positions[], unsigned int seed);
 
 /** Creates a position in the board and returns its address.
     May return an invalid position. */
