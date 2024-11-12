@@ -90,26 +90,21 @@ void list_neighbors(const struct position_t* p, struct position_t* ns) {
   int count = 0;  // Compteur pour les voisins valides
   // Vérifie chaque voisin potentiel et ajoute ceux qui sont valides
   for (int i = 0; i < MAX_NEIGHBORS; i++) {
-<<<<<<< HEAD
+
     if (neighbors[i] != NULL && is_valid_position(neighbors[i])) {  // Si voisin valide
       ns[count] = *neighbors[i];  // Ajoute le voisin dans le tableau `ns`
       count++;  // Incrémente le compteur
-=======
+
 
     if (is_valid_position(&neighbors[i])) {
       ns[count] = neighbors[i];
       count++;
->>>>>>> b7e5200 (	modifié :         position.c)
+>
     }
+  }
   }
 }
 
-<<<<<<< HEAD
-=======
-
-    
 
 
->>>>>>> d87610e (	modifié :         position)
-  
 
