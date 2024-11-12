@@ -18,26 +18,25 @@ struct player_t* create_player(char* name, unsigned int resources[NUM_RESOURCES]
   }
 }
 
-// Fonction pour ajpouter un bâtiment au joueur
 int add_building(struct player_t* player, struct building_t* building) {
-  for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++) {
-    if (player->buildings[i] == NULL) {
-      player->buildings[i] = building; // Ajout d'un bâtiment
-      return 1; // Succès
+    for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++) {
+        if (player->buildings[i].name[0] == '\0') { // Vérifier si le bâtiment est vide (non initialisé)
+            player->buildings[i] = *building; // Copier les données du bâtiment dans l'élément
+            return 1; // Succès
+        }
     }
-  }
-  return 0; // Echec, pas d'espace pour un nouveau bâtiment
+    return 0; // Echec, pas d'espace pour un nouveau bâtiment
 }
 
-// Fonction pour ajouter  un employé au joueur
-int add_worker(struct player_t* player, struct worker_t* worker ) {
-  for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++) {
-    if (player->workers[i] == NULL) {
-      player->workers[i] = worker; // Ajout du travailleur
-      return 1; // Succès
+
+int add_worker(struct player_t* player, struct worker_t* worker) {
+    for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++) {
+        if (player->workers[i].name[0] == '\0') { // Vérifier si le travailleur est vide (non initialisé)
+            player->workers[i] = *worker; // Copier les données du travailleur dans l'élément
+            return 1; // Succès
+        }
     }
-  }
-  return 0; // Echec, pas d'espace pour un nouveau travailleur
+    return 0; // Echec, pas d'espace pour un nouveau travailleur
 }
 
 // Fonction pour mettre à jour les ressources d'un joueur

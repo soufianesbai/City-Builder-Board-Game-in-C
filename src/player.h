@@ -12,8 +12,8 @@
 struct player_t {
     char* name;
     unsigned int resources[NUM_RESOURCES];
-    struct worker_t* workers[MAX_WORKERS_PER_PLAYER];
-    struct building_t* buildings[MAX_BUILDINGS_PER_PLAYER];
+    struct worker_t workers[MAX_WORKERS_PER_PLAYER];
+  struct building_t buildings[MAX_BUILDINGS_PER_PLAYER];
 };
 
 // Fonction pour créer un joueur

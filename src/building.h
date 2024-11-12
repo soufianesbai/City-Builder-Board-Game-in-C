@@ -4,6 +4,8 @@
 #include "resource.h"
 #include "position.h"
 
+struct player_t;
+
 #define MAX_BUILDING_NAME 50  
 
 struct building_t {
