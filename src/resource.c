@@ -2,7 +2,7 @@
 #include "color.h"
 #include<stdio.h>
 
-const char* resource_to_string(enum resource_t r){
+const char* resource_to_string(enum resource_t r) {
   switch(r){
   case NOTHING : return "NOTHING" ;
   case CORN : return "CORN" ;
@@ -18,7 +18,7 @@ const char* resource_to_string(enum resource_t r){
   }
 }
 
-const char* resource_to_short_string(enum resource_t r){
+const char* resource_to_short_string(enum resource_t r) {
   switch(r){
   case NOTHING : return "N" ;
   case CORN : return "C" ;
@@ -33,7 +33,7 @@ const char* resource_to_short_string(enum resource_t r){
   default: return "Unknown";
     }
 }
-const char* resource_color_start(enum resource_t r){
+const char* resource_color_start(enum resource_t r) {
   switch (r) {
   case NOTHING: return "\x1b[0m";       // Réinitialiser la couleur
   case CORN: return "\x1b[33m";         // Jaune pour le maïs
@@ -49,19 +49,19 @@ const char* resource_color_start(enum resource_t r){
   }
 }
 
-const char* resource_color_stop(){
+const char* resource_color_stop() {
   return "\x1b[0m";
 }
 
 int resource_le_than(unsigned int r1[NUM_RESOURCES],unsigned int r2[NUM_RESOURCES]){
-  for(int i = 0; i < NUM_RESOURCES; i++) {
+  for (int i = 0; i < NUM_RESOURCES; i++) {
     if (r1[i] > r2[i]) return 1;
   }
   return 0;
 }
  
 void resource_add(unsigned int r1[NUM_RESOURCES],unsigned int r2[NUM_RESOURCES],unsigned int res[NUM_RESOURCES]){
-  for(int i = 0; i < NUM_RESOURCES; i++){
+  for(int i = 0; i < NUM_RESOURCES; i++) {
     res[i] =r1[i] + r2[i] ;
   }
 }
@@ -71,7 +71,6 @@ void resource_sub(unsigned int r1[NUM_RESOURCES],
                   unsigned int res[NUM_RESOURCES]){
   for (int i = 0; i < NUM_RESOURCES; i++) {
     res[i] = (r1[i] >= r2[i]) ? r1[i] - r2[i] : 0;
-      }
   }
 }
 

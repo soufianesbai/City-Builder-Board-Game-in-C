@@ -29,7 +29,7 @@ int add_building(struct player_t* player, struct building_t* building) {
   return 0; // Echec, pas d'espace pour un nouveau bâtiment
 }
 
-// Fonction pour ajouter  un travailleur au joueur
+// Fonction pour ajouter  un employé au joueur
 int add_worker(struct player_t* player, struct worker_t* worker ) {
   for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++) {
     if (player->workers[i].name == NULL) {
