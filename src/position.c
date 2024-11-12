@@ -7,12 +7,19 @@ struct position_t {
   unsigned int y ;
 };
 
-void init_positions(unsigned int seed){
-  srand(seed);
+static struct position_t positions[NUM_POSITIONS];
+
+void init_positions(unsigned int seed) {
+    srand(seed);
+
+    for (int i = 0; i < NUM_POSITIONS; i++) {
+        positions[i].x = rand() % MAX_X;  
+        positions[i].y = rand() % MAX_Y;  
+    }
 }
 
 struct position_t* make_position(unsigned int x, unsigned int y){
-  struct position_t* p = (struct position_t*)malloc(sizeof(struct position_t));
+  struct position_t p 
   if (p != NULL) {
     p->x = x;
     p->y = y;
@@ -21,17 +28,17 @@ struct position_t* make_position(unsigned int x, unsigned int y){
 }
 
 struct position_t* make_invalid_position(){
-  struct position_t* pos = (struct position_t*)malloc(sizeof(struct position_t));
-  if (pos != NULL) {
+  struct position_t p;
+  if (p != NULL) {
     int x, y;
     do {
       x = rand() % 10;
       y = rand() % 10;
     }
     while (x < MAX_X || y < MAX_Y);
-    pos->x = x;
-    pos->y = y;
-    return pos;
+    p->x = x;
+    p->y = y;
+    return p;
   }
   return NULL;
 }

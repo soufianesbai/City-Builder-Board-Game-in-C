@@ -8,14 +8,13 @@
 
 // Fonction pour créer un batiment
 void initialize_building(struct building_t* building, 
-                         const char* name, 
+                         char* name, 
                          unsigned int value[NUM_RESOURCES], 
                          unsigned int earns[NUM_RESOURCES], 
                          unsigned int costs[NUM_RESOURCES], 
                          unsigned int supplies[NUM_RESOURCES],
-			 struct position_t position) {
-  strncpy(building->name, name, MAX_BUILDING_NAME - 1);
-  building->name[MAX_BUILDING_NAME - 1] = '\0';
+			 struct position_t* position) {
+  building->name = name;
 
   for (int i = 0; i < NUM_RESOURCES; i++) {
     building->value[i] = value[i];
@@ -30,16 +29,24 @@ void initialize_building(struct building_t* building,
 int build_building(struct building_t* building, 
                    struct player_t* player, 
                    struct position_t* position) {
-  if (player_had_enough_ressources(player, buillding->costs)) {
-    unsigned int new_resources[NUM_RESOURCES];
-    resource_sub(player->resources, building->costs, new_resources);
-    
-    for (int i = 0; i < NEW_RESOURCES; i++) {
-      player->resources[i] = new_resources[i];
-    }
+  // Vérifie si le joueur a assez de ressources pour construire le bâtiment
+  if (!player_can_afford(player, building->costs)) {
+    printf("Ressources insuffisantes pour construire '%s'.\n", building->name);
+    return 0; // Échec de la construction
+  }
+  unsigned int new_resources[NUM_RESOURCES];
+  resource_sub(player->resources, building->costs, new_resources);
 
+  for (int i = 0; i < NUM_RESOURCES; i++) {
+    player->resources[i] = new_resources[i];
+  }
+  
+  building->position = *position;
 
-    for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++) {
+  printf("Le bâtiment '%s' a été construit à la position (%u, %u).\n",
+	 building->name, position->x, position->y);
+  return 1; // Construction réussie
+}
 
 
 // Fonction pour afficher les informations d'un bâtiment
