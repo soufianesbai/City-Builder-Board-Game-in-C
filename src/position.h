@@ -65,6 +65,6 @@ int is_valid_position(const struct position_t* p);
     corresponding to the effective neighbors of `p`. If the array
     contains n < MAX_NEIGHBORS valid positions, then the element at
     position `n` is invalid (with regards to `is_valid_position`) */
-void list_neighbors(const struct position_t* p, struct position_t* ns);
+void list_neighbors(const struct position_t* p, struct position_t** ns);
 
 #endif // __POSITION_H__

@@ -75,7 +75,7 @@ int is_valid_position(const struct position_t* p) {
 
 // Fonction pour lister les voisins valides d'une position
 // Remplie le tableau `ns` avec jusqu'à `MAX_NEIGHBORS` voisins de `p`
-void list_neighbors(const struct position_t* p, struct position_t* ns) {
+void list_neighbors(const struct position_t* p, struct position_t** ns) {
   // Tableau des voisins potentiels (coordonnées adjacentes)
   struct position_t* neighbors[] = {
     make_position(p->x + 1, p->y),  // Voisin à droite
@@ -92,10 +92,8 @@ void list_neighbors(const struct position_t* p, struct position_t* ns) {
   // Vérifie chaque voisin potentiel et ajoute ceux qui sont valides
   for (int i = 0; i < MAX_NEIGHBORS; i++) {
     if (neighbors[i] != NULL && is_valid_position(neighbors[i])) {  // Si voisin valide
-      ns[count] = *neighbors[i];  // Ajoute le voisin dans le tableau `ns`
+      ns[count] = neighbors[i];  // Ajoute le voisin dans le tableau `ns`
       count++;  // Incrémente le compteur
     }
   }
 }
-  
-

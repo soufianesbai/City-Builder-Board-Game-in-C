@@ -1,28 +1,28 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 #include "player.h"
 
 // Fonction pour créer un joueur
 struct player_t* create_player(char* name, unsigned int resources[NUM_RESOURCES]) {
-  player->name = name;
+  struct player_t player; // Déclaration d'un joueur local
+  player.name = name;
   for (int i = 0; i < NUM_RESOURCES; i++) {
-    player->resources[i] = resources[i];
+    player.resources[i] = resources[i];
   }
   for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++) {
-    player->workers[i] = (struct worker_t){0}; // Initialisation des travailleurs à 0
+    player.workers[i] = (struct worker_t){0}; // Initialisation des employés à 0
   }
   for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++) {
-    player->buildings[i] = (struct building_t){0};
+    player.buildings[i] = (struct building_t){0}; // Initialisation des bâtiments à 0
   }
 }
 
 // Fonction pour ajpouter un bâtiment au joueur
 int add_building(struct player_t* player, struct building_t* building) {
   for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++) {
-    if (player->buildings[i].name == NULL) {
-      player->buildings[i] = *building; // Ajout d'un bâtiment
+    if (player->buildings[i] == NULL) {
+      player->buildings[i] = building; // Ajout d'un bâtiment
       return 1; // Succès
     }
   }
@@ -32,8 +32,8 @@ int add_building(struct player_t* player, struct building_t* building) {
 // Fonction pour ajouter  un employé au joueur
 int add_worker(struct player_t* player, struct worker_t* worker ) {
   for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++) {
-    if (player->workers[i].name == NULL) {
-      player->workers[i] = *worker; // Ajout du travailleur
+    if (player->workers[i] == NULL) {
+      player->workers[i] = worker; // Ajout du travailleur
       return 1; // Succès
     }
   }
