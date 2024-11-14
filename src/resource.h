@@ -17,6 +17,14 @@
   #define NUM_RESOURCES 10
 #endif
 
+
+// Définitions des ressources pour les batiments de base 
+#define WOOD(x)    ((unsigned int[]){x, 0, 0, 0})
+#define GOLD(x)    ((unsigned int[]){0, x, 0, 0})
+#define CORN(x)    ((unsigned int[]){0, 0, x, 0})
+#define STONE(x)   ((unsigned int[]){0, 0, 0, x})
+#define FISH(x)    ((unsigned int[]){0, 0, 0, 0, x})
+
 /** Enumeration defining the possible resources in the world */
 enum resource_t {
   NOTHING       = 0,

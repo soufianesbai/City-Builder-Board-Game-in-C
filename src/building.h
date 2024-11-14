@@ -17,6 +17,9 @@ struct building_t {
     struct position_t position;          // Position du bâtiment
 };
 
+// Fonction pour initialiser les bâtiments par défaut
+void initialize_default_buildings(struct building_t* buildings);
+
 // Fonction pour créer un bâtiment avec les informations données
 void initialize_building(struct building_t* building, 
                          const char* name, 
