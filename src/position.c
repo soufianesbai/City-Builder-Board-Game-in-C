@@ -99,7 +99,7 @@ void list_neighbors(const struct position_t* p, struct position_t** ns) {
     if (is_valid_position(&neighbors[i])) {
       ns[count] = neighbors[i];
       count++;
->
+
     }
   }
   }

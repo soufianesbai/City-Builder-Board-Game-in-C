@@ -8,4 +8,21 @@
 
 // Fonction pour créer un plateau de jeu vide
 void create_game_board(struct game_board_t* board) {
-  for (int i = 0; i < MAX_X * MAX_Y
+  for (int i = 0; i < MAX_X;i++){
+    for (int j=0;j<MAX_Y;j++){
+      board->grid[i][j].x=i;
+      board->grid[i][j].y=j;
+    }
+  }
+}
+int place_building(struct game_board_t* board,struct player_t player,struct position_t* pos, struct building_t* building){
+  if ((is_valid_position(&pos))&(can_afford(player,building.cost)))
+      add_b
+int main(){
+  struct game_board_t board ;
+  create_game_board(&board);
+  printf("%d\n,%d\n", board.grid[1][2].x,board.grid[1][2].y);
+}
+  
+  
+    

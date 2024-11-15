@@ -20,7 +20,7 @@ struct player_t {
 struct player_t* create_player(char* name, unsigned int resources[NUM_RESOURCES]);
 
 // Fonction pour ajouter un bâtiment au joueur
-int add_building(struct player_t* player, struct building_t* building);
+int add_building(struct player_t* player,struct player_t * ,struct building_t* building);
 
 // Fonction pour ajouter un travailleur au joueur
 int add_worker(struct player_t* player, struct worker_t* worker);
