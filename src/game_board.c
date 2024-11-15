@@ -18,12 +18,27 @@ void create_game_board(struct game_board_t *board)
     }
   }
 }
-int place_building(struct game_board_t *board, struct player_t player, struct position_t *pos, struct building_t *building)
-{
-  if ((is_valid_position(&pos)) & (can_afford(player, building.cost)))
-    add_b int main()
-    {
-      struct game_board_t board;
-      create_game_board(&board);
-      printf("%d\n,%d\n", board.grid[1][2].x, board.grid[1][2].y);
-    }
+
+int place_building(struct game_board_t* board,struct player_t player,struct position_t* pos, struct building_t* building){
+  if ((is_valid_position(&pos))&(can_afford(player,building.cost)))
+    build_building(&building,&player,&pos);
+    buy_building(&player,building.cost);
+    is_valid_position(&pos) = 0;
+}
+    
+int main(){
+  struct game_board_t board ;
+  struct player_t player ;
+  struct position_t pos = {1,2};
+
+  create_game_board(&board);
+  
+  printf("%d\ %d \n", board.grid[1][2].x,board.grid[1][2].y);
+  
+
+
+}
+  
+  
+    
+>>>>>>> refs/remotes/origin/master
