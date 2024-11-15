@@ -1,112 +1,152 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 #include "building.h"
 #include "player.h"
 #include "resource.h"
 
-// Fonction pour initialiser les bâtiments par défaut
-void initialize_default_buildings(struct building_t *buildings)
+// Function to get wood resources
+void get_wood(unsigned int x, unsigned int *wood)
 {
-  // Initialiser le tableau de batiments avec les valeurs par défaut
-  unsigned int value_farm[] = WOOD(1);
-  unsigned int earns_farm[] = GOLD(3);
-  unsigned int costs_farm[] = GOLD(1);
-  unsigned int supplies_farm[] = CORN(1);
+  wood[0] = x;
+  wood[1] = 0;
+  wood[2] = 0;
+  wood[3] = 0;
+}
 
-  unsigned int value_sawmill[] = WOOD(2);
-  unsigned int earns_sawmill[] = GOLD(4);
-  unsigned int costs_sawmill[] = GOLD(1);
-  unsigned int supplies_sawmill[] = WOOD(3);
+// Function to get gold resources
+void get_gold(unsigned int x, unsigned int *gold)
+{
+  gold[0] = 0;
+  gold[1] = x;
+  gold[2] = 0;
+  gold[3] = 0;
+}
 
-  unsigned int value_pontoon[] = WOOD(3);
-  unsigned int earns_pontoon[] = GOLD(5);
-  unsigned int costs_pontoon[] = GOLD(1);
-  unsigned int supplies_pontoon[] = FISH(2);
+// Function to get corn resources
+void get_corn(unsigned int x, unsigned int *corn)
+{
+  corn[0] = 0;
+  corn[1] = 0;
+  corn[2] = x;
+  corn[3] = 0;
+}
 
-  unsigned int value_quarry[] = WOOD(3);
-  unsigned int earns_quarry[] = GOLD(5);
-  unsigned int costs_quarry[] = GOLD(2);
-  unsigned int supplies_quarry[] = STONE(2);
+// Function to get fish resources
+void get_fish(unsigned int x, unsigned int *fish)
+{
+  fish[0] = 0;
+  fish[1] = 0;
+  fish[2] = 0;
+  fish[3] = x;
+}
 
-  // Remplit le tableau de batiments
-  struct building_t buildings_data[] = {
-      {"Farm", value_farm, earns_farm, costs_farm, supplies_farm},
-      {"Sawmill", value_sawmill, earns_sawmill, costs_sawmill, supplies_sawmill},
-      {"Pontoon", value_pontoon, earns_pontoon, costs_pontoon, supplies_pontoon},
-      {"Quarry", value_quarry, earns_quarry, costs_quarry, supplies_quarry},
-      {0, 0}};
+// Function to get stone resources
+void get_stone(unsigned int x, unsigned int *stone)
+{
+  stone[0] = 0;
+  stone[1] = 0;
+  stone[2] = 0;
+  stone[3] = x;
+}
 
-  // Copier les batiments par défaut dans le tableau de batiments du joueur
+// Function to initialize default buildings
+void initialize_default_buildings(struct building_t *buildings, struct position_t *positions)
+{
+  // Static arrays for resource values
+  unsigned int value_farm[6], earns_farm[6], costs_farm[6], supplies_farm[6];
+  unsigned int value_sawmill[6], earns_sawmill[6], costs_sawmill[6], supplies_sawmill[6];
+  unsigned int value_pontoon[6], earns_pontoon[6], costs_pontoon[6], supplies_pontoon[6];
+  unsigned int value_quarry[6], earns_quarry[6], costs_quarry[6], supplies_quarry[6];
+
+  // Initialize the arrays with default values
+  get_wood(1, value_farm);
+  get_gold(3, earns_farm);
+  get_gold(1, costs_farm);
+  get_corn(1, supplies_farm);
+
+  get_wood(2, value_sawmill);
+  get_gold(4, earns_sawmill);
+  get_gold(1, costs_sawmill);
+  get_wood(3, supplies_sawmill);
+
+  get_wood(3, value_pontoon);
+  get_gold(5, earns_pontoon);
+  get_gold(1, costs_pontoon);
+  get_fish(2, supplies_pontoon);
+
+  get_wood(3, value_quarry);
+  get_gold(5, earns_quarry);
+  get_gold(2, costs_quarry);
+  get_stone(2, supplies_quarry);
+
+  // Fill the buildings array
   for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++)
   {
-    buildings[i] = buildings_data[i % 4];
+    struct position_t position = positions[i]; // Specific position for each building
+
+    switch (i % 4)
+    {
+    case 0:
+      initialize_building(&buildings[i], "Farm", value_farm, earns_farm, costs_farm, supplies_farm, position);
+      break;
+    case 1:
+      initialize_building(&buildings[i], "Sawmill", value_sawmill, earns_sawmill, costs_sawmill, supplies_sawmill, position);
+      break;
+    case 2:
+      initialize_building(&buildings[i], "Pontoon", value_pontoon, earns_pontoon, costs_pontoon, supplies_pontoon, position);
+      break;
+    case 3:
+      initialize_building(&buildings[i], "Quarry", value_quarry, earns_quarry, costs_quarry, supplies_quarry, position);
+      break;
+    default:
+      break;
+    }
   }
 }
 
-// Fonction d'initialisation d'un bâtiment
+// Function to initialize a building
 void initialize_building(struct building_t *building,
                          const char *name,
-                         unsigned int value[NUM_RESOURCES],
-                         unsigned int earns[NUM_RESOURCES],
-                         unsigned int costs[NUM_RESOURCES],
-                         unsigned int supplies[NUM_RESOURCES])
+                         unsigned int *value,
+                         unsigned int *earns,
+                         unsigned int *costs,
+                         unsigned int *supplies,
+                         struct position_t position)
 {
   strncpy(building->name, name, MAX_BUILDING_NAME);
+  building->name[MAX_BUILDING_NAME - 1] = '\0'; // Ensure null termination
   memcpy(building->value, value, sizeof(unsigned int) * NUM_RESOURCES);
   memcpy(building->earns, earns, sizeof(unsigned int) * NUM_RESOURCES);
   memcpy(building->costs, costs, sizeof(unsigned int) * NUM_RESOURCES);
   memcpy(building->supplies, supplies, sizeof(unsigned int) * NUM_RESOURCES);
+  building->position = position; // Set the position of the building
 }
 
-// Fonction pour créer un batiment
-void initialize_building(struct building_t *building,
-                         char *name,
-                         unsigned int value[NUM_RESOURCES],
-                         unsigned int earns[NUM_RESOURCES],
-                         unsigned int costs[NUM_RESOURCES],
-                         unsigned int supplies[NUM_RESOURCES],
-                         struct position_t position)
-{
-  strncpy(building->name, name, MAX_BUILDING_NAME - 1);
-  building->name[MAX_BUILDING_NAME - 1] = '\0'; // S'assure que la chaîne est terminée
-
-  // Copie les valeurs de ressources
-  for (int i = 0; i < NUM_RESOURCES; i++)
-  {
-    building->value[i] = value[i];
-    building->earns[i] = earns[i];
-    building->costs[i] = costs[i];
-    building->supplies[i] = supplies[i];
-  }
-  building->position = position;
-}
-
-// Fonction pour construire un bâtiment si les ressources sont suffisantes
+// Function to build a building if resources are sufficient
 int build_building(struct building_t *building,
                    struct player_t *player,
                    struct position_t *position)
 {
-  // Vérifie si le joueur a assez de ressources pour construire le bâtiment
-  if (!player_can_afford(player, building->costs))
+  // Check if the player has enough resources to build the building
+  if (!can_afford(player, building->costs))
   {
     printf("Ressources insuffisantes pour construire '%s'.\n", building->name);
-    return 0; // Échec de la construction
+    return 0; // Construction failed
   }
 
-  // Soustrait les coûts des ressources du joueur
+  // Subtract the costs from the player's resources
   resource_sub(player->resources, building->costs, player->resources);
 
-  // Assigne la position du bâtiment
+  // Assign the building's position
   building->position = *position;
 
   printf("Le bâtiment '%s' a été construit à la position (%u, %u).\n",
          building->name, position->x, position->y);
-  return 1; // Construction réussie
+  return 1; // Construction successful
 }
 
-// Fonction pour afficher les informations d'un bâtiment
+// Function to print building information
 void print_building_info(const struct building_t *building)
 {
   printf("Nom du bâtiment: %s\n", building->name);
