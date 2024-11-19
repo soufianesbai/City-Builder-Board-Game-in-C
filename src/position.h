@@ -27,15 +27,21 @@
     and the ordinate in [0, MAX_Y[ */
 struct position_t
 {
-  unsigned int x;
-  unsigned int y;
-  struct building_t building; // Ajout du bâtiment
-  struct worker_t worker;     // Ajout de l'employé
+    unsigned int x;
+    unsigned int y;
 };
+
+extern struct position_t *random_positions[MAX_POSITIONS];
 
 /** Initializes the positions depending on an integer `seed`.
     Can be called multiple times. Can also do nothing. */
-void init_positions(struct position_t random_positions[], unsigned int seed);
+void init_positions(struct position_t *random_positions[], unsigned int seed);
+
+// Fonction qui vérifie si une position est unique dans le tableau random_positions
+bool unique_position(struct position_t *random_positions[], const struct position_t *pos);
+
+// Fonction pour libérer la mémoire allouée pour les positions
+void free_positions(struct position_t *random_positions[]);
 
 /** Creates a position in the board and returns its address.
     May return an invalid position. */

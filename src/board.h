@@ -1,18 +1,22 @@
 #ifndef GAME_BOARD_H
 #define GAME_BOARD_H
 
+#include "placement.h"
 #include "position.h"
 #include "player.h"
 #include "worker.h"
 #include "building.h"
+#include "board.h"
 
 #define MAX_PLAYERS 4
 
 // Structure représentant le plateau de jeu
 struct game_board_t
 {
-    struct position_t grid[MAX_X][MAX_Y]; // Grille 2D du plateau de jeu
-    struct player_t players[MAX_PLAYERS]; // Tableau des joueurs
+    struct position_t grid[MAX_X][MAX_Y];       // Grille de positions
+    struct building_t *buildings[MAX_X][MAX_Y]; // Tableau des bâtiments
+    struct worker_t *workers[MAX_X][MAX_Y];     // Tableau d'employés
+    struct player_t players[4];                 // Joueurs
 };
 
 // Fonction pour créer un plateau de jeu vide

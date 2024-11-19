@@ -54,10 +54,10 @@ void get_stone(unsigned int x, unsigned int *stone)
 void initialize_default_buildings(struct building_t *buildings, struct position_t *positions)
 {
   // Static arrays for resource values
-  unsigned int value_farm[6], earns_farm[6], costs_farm[6], supplies_farm[6];
-  unsigned int value_sawmill[6], earns_sawmill[6], costs_sawmill[6], supplies_sawmill[6];
-  unsigned int value_pontoon[6], earns_pontoon[6], costs_pontoon[6], supplies_pontoon[6];
-  unsigned int value_quarry[6], earns_quarry[6], costs_quarry[6], supplies_quarry[6];
+  unsigned int value_farm[NUM_RESOURCES], earns_farm[NUM_RESOURCES], costs_farm[NUM_RESOURCES], supplies_farm[NUM_RESOURCES];
+  unsigned int value_sawmill[NUM_RESOURCES], earns_sawmill[NUM_RESOURCES], costs_sawmill[NUM_RESOURCES], supplies_sawmill[NUM_RESOURCES];
+  unsigned int value_pontoon[NUM_RESOURCES], earns_pontoon[NUM_RESOURCES], costs_pontoon[NUM_RESOURCES], supplies_pontoon[NUM_RESOURCES];
+  unsigned int value_quarry[NUM_RESOURCES], earns_quarry[NUM_RESOURCES], costs_quarry[NUM_RESOURCES], supplies_quarry[NUM_RESOURCES];
 
   // Initialize the arrays with default values
   get_wood(1, value_farm);
