@@ -8,13 +8,19 @@
 #include"board.h"
 int main(int argc ,char* argv[]) {
       
-     int num_player =argc ; //on écrit en arguments les noms des joueurs
-     struct player_t player[argc];//tableau des joueurs
-     for(int i =0 ;i<=argc;i++){
-     player[i].name=argv[i];//remplir le champ "name" par les noms donnés en input
-   }
-     printf("%s\n",player[1].name);
-   return 1;
+     int num_player =argc-1 ; //on écrit en arguments les noms des joueurs
+     struct player_t player[argc-1];//tableau des joueurs
+     for(int i =0 ;i<=argc-1;i++){
+     player[i].name=argv[i+1];//remplir le champ "name" par les noms donnés en input
+ for (int i = 0; i<=num_player; i++) {
+        printf("Joueur %d : %s\n", i + 1, player[i].name);
+    }
+
+
+
+     return 1;
+   
+     }
 }
 
   
