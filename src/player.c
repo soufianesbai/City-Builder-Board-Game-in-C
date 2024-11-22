@@ -9,7 +9,7 @@
 // Fonction pour créer un joueur
 struct player_t *create_player(char *name, unsigned int resources[NUM_RESOURCES])
 {
-    struct player_t player; // Déclaration d'un joueur local
+    struct player_t player; 
     player.name = name;
     for (int i = 0; i < NUM_RESOURCES; i++)
     {
@@ -23,6 +23,7 @@ struct player_t *create_player(char *name, unsigned int resources[NUM_RESOURCES]
     {
         player.buildings[i] = (struct building_t){0}; // Initialisation des bâtiments à 0
     }
+     
 }
 
 int add_building(struct player_t *player, struct building_t *building)
