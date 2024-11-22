@@ -13,8 +13,8 @@ void create_game_board(struct game_board_t *board)
         for (int j = 0; j < MAX_Y; j++)
         {
             board->grid[i][j] = (struct position_t){i, j};
-            board->buildings[i][j] = NULL; // Aucune bâtiment au départ
-            board->workers[i][j] = NULL;   // Aucune employé au départ
+            board->buildings[i][j] = NULL; // Aucun bâtiment au départ
+            board->workers[i][j] = NULL;   // Aucun employé au départ
         }
     }
     for (int i = 0; i < 4; i++)
@@ -45,13 +45,13 @@ int place_worker(struct game_board_t *board, struct position_t *pos, struct work
     return 1;
 }
 
-// Fonction pour récupérer un travailleur à une position donnée
+// Fonction pour récupérer un employé à une position donnée
 struct worker_t *get_worker_at(struct game_board_t *board, struct position_t *pos)
 {
-    // Vérifier si un travailleur existe à la position
+    // Vérifier si un employé existe à la position
     if (board->workers[pos->x][pos->y] != NULL)
     {
-        return board->workers[pos->x][pos->y]; // Retourne le travailleur à la position donnée
+        return board->workers[pos->x][pos->y]; // Retourne léemployé à la position donnée
     }
-    return NULL; // Aucun travailleur trouvé à cette position
+    return NULL; // Aucun employé trouvé à cette position
 }

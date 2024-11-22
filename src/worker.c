@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include "worker.h"
 
 // Fonction pour initialiser un employé avec un nom et des coûts

@@ -25,23 +25,11 @@
 /** Abstract struct representing a position. A position is identified
     by its two coordinates in the plane, the abscissa in [0, MAX_X[
     and the ordinate in [0, MAX_Y[ */
-struct position_t
-{
-    unsigned int x;
-    unsigned int y;
-};
-
-extern struct position_t *random_positions[MAX_POSITIONS];
+struct position_t;
 
 /** Initializes the positions depending on an integer `seed`.
     Can be called multiple times. Can also do nothing. */
-void init_positions(struct position_t *random_positions[], unsigned int seed);
-
-// Fonction qui vérifie si une position est unique dans le tableau random_positions
-bool unique_position(struct position_t *random_positions[], const struct position_t *pos);
-
-// Fonction pour libérer la mémoire allouée pour les positions
-void free_positions(struct position_t *random_positions[]);
+// void init_positions(unsigned int seed);
 
 /** Creates a position in the board and returns its address.
     May return an invalid position. */

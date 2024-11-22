@@ -5,31 +5,15 @@
 #include "player.h"
 #include "resource.h"
 
-// Function to get wood resources
-void get_wood(unsigned int x, unsigned int *wood)
-{
-  wood[0] = x;
-  wood[1] = 0;
-  wood[2] = 0;
-  wood[3] = 0;
-}
-
-// Function to get gold resources
-void get_gold(unsigned int x, unsigned int *gold)
-{
-  gold[0] = 0;
-  gold[1] = x;
-  gold[2] = 0;
-  gold[3] = 0;
-}
-
 // Function to get corn resources
 void get_corn(unsigned int x, unsigned int *corn)
 {
   corn[0] = 0;
-  corn[1] = 0;
-  corn[2] = x;
+  corn[1] = x;
+  corn[2] = 0;
   corn[3] = 0;
+  corn[4] = 0;
+  corn[5] = 0;
 }
 
 // Function to get fish resources
@@ -37,8 +21,21 @@ void get_fish(unsigned int x, unsigned int *fish)
 {
   fish[0] = 0;
   fish[1] = 0;
-  fish[2] = 0;
-  fish[3] = x;
+  fish[2] = x;
+  fish[3] = 0;
+  fish[4] = 0;
+  fish[5] = 0;
+}
+
+// Function to get wood resources
+void get_wood(unsigned int x, unsigned int *wood)
+{
+  wood[0] = 0;
+  wood[1] = 0;
+  wood[2] = 0;
+  wood[3] = x;
+  wood[4] = 0;
+  wood[5] = 0;
 }
 
 // Function to get stone resources
@@ -47,7 +44,20 @@ void get_stone(unsigned int x, unsigned int *stone)
   stone[0] = 0;
   stone[1] = 0;
   stone[2] = 0;
-  stone[3] = x;
+  stone[3] = 0;
+  stone[4] = x;
+  stone[5] = 0;
+}
+
+// Function to get gold resources
+void get_gold(unsigned int x, unsigned int *gold)
+{
+  gold[0] = 0;
+  gold[1] = 0;
+  gold[2] = 0;
+  gold[3] = 0;
+  gold[4] = 0;
+  gold[5] = x;
 }
 
 // Function to initialize default buildings
@@ -108,11 +118,12 @@ void initialize_default_buildings(struct building_t *buildings, struct position_
 // Function to initialize a building
 void initialize_building(struct building_t *building,
                          const char *name,
-                         unsigned int *value,
-                         unsigned int *earns,
-                         unsigned int *costs,
-                         unsigned int *supplies,
+                         unsigned int value[NUM_RESOURCES],
+                         unsigned int earns[NUM_RESOURCES],
+                         unsigned int costs[NUM_RESOURCES],
+                         unsigned int supplies[NUM_RESOURCES],
                          struct position_t position)
+
 {
   strncpy(building->name, name, MAX_BUILDING_NAME);
   building->name[MAX_BUILDING_NAME - 1] = '\0'; // Ensure null termination
@@ -150,15 +161,29 @@ int build_building(struct building_t *building,
 void print_building_info(const struct building_t *building)
 {
   printf("Nom du bâtiment: %s\n", building->name);
+
+  printf("Valeur d'achat:\n");
+  for (int i = 1; i < NUM_RESOURCES; i++)
+  {
+    printf("  %s: %u\n", resource_to_string(i), building->value[i]);
+  }
+
+  printf("Ressources générées par le bâtiment:\n");
+  for (int i = 1; i < NUM_RESOURCES; i++)
+  {
+    printf("  %s: %u\n", resource_to_string(i), building->earns[i]);
+  }
+
   printf("Coûts de construction:\n");
-  for (int i = 0; i < NUM_RESOURCES; i++)
+  for (int i = 1; i < NUM_RESOURCES; i++)
   {
     printf("  %s: %u\n", resource_to_string(i), building->costs[i]);
   }
-  printf("Ressources générées par le bâtiment:\n");
-  for (int i = 0; i < NUM_RESOURCES; i++)
+
+  printf("Production du bâtiment:\n");
+  for (int i = 1; i < NUM_RESOURCES; i++)
   {
-    printf("  %s: %u\n", resource_to_string(i), building->earns[i]);
+    printf("  %s: %u\n", resource_to_string(i), building->supplies[i]);
   }
   printf("Position: (%u, %u)\n", building->position.x, building->position.y);
 }

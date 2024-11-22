@@ -3,32 +3,43 @@
 #include <stdbool.h>
 
 #include "position.h"
+/*
+extern struct position_t *random_positions[MAX_POSITIONS];
 
-int main()
+// Fonction pour libérer la mémoire allouée pour les positions
+void free_positions(struct position_t *random_positions[])
 {
-    // Seed for random generation
-    unsigned int seed = 42;
-
-    // Initialize the random positions
-    init_positions(random_positions, seed);
-
-    // Display initialized random positions
-    printf("Random positions initialized:\n");
     for (int i = 0; i < MAX_POSITIONS; i++)
     {
-        if (random_positions[i] != NULL)
-        {
-            printf("Position %d: (%u, %u)\n", i, random_positions[i]->x, random_positions[i]->y);
-        }
-        else
-        {
-            printf("Position %d: Invalid\n", i);
-        }
+        free(random_positions[i]); // Libérer chaque position
     }
+}
+*/
+int main()
+{ /*
+   // Seed for random generation
+   unsigned int seed = 42;
 
+   // Initialize the random positions
+   init_positions(random_positions, seed);
+
+   // Display initialized random positions
+   printf("Random positions initialized:\n");
+   for (int i = 0; i < MAX_POSITIONS; i++)
+   {
+       if (random_positions[i] != NULL)
+       {
+           printf("Position %d: (%u, %u)\n", i, position_x(random_positions[i]), position_y(random_positions[i]));
+       }
+       else
+       {
+           printf("Position %d: Invalid\n", i);
+       }
+   }
+  */
     // Test creating valid positions
     printf("\nTesting creation of valid positions:\n");
-    struct position_t *pos1 = make_position(1, 1);
+    struct position_t *pos1 = make_position(1, 0);
     struct position_t *pos2 = make_position(3, 2);
     struct position_t *pos3 = make_position(2, 1);
 
@@ -91,10 +102,10 @@ int main()
             printf("Neighbor %d: Invalid\n", i);
         }
     }
-
-    // Free allocated memory
-    free_positions(random_positions);
-    printf("\nMemory for random positions has been freed.\n");
-
+    /*
+        // Free allocated memory
+        free_positions(random_positions);
+        printf("\nMemory for random positions has been freed.\n");
+    */
     return 0;
 }

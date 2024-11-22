@@ -6,7 +6,7 @@ CFLAGS = -Wall -Wextra -std=c99 -g3 $(BOURGADE_FLAGS) -I src
 
 all: project
 
-%.o:
+%.o: src/%.c
 	$(CC) -c $(CFLAGS) $< -o $@
 
 project: project.o

@@ -3,7 +3,12 @@
 
 #include "resource.h"
 #include "position.h"
-// #include "player.h"
+
+struct position_t
+{
+    unsigned int x;
+    unsigned int y;
+};
 
 struct player_t;
 
