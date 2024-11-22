@@ -21,3 +21,10 @@ clean:
 project.o: src/project.c
 
 .PHONY: all clean test
+
+building:
+	gcc -c src/building.c
+	gcc -c src/resource.c
+	gcc -c src/test_building.c
+	gcc -c src/player.c
+	gcc -o building building.o resource.o test_building.o player.o
