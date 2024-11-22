@@ -1,0 +1,57 @@
+#include <stdio.h>
+
+#include "board.h"
+#include "worker.h"
+#include "building.h"
+#include "position.h"
+
+// Fonctoin pour créer le plateau de jeu vide
+void create_game_board(struct game_board_t *board)
+{
+    for (int i = 0; i < MAX_X; i++)
+    {
+        for (int j = 0; j < MAX_Y; j++)
+        {
+            board->grid[i][j] = (struct position_t){i, j};
+            board->buildings[i][j] = NULL; // Aucun bâtiment au départ
+            board->workers[i][j] = NULL;   // Aucun employé au départ
+        }
+    }
+    for (int i = 0; i < 4; i++)
+    {
+        board->players[i] = (struct player_t){0};
+    }
+}
+
+// Fonction pour placer un batiment à une position donnée
+int place_building(struct game_board_t *board, struct position_t *pos, struct building_t *building)
+{
+    if (board->buildings[pos->x][pos->y] != NULL)
+    {
+        return 0; // La position est déjà occupée par un bâtiment
+    }
+    board->buildings[pos->x][pos->y] = building; // Placer un batiment
+    return 1;                                    // Batiment placé avec succès
+}
+
+// Fonction pour placer un employé à une position donnée
+int place_worker(struct game_board_t *board, struct position_t *pos, struct worker_t *worker)
+{
+    if (board->workers[pos->x][pos->y] != NULL)
+    {
+        return 0; // La position est déjà occupée par un employé
+    }
+    board->workers[pos->x][pos->y] = worker; // Placer un employé
+    return 1;
+}
+
+// Fonction pour récupérer un employé à une position donnée
+struct worker_t *get_worker_at(struct game_board_t *board, struct position_t *pos)
+{
+    // Vérifier si un employé existe à la position
+    if (board->workers[pos->x][pos->y] != NULL)
+    {
+        return board->workers[pos->x][pos->y]; // Retourne léemployé à la position donnée
+    }
+    return NULL; // Aucun employé trouvé à cette position
+}
