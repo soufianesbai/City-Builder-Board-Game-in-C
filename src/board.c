@@ -26,7 +26,19 @@ void create_game_board(struct game_board_t *board)
         board->players[i] = (struct player_t){0};
     }
 }
+void initialize_resources(struct game_board_t *board) {
+    srand(time(NULL)); // Initialisation de la graine aléatoire
 
+    // Initialiser les ressources pour chaque position
+    for (int x = 0; x < MAX_X; x++) {
+        for (int y = 0; y < MAX_Y; y++) {
+            // Initialiser chaque ressource à une valeur aléatoire
+            for (int i = 0; i < NUM_RESOURCES; i++) {
+                board->grid[x][y].resources[i] = rand() % 3; // Exemple : entre 0 et 2 unités de chaque ressource
+            }
+        }
+    }
+}
 // Fonction pour placer un batiment à une position donnée
 int place_building(struct game_board_t *board, struct position_t *pos, struct building_t *building)
 {
