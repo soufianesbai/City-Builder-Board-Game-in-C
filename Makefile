@@ -41,8 +41,9 @@ position:
 building:
 	gcc -c src/building.c
 	gcc -c src/resource.c
+	gcc -c src/position.c
 	gcc -c src/test_building.c
-	gcc -o building building.o resource.o test_building.o  	
+	gcc -o building building.o resource.o test_building.o position.o
 
 worker:
 	gcc -c src/resource.c

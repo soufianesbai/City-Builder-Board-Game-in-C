@@ -62,7 +62,7 @@ void get_gold(unsigned int x, unsigned int *gold)
 }
 
 // Function to initialize default buildings
-void initialize_default_buildings(struct building_t *buildings, struct position_t *positions)
+void initialize_default_buildings(struct building_t *buildings, struct position_t *positions[MAX_POSITIONS])
 {
   // Static arrays for resource values
   unsigned int value_farm[NUM_RESOURCES], earns_farm[NUM_RESOURCES], costs_farm[NUM_RESOURCES], supplies_farm[NUM_RESOURCES];
@@ -94,7 +94,7 @@ void initialize_default_buildings(struct building_t *buildings, struct position_
   // Fill the buildings array
   for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++)
   {
-    struct position_t *position = &positions[i]; // Specific position for each building
+    struct position_t *position = positions[i];
 
     switch (i % 4)
     {
@@ -163,5 +163,5 @@ void print_building_info(const struct building_t *building)
   {
     printf("  %s: %u\n", resource_to_string(i), building->supplies[i]);
   }
-  printf("Position: (%u, %u)\n", building->position->x, building->position->y);
+  printf("Position: (%u, %u)\n", position_x(building->position), position_y(building->position));
 }

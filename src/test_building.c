@@ -13,11 +13,11 @@ int main()
     struct building_t buildings[MAX_BUILDINGS_PER_PLAYER];
 
     // Initialisation les batiments avec des positions valides
-    struct position_t *positions[MAX_POSITIONS] = {NULL};
-    positions[0] = make_position(0, 0);
-    positions[1] = make_position(1, 0);
-    positions[2] = make_position(2, 3);
-    positions[3] = make_position(2, 1);
+    extern struct position_t positions[MAX_POSITIONS];
+    make_position(0, 0);
+    make_position(1, 0);
+    make_position(2, 3);
+    make_position(2, 1);
 
     // Initialiser les batiments avec des valeurs par defaut
     initialize_default_buildings(buildings, positions);
@@ -39,7 +39,7 @@ int main()
     struct position_t *custom_position = make_position(3, 3);
 
     // Initialiser un batiment personnalisé
-    initialize_building(&custom_building, "Custom building", value, earns, costs, supplies, &custom_position);
+    initialize_building(&custom_building, "Custom building", value, earns, costs, supplies, custom_position);
 
     // Afficher les informations du batiment personnalisé
     printf("\nInformations sur le batiment personnalisé:\n");
