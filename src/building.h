@@ -26,7 +26,7 @@ struct building_t
 };
 
 // Fonction pour initialiser les bâtiments par défaut
-void initialize_default_buildings(struct building_t *buildings, struct position_t *positions[MAX_POSITIONS]);
+void initialize_default_buildings(struct building_t *buildings);
 
 // Fonction d'initialisation d'un bâtiment
 void initialize_building(struct building_t *building,

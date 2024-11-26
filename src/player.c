@@ -120,7 +120,7 @@ int build_building(struct building_t *building,
     building->position = position;
 
     printf("Le bâtiment '%s' a été construit à la position (%u, %u).\n",
-           building->name, position->x, position->y);
+           building->name, position_x(position), position_y(position));
     return 1; // Construction successful
 }
 

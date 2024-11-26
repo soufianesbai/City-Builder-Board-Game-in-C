@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 #include "building.h"
 #include "resource.h"
@@ -62,7 +63,7 @@ void get_gold(unsigned int x, unsigned int *gold)
 }
 
 // Function to initialize default buildings
-void initialize_default_buildings(struct building_t *buildings, struct position_t *positions[MAX_POSITIONS])
+void initialize_default_buildings(struct building_t *buildings)
 {
   // Static arrays for resource values
   unsigned int value_farm[NUM_RESOURCES], earns_farm[NUM_RESOURCES], costs_farm[NUM_RESOURCES], supplies_farm[NUM_RESOURCES];
@@ -94,7 +95,26 @@ void initialize_default_buildings(struct building_t *buildings, struct position_
   // Fill the buildings array
   for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++)
   {
-    struct position_t *position = positions[i];
+    int is_unique;
+    struct position_t *position;
+
+    // Générer une position aléatoire et vérifier l'unicité
+    do
+    {
+      position = make_position(rand() % MAX_X, rand() % MAX_Y); // Génération d'une position aléatoire
+      is_unique = 1;                                            // Initialiser à vrai
+
+      // Vérifier si la position est unique
+      for (int j = 0; j < i; j++)
+      {
+        if (position_x(buildings[j].position) == position_x(position) &&
+            position_y(buildings[j].position) == position_y(position))
+        {
+          is_unique = 0; // La position est déjà prise
+          break;
+        }
+      }
+    } while (!is_unique); // Répéter si la position n'est pas unique
 
     switch (i % 4)
     {

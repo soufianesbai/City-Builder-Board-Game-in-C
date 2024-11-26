@@ -6,6 +6,7 @@
 #include "resource.h"
 #include "board.h"
 #include "building.h"
+#include "position.h"
 
 extern struct game_board_t board;
 

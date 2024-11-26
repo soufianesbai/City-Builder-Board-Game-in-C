@@ -17,7 +17,7 @@ test:
 
 clean:
 	@rm -f project test_project *.o *~ src/*~ test/*~ src/*.o
-	@rm -f color resource building position worker player board
+	@rm -f color resource building position worker player board placement
 
 project.o: src/project.c
 
@@ -57,8 +57,9 @@ player:
 	gcc -c src/worker.c
 	gcc -c src/building.c
 	gcc -c src/resource.c
+	gcc -c src/position.c
 	gcc -c src/test_player.c
-	gcc -o player player.o test_player.o resource.o building.o worker.o
+	gcc -o player player.o test_player.o resource.o building.o worker.o position.o
 
 board:
 	gcc -c src/board.c

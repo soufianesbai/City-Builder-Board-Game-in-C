@@ -7,6 +7,7 @@
 #include "position.h"
 #include "building.h"
 #include "board.h"
+#include "positions.h"
 
 // Fonction pour calculer la somme des ressources à une position donnée
 unsigned int total_resources(struct position_t *p)
@@ -19,11 +20,11 @@ unsigned int total_resources(struct position_t *p)
     unsigned int resources[NUM_RESOURCES] = {0};
 
     // Récupérer les resources disponibles à la position
-    get_wood(p->x, &resources[CORN]);
-    get_fish(p->y, &resources[FISH]);
-    get_wood(p->x, &resources[WOOD]);
-    get_stone(p->x, &resources[STONE]);
-    get_gold(p->y, &resources[GOLD]);
+    get_wood(position_x(p), &resources[CORN]);
+    get_fish(position_y(p), &resources[FISH]);
+    get_wood(position_x(p), &resources[WOOD]);
+    get_stone(position_y(p), &resources[STONE]);
+    get_gold(position_y(p), &resources[GOLD]);
 
     unsigned int total = 0;
     for (int i = 0; i < NUM_RESOURCES; i++)
@@ -44,7 +45,7 @@ void place_employees_optimal(struct game_board_t *board, struct worker_t *worker
     {
         for (int j = 0; j < MAX_Y; j++)
         {
-            struct position_t *p = &board->grid[i][j];
+            struct position_t *p = board->grid[i][j];
 
             // Ignorer les positions déjà occupées par des bâtiments ou des employés
             if (board->workers[i][j] != NULL || board->buildings[i][j] != NULL)
