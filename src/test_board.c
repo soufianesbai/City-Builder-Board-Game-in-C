@@ -1,0 +1,77 @@
+#include <stdio.h>
+
+#include "board.h"
+#include "position.h"
+#include "worker.h"
+#include "building.h"
+#include "player.h"
+
+// Définir des positions de test
+struct position_t test_pos_1 = {3, 2};
+struct position_t test_pos_2 = {2, 2};
+struct position_t test_pos_3 = {1, 2};
+
+// Définir des bâtiments et employés de test
+struct building_t test_building = {"Ferme", {10, 10, 10, 10, 10, 10}};
+struct worker_t test_worker = {"Employé1"};
+
+int main()
+{
+    // Créer un plateau de jeu
+    create_game_board(&board);
+
+    // Afficher un message de confirmation de création du plateau
+    printf("Plateau de jeu créé avec succès.\n");
+
+    // Test de placement de bâtiment
+    if (place_building(&board, &test_pos_1, &test_building))
+    {
+        printf("Bâtiment 'Ferme' placé à la position (%d, %d).\n", test_pos_1.x, test_pos_1.y);
+    }
+    else
+    {
+        printf("Échec du placement du bâtiment à la position (%d, %d).\n", test_pos_1.x, test_pos_1.y);
+    }
+
+    // Tester une position déjà occupée
+    if (!place_building(&board, &test_pos_1, &test_building))
+    {
+        printf("Échec du placement du bâtiment à la position (%d, %d) : déjà occupée.\n", test_pos_1.x, test_pos_1.y);
+    }
+
+    // Test de placement d'un employé
+    if (place_worker(&board, &test_pos_2, &test_worker))
+    {
+        printf("Employé 'Employé1' placé à la position (%d, %d).\n", test_pos_2.x, test_pos_2.y);
+    }
+    else
+    {
+        printf("Échec du placement du employé à la position (%d, %d).\n", test_pos_2.x, test_pos_2.y);
+    }
+
+    // Tester une position déjà occupée par un employé
+    if (!place_worker(&board, &test_pos_2, &test_worker))
+    {
+        printf("Échec du placement du employé à la position (%d, %d) : déjà occupée.\n", test_pos_2.x, test_pos_2.y);
+    }
+
+    // Tester la récupération d'un employé
+    struct worker_t *retrieved_worker = get_worker_at(&board, &test_pos_2);
+    if (retrieved_worker != NULL)
+    {
+        printf("Employé récupéré à la position (%d, %d) : %s\n", test_pos_2.x, test_pos_2.y, retrieved_worker->name);
+    }
+    else
+    {
+        printf("Aucun employé trouvé à la position (%d, %d).\n", test_pos_2.x, test_pos_2.y);
+    }
+
+    // Tester la récupération d'un employé inexistant
+    retrieved_worker = get_worker_at(&board, &test_pos_3);
+    if (retrieved_worker == NULL)
+    {
+        printf("Aucun employé trouvé à la position (%d, %d).\n", test_pos_3.x, test_pos_3.y);
+    }
+
+    return 0;
+}
