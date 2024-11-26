@@ -3,7 +3,6 @@
 
 #include "resource.h"
 #include "position.h"
-#include "struct_position.h"
 
 struct player_t;
 

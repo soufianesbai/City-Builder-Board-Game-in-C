@@ -16,8 +16,8 @@ test:
 	$(CC) $(CFLAGS) test_project.o -o test_project
 
 clean:
-	@rm -f project test_project *.o *~ src/*~ test/*~
-	rm -f color resource building position worker player board
+	@rm -f project test_project *.o *~ src/*~ test/*~ src/*.o
+	@rm -f color resource building position worker player board
 
 project.o: src/project.c
 
@@ -46,9 +46,10 @@ building:
 
 worker:
 	gcc -c src/resource.c
+	gcc -c src/position.c
 	gcc -c src/worker.c
 	gcc -c src/test_worker.c
-	gcc -o worker resource.o worker.o test_worker.o
+	gcc -o worker resource.o worker.o test_worker.o position.o
 
 player:
 	gcc -c src/player.c

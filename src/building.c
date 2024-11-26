@@ -3,8 +3,8 @@
 
 #include "building.h"
 #include "resource.h"
-
-#define MAX_BUILDINGS_PER_PLAYER 7
+#include "position.h"
+#include "player.h"
 
 // Function to get corn resources
 void get_corn(unsigned int x, unsigned int *corn)
