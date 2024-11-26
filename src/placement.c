@@ -7,7 +7,7 @@
 #include "position.h"
 #include "building.h"
 #include "board.h"
-#include "positions.h"
+#include "position.h"
 
 // Fonction pour calculer la somme des ressources à une position donnée
 unsigned int total_resources(struct position_t *p)
