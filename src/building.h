@@ -3,12 +3,7 @@
 
 #include "resource.h"
 #include "position.h"
-
-struct position_t
-{
-    unsigned int x;
-    unsigned int y;
-};
+#include "struct_position.h"
 
 struct player_t;
 
@@ -28,7 +23,7 @@ struct building_t
     unsigned int earns[NUM_RESOURCES];    // Ressources générées par le bâtiment
     unsigned int costs[NUM_RESOURCES];    // Coûts de construction en ressources
     unsigned int supplies[NUM_RESOURCES]; // Quantité de ressources dans le bâtiment
-    struct position_t position;           // Position du bâtiment
+    struct position_t *position;          // Position du bâtiment
 };
 
 // Fonction pour initialiser les bâtiments par défaut
@@ -41,7 +36,7 @@ void initialize_building(struct building_t *building,
                          unsigned int earns[NUM_RESOURCES],
                          unsigned int costs[NUM_RESOURCES],
                          unsigned int supplies[NUM_RESOURCES],
-                         struct position_t position);
+                         struct position_t *position);
 
 // Fonction pour afficher les informations d'un bâtiment
 void print_building_info(const struct building_t *building);

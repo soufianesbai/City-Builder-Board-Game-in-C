@@ -7,7 +7,7 @@
 #include "board.h"
 #include "building.h"
 
-struct game_board_t *board;
+extern struct game_board_t board;
 
 // Fonction pour calculer la somme des ressources à une position donnée
 unsigned int total_resources(struct position_t *pos);

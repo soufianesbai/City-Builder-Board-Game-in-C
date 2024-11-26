@@ -5,6 +5,8 @@
 #include "building.h"
 #include "position.h"
 
+struct game_board_t board;
+
 // Fonctoin pour créer le plateau de jeu vide
 void create_game_board(struct game_board_t *board)
 {
@@ -17,6 +19,8 @@ void create_game_board(struct game_board_t *board)
             board->workers[i][j] = NULL;   // Aucun employé au départ
         }
     }
+
+    // Initialisation des joueurs
     for (int i = 0; i < 4; i++)
     {
         board->players[i] = (struct player_t){0};

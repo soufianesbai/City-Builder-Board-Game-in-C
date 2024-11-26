@@ -71,7 +71,7 @@ void place_employees_optimal(struct game_board_t *board, struct worker_t *worker
     }
 
     // Placer les employés aux meilleures positions
-    for (int i = 0; i < worker_count; i++)
+    for (unsigned int i = 0; i < worker_count; i++)
     {
         if (best_positions[i] != NULL)
         {

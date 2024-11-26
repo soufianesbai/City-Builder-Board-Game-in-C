@@ -2,10 +2,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
+
 #include "worker.h"
 
 // Fonction pour initialiser un employé avec un nom et des coûts
-void init_worker(struct worker_t *worker, char *name, unsigned int maintenance_cost[NUM_RESOURCES], struct position_t *position)
+void init_worker(struct worker_t *worker, char *name, unsigned int maintenance_cost[NUM_RESOURCES], struct position_t position)
 {
   strncpy(worker->name, name, MAX_NAME_LENGTH - 1);
   worker->name[MAX_NAME_LENGTH - 1] = '\0';
@@ -18,7 +19,7 @@ void init_worker(struct worker_t *worker, char *name, unsigned int maintenance_c
 }
 
 // Fonction pour assigner une position à un employé
-void assign_position(struct worker_t *worker, struct position_t *position)
+void assign_position(struct worker_t *worker, struct position_t position)
 {
   worker->position = position;
 }

@@ -2,8 +2,9 @@
 #include <string.h>
 
 #include "building.h"
-#include "player.h"
 #include "resource.h"
+
+#define MAX_BUILDINGS_PER_PLAYER 7
 
 // Function to get corn resources
 void get_corn(unsigned int x, unsigned int *corn)
@@ -93,7 +94,7 @@ void initialize_default_buildings(struct building_t *buildings, struct position_
   // Fill the buildings array
   for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++)
   {
-    struct position_t position = positions[i]; // Specific position for each building
+    struct position_t *position = &positions[i]; // Specific position for each building
 
     switch (i % 4)
     {
@@ -122,7 +123,7 @@ void initialize_building(struct building_t *building,
                          unsigned int earns[NUM_RESOURCES],
                          unsigned int costs[NUM_RESOURCES],
                          unsigned int supplies[NUM_RESOURCES],
-                         struct position_t position)
+                         struct position_t *position)
 
 {
   strncpy(building->name, name, MAX_BUILDING_NAME);
@@ -132,29 +133,6 @@ void initialize_building(struct building_t *building,
   memcpy(building->costs, costs, sizeof(unsigned int) * NUM_RESOURCES);
   memcpy(building->supplies, supplies, sizeof(unsigned int) * NUM_RESOURCES);
   building->position = position; // Set the position of the building
-}
-
-// Function to build a building if resources are sufficient
-int build_building(struct building_t *building,
-                   struct player_t *player,
-                   struct position_t *position)
-{
-  // Check if the player has enough resources to build the building
-  if (!can_afford(player, building->costs))
-  {
-    printf("Ressources insuffisantes pour construire '%s'.\n", building->name);
-    return 0; // Construction failed
-  }
-
-  // Subtract the costs from the player's resources
-  resource_sub(player->resources, building->costs, player->resources);
-
-  // Assign the building's position
-  building->position = *position;
-
-  printf("Le bâtiment '%s' a été construit à la position (%u, %u).\n",
-         building->name, position->x, position->y);
-  return 1; // Construction successful
 }
 
 // Function to print building information
@@ -185,5 +163,5 @@ void print_building_info(const struct building_t *building)
   {
     printf("  %s: %u\n", resource_to_string(i), building->supplies[i]);
   }
-  printf("Position: (%u, %u)\n", building->position.x, building->position.y);
+  printf("Position: (%u, %u)\n", building->position->x, building->position->y);
 }

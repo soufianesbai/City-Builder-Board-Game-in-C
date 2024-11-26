@@ -3,9 +3,7 @@
 #include <string.h>
 
 #include "building.h"
-#include "position.h"
 #include "resource.h"
-#include "player.h"
 
 int main()
 {
@@ -36,27 +34,11 @@ int main()
     struct position_t custom_position = {3, 3};
 
     // Initialiser un batiment personnalisé
-    initialize_building(&custom_building, "Custom building", value, earns, costs, supplies, custom_position);
+    initialize_building(&custom_building, "Custom building", value, earns, costs, supplies, &custom_position);
 
     // Afficher les informations du batiment personnalisé
     printf("\nInformations sur le batiment personnalisé:\n");
     print_building_info(&custom_building);
-
-    // Créer un joueur fictif (test avec un joueur)
-    struct player_t player;
-    // Initialisation fictive des resources du joueur
-    unsigned int resources[NUM_RESOURCES] = {100, 100, 100, 100, 100, 100};
-    memcpy(player.resources, resources, sizeof(resources));
-
-    // Tester la construction d'un batiment
-    if (build_building(&custom_building, &player, &custom_position))
-    {
-        printf("Le batiment a été construit avec succès!\n");
-    }
-    else
-    {
-        printf("La construction a échoué.\n");
-    }
 
     return 0;
 }

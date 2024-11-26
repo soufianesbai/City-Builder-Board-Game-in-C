@@ -7,18 +7,19 @@
 
 #define MAX_BUILDINGS_PER_PLAYER 7
 #define MAX_WORKERS_PER_PLAYER 6
+#define MAX_NAME_LENGTH 50
 
 // Structure représentant un joueur
 struct player_t
 {
-  char *name;                                            // Pointeur vers le nom du joueur
+  char name[MAX_NAME_LENGTH];                            // Pointeur vers le nom du joueur
   unsigned int resources[NUM_RESOURCES];                 // Tableau de ressources
   struct worker_t workers[MAX_WORKERS_PER_PLAYER];       // Tableau de travailleurs
   struct building_t buildings[MAX_BUILDINGS_PER_PLAYER]; // Tableau de bâtiments
 };
 
 // Fonction pour créer un joueur
-struct player_t *create_player(char *name, unsigned int resources[NUM_RESOURCES]);
+struct player_t create_player(char *name, unsigned int resources[NUM_RESOURCES]);
 
 // Fonction pour ajouter un bâtiment au joueur
 int add_building(struct player_t *player, struct building_t *building);
@@ -39,5 +40,13 @@ int can_afford(struct player_t *player, unsigned int cost[NUM_RESOURCES]); // En
 
 // Réalise l'achat en diminuant les ressources du joueur
 int buy_building(struct player_t *player, unsigned int cost[NUM_RESOURCES]);
+
+// Function to build a building if resources are sufficient
+int build_building(struct building_t *building,
+                   struct player_t *player,
+                   struct position_t *position);
+
+// Fonction de test pour afficher les ressources du joueur
+void print_resources(struct player_t *player);
 
 #endif // PLAYER_H

@@ -6,7 +6,6 @@
 #include "player.h"
 #include "worker.h"
 #include "building.h"
-#include "board.h"
 
 #define MAX_PLAYERS 4
 
@@ -18,6 +17,8 @@ struct game_board_t
     struct worker_t *workers[MAX_X][MAX_Y];     // Tableau d'employés
     struct player_t players[4];                 // Joueurs
 };
+
+extern struct game_board_t board;
 
 // Fonction pour créer un plateau de jeu vide
 void create_game_board(struct game_board_t *board);
