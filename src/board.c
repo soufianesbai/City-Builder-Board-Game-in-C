@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+#include<stdlib.h>
 #include "board.h"
 #include "worker.h"
 #include "building.h"
@@ -14,7 +14,7 @@ void create_game_board(struct game_board_t *board)
     {
         for (int j = 0; j < MAX_Y; j++)
         {
-            board->grid[i][j] = (struct position_t){i, j};
+	    board->grid[i][j] = make_position(i,j);
             board->buildings[i][j] = NULL; // Aucun bâtiment au départ
             board->workers[i][j] = NULL;   // Aucun employé au départ
         }
@@ -34,7 +34,7 @@ void initialize_resources(struct game_board_t *board) {
         for (int y = 0; y < MAX_Y; y++) {
             // Initialiser chaque ressource à une valeur aléatoire
             for (int i = 0; i < NUM_RESOURCES; i++) {
-                board->grid[x][y].resources[i] = rand() % 3; // Exemple : entre 0 et 2 unités de chaque ressource
+                board->resources[x][y][i] = rand() % 3; // Exemple : entre 0 et 2 unités de chaque ressource
             }
         }
     }
