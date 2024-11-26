@@ -7,9 +7,9 @@
 #include "player.h"
 
 // Définir des positions de test
-struct position_t test_pos_1 = {3, 2};
-struct position_t test_pos_2 = {2, 2};
-struct position_t test_pos_3 = {1, 2};
+struct position_t test_pos_1 = make_position(3, 2);
+struct position_t test_pos_2 = make_position(2, 2);
+struct position_t test_pos_3 = make_position(1, 2);
 
 // Définir des bâtiments et employés de test
 struct building_t test_building = {"Ferme", {10, 10, 10, 10, 10, 10}};
@@ -18,7 +18,6 @@ struct worker_t test_worker = {"Employé1"};
 int main()
 {
     // Créer un plateau de jeu
-    create_game_board(&board);
 
     // Afficher un message de confirmation de création du plateau
     printf("Plateau de jeu créé avec succès.\n");
@@ -26,11 +25,11 @@ int main()
     // Test de placement de bâtiment
     if (place_building(&board, &test_pos_1, &test_building))
     {
-        printf("Bâtiment 'Ferme' placé à la position (%d, %d).\n", test_pos_1.x, test_pos_1.y);
+        printf("Bâtiment 'Ferme' placé à la position (%d, %d).\n", position_x(test_pos_1), position_y(test_pos_1));
     }
     else
     {
-        printf("Échec du placement du bâtiment à la position (%d, %d).\n", test_pos_1.x, test_pos_1.y);
+        printf("Échec du placement du bâtiment à la position (%d, %d).\n", position_x(test_pos_1), position_y(test_pos_1));
     }
 
     // Tester une position déjà occupée
