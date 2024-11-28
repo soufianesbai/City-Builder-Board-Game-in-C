@@ -1,6 +1,6 @@
 #ifndef GAME_BOARD_H
 #define GAME_BOARD_H
-#include"resource.h"
+#include "resource.h"
 #include "placement.h"
 #include "position.h"
 #include "player.h"
@@ -12,12 +12,11 @@
 // Structure représentant le plateau de jeu
 struct game_board_t
 {
-   
-    struct position_t *grid[MAX_X][MAX_Y];       // Grille de positions
+
+    struct position_t *grid[MAX_X][MAX_Y];      // Grille de positions
     struct building_t *buildings[MAX_X][MAX_Y]; // Tableau des bâtiments
     struct worker_t *workers[MAX_X][MAX_Y];     // Tableau d'employés
-    struct player_t players[MAX_PLAYERS];                 // Joueurs
-    int ressources[NUM_RESOURCES][MAX_X][MAX_Y]
+    struct player_t players[MAX_PLAYERS];       // Joueurs
 };
 
 extern struct game_board_t board;
