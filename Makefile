@@ -9,15 +9,15 @@ all: project
 %.o: src/%.c
 	$(CC) -c $(CFLAGS) $< -o $@
 
-project: project.o
+project:
 	$(CC) $(CFLAGS) project.o -o project
-        gcc -c src/project.c
-        gcc -c src/board.c
+	gcc -c src/project.c
+	gcc -c src/board.c
 	gcc -c src/worker.c
 	gcc -c src/position.c
 	gcc -c src/building.c
 	gcc -c src/resource.c
-        gcc -o project project.o board.o worker.o building.o position.o resource.o
+	gcc -o project project.o board.o worker.o building.o position.o resource.o
 
 test:
 	$(CC) $(CFLAGS) test_project.o -o test_project
@@ -76,9 +76,8 @@ board:
 	gcc -c src/player.c
 	gcc -c src/resource.c
 	gcc -c src/placement.c
-	gcc -c src/position.c
 	gcc -c src/test_board.c
-	gcc -o board board.o test_board.o position.o worker.o building.o player.o resource.o position.o
+	gcc -o board board.o test_board.o position.o worker.o building.o player.o resource.o 
 
 placement:
 	gcc -c src/placement.c
