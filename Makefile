@@ -12,83 +12,84 @@ all: project
 	$(CC) -c $(CFLAGS) $< -o $@
 
 project:
-	$(CC) $(CFLAGS) project.o -o project
-	gcc -c src/project.c
-	gcc -c src/board.c
-	gcc -c src/worker.c
-	gcc -c src/position.c
-	gcc -c src/building.c
-	gcc -c src/resource.c
-	gcc -o project project.o board.o worker.o building.o position.o resource.o
+	$(CC) -c src/project.c
+	$(CC) -c src/color.c
+	$(CC) -c src/placement.c
+	$(CC) -c src/player.c
+	$(CC) -c src/board.c
+	$(CC) -c src/worker.c
+	$(CC) -c src/position.c
+	$(CC) -c src/building.c
+	$(CC) -c src/resource.c
+	$(CC) -o project project.o color.o placement.o player.o board.o worker.o building.o position.o resource.o
 
 test:
 	$(CC) $(CFLAGS) test_project.o -o test_project
 
 clean:
-	@rm -f project test_project *.o *~ src/*~ test/*~ src/*.o
-	@rm -f EXECUTABLES
+	@rm -f $(EXECUTABLES) *.o *~ src/*~ test/*~ src/*.o
 
 project.o: src/project.c
 
 .PHONY: all clean test
 
 color:
-	gcc -c src/color.c
-	gcc -c test/test_color.c
-	gcc -o color color.o test_color.o
+	$(CC) -c src/color.c
+	$(CC) -c test/test_color.c
+	$(CC) -o color color.o test_color.o
 
 resource:
-	gcc -c src/resource.c
-	gcc -c test/test_resource.c
-	gcc -o resource resource.o test_resource.o
+	$(CC) -c src/resource.c
+	$(CC) -c test/test_resource.c
+	$(CC) -o resource resource.o test_resource.o
 
 position:
-	gcc -c src/position.c
-	gcc -c src/test_position.c
-	gcc -o position position.o test_position.o
+	$(CC) -c src/position.c
+	$(CC) -c test/test_position.c
+	$(CC) -o position position.o test_position.o
 
 building:
-	gcc -c src/building.c
-	gcc -c src/resource.c
-	gcc -c src/position.c
-	gcc -c test/test_building.c
-	gcc -o building building.o resource.o test_building.o position.o
+	$(CC) -c src/building.c
+	$(CC) -c src/resource.c
+	$(CC) -c src/position.c
+	$(CC) -c test/test_building.c
+	$(CC) -o building building.o resource.o test_building.o position.o
 
 worker:
-	gcc -c src/resource.c
-	gcc -c src/position.c
-	gcc -c src/worker.c
-	gcc -c test/test_worker.c
-	gcc -o worker resource.o worker.o test_worker.o position.o
+	$(CC) -c src/resource.c
+	$(CC) -c src/position.c
+	$(CC) -c src/worker.c
+	$(CC) -c test/test_worker.c
+	$(CC) -o worker resource.o worker.o test_worker.o position.o
 
 player:
-	gcc -c src/player.c
-	gcc -c src/worker.c
-	gcc -c src/building.c
-	gcc -c src/resource.c
-	gcc -c src/position.c
-	gcc -c test/test_player.c
-	gcc -o player player.o test_player.o resource.o building.o worker.o position.o
+	$(CC) -c src/player.c
+	$(CC) -c src/worker.c
+	$(CC) -c src/building.c
+	$(CC) -c src/resource.c
+	$(CC) -c src/position.c
+	$(CC) -c test/test_player.c
+	$(CC) -o player player.o test_player.o resource.o building.o worker.o position.o
 
 board:
-	gcc -c src/board.c
-	gcc -c src/position.c
-	gcc -c src/worker.c
-	gcc -c src/building.c
-	gcc -c src/player.c
-	gcc -c src/resource.c
-	gcc -c src/placement.c
-	gcc -c test/test_board.c
-	gcc -o board board.o test_board.o position.o worker.o building.o player.o resource.o 
+	$(CC) -c src/board.c
+	$(CC) -c src/position.c
+	$(CC) -c src/worker.c
+	$(CC) -c src/building.c
+	$(CC) -c src/player.c
+	$(CC) -c src/resource.c
+	$(CC) -c src/placement.c
+	$(CC) -c test/test_board.c
+	$(CC) -o board board.o test_board.o position.o worker.o building.o player.o resource.o 
 
 placement:
-	gcc -c src/placement.c
-	gcc -c test/test_placement.c
-	gcc -c src/board.c
-	gcc -c src/worker.c
-	gcc -c src/position.c
-	gcc -c src/building.c
-	gcc -c src/resource.c
-	gcc -o placement placement.o test_placement.o board.o worker.o building.o position.o resource.o
+	$(CC) -c src/placement.c
+	$(CC) -c test/test_placement.c
+	$(CC) -c src/board.c
+	$(CC) -c src/worker.c
+	$(CC) -c src/position.c
+	$(CC) -c src/building.c
+	$(CC) -c src/resource.c
+	$(CC) -o placement placement.o test_placement.o board.o worker.o building.o position.o resource.o
 
 

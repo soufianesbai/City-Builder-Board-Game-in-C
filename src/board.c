@@ -1,11 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
+
 #include "board.h"
 #include "worker.h"
 #include "building.h"
 #include "position.h"
-#include <time.h>
-struct game_board_t board;
 
 // Fonctoin pour créer le plateau de jeu vide
 void create_game_board(struct game_board_t *board)

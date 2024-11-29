@@ -8,18 +8,6 @@
 #include "../src/building.h"
 #include "../src/position.h"
 
-// Définir quelques travailleurs pour les tests
-struct worker_t worker1 = {"Employé1"};
-struct worker_t worker2 = {"Employé2"};
-struct worker_t worker3 = {"Employé3"};
-struct worker_t worker4 = {"Employé4"};
-
-// Initialisation de quelques positions sur le plateau
-struct position_t *pos_1 = make_position(0, 0);
-struct position_t *pos_2 = make_position(1, 1);
-struct position_t *pos_3 = make_position(2, 2);
-struct position_t *pos_4 = make_position(3, 3);
-
 // Fonction pour afficher les résultats des tests
 void print_board(struct game_board_t *board)
 {
@@ -42,6 +30,18 @@ void print_board(struct game_board_t *board)
 
 int main()
 {
+    // Définir quelques travailleurs pour les tests
+    struct worker_t worker1 = {"Employé1"};
+    struct worker_t worker2 = {"Employé2"};
+    struct worker_t worker3 = {"Employé3"};
+    struct worker_t worker4 = {"Employé4"};
+
+    // Initialisation de quelques positions sur le plateau
+    struct position_t *pos_1 = make_position(0, 0);
+    struct position_t *pos_2 = make_position(1, 1);
+    struct position_t *pos_3 = make_position(2, 2);
+    struct position_t *pos_4 = make_position(3, 3);
+
     // Créer un plateau de jeu
     create_game_board(&board);
 
@@ -54,8 +54,8 @@ int main()
 
     // Placer les bâtiments sur certaines positions pour tester l'exclusion des zones occupées
     struct building_t building = {"Ferme", {10, 10, 10, 10, 10, 10}};
-    place_building(&board, &test_pos_1, &building);
-    place_building(&board, &test_pos_2, &building);
+    place_building(&board, pos_1, &building);
+    place_building(&board, pos_2, &building);
 
     // Appel de la fonction pour placer les employés de manière optimale
     place_employees_optimal(&board, workers, worker_count);
