@@ -7,7 +7,7 @@
 #include "position.h"
 
 // Fonction pour initialiser un employé avec un nom et des coûts
-void init_worker(struct worker_t *worker, char *name, unsigned int maintenance_cost[NUM_RESOURCES], struct position_t *position)
+void initialize_worker(struct worker_t *worker, char *name, unsigned int maintenance_cost[NUM_RESOURCES], struct position_t *position)
 {
   strncpy(worker->name, name, MAX_NAME_LENGTH - 1);
   worker->name[MAX_NAME_LENGTH - 1] = '\0';

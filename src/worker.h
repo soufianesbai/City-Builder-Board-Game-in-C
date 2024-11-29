@@ -16,7 +16,7 @@ struct worker_t
 };
 
 // Fonction pour initialiser un employé avec un nom et des coûts d'entretien
-void init_worker(struct worker_t *worker, char *name, unsigned int maintenance_cost[NUM_RESOURCES], struct position_t *position);
+void initialize_worker(struct worker_t *worker, char *name, unsigned int maintenance_cost[NUM_RESOURCES], struct position_t *position);
 
 // Fonction pour assigner une position à un employé
 void assign_position(struct worker_t *worker, struct position_t *position);

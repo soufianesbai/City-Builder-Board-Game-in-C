@@ -20,7 +20,7 @@ int main()
 
     // Initialiser un travailleur
     struct worker_t worker1;
-    init_worker(&worker1, "Soufiane", costs, initial_position);
+    initialize_worker(&worker1, "Soufiane", costs, initial_position);
 
     // Afficher les détails du travailleur
     printf("Nom du travailleur : %s\n", worker1.name);
