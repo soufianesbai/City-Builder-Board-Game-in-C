@@ -2,10 +2,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "building.h"
-#include "resource.h"
-#include "player.h"
-#include "position.h"
+#include "../src/building.h"
+#include "../src/resource.h"
+#include "../src/player.h"
+#include "../src/position.h"
 
 int main()
 {

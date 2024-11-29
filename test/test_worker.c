@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "worker.h"
-#include "position.h"
-#include "resource.h"
+
+#include "../src/worker.h"
+#include "../src/position.h"
+#include "../src/resource.h"
 
 int main()
 {

@@ -3,6 +3,8 @@ MAX_Y ?= 3
 NUM_RESOURCES ?= 5
 BOURGADE_FLAGS = -DMAX_X=$(MAX_X) -DMAX_Y=$(MAX_Y) -DNUM_RESOURCES=$(NUM_RESOURCES)
 CFLAGS = -Wall -Wextra -std=c99 -g3 $(BOURGADE_FLAGS) -I src
+CC = gcc
+EXECUTABLES = project test_project color resource position building worker player board placement
 
 all: project
 
@@ -24,7 +26,7 @@ test:
 
 clean:
 	@rm -f project test_project *.o *~ src/*~ test/*~ src/*.o
-	@rm -f color resource building position worker player board placement
+	@rm -f EXECUTABLES
 
 project.o: src/project.c
 
@@ -32,12 +34,12 @@ project.o: src/project.c
 
 color:
 	gcc -c src/color.c
-	gcc -c src/test_color.c
+	gcc -c test/test_color.c
 	gcc -o color color.o test_color.o
 
 resource:
 	gcc -c src/resource.c
-	gcc -c src/test_resource.c
+	gcc -c test/test_resource.c
 	gcc -o resource resource.o test_resource.o
 
 position:
@@ -49,14 +51,14 @@ building:
 	gcc -c src/building.c
 	gcc -c src/resource.c
 	gcc -c src/position.c
-	gcc -c src/test_building.c
+	gcc -c test/test_building.c
 	gcc -o building building.o resource.o test_building.o position.o
 
 worker:
 	gcc -c src/resource.c
 	gcc -c src/position.c
 	gcc -c src/worker.c
-	gcc -c src/test_worker.c
+	gcc -c test/test_worker.c
 	gcc -o worker resource.o worker.o test_worker.o position.o
 
 player:
@@ -65,7 +67,7 @@ player:
 	gcc -c src/building.c
 	gcc -c src/resource.c
 	gcc -c src/position.c
-	gcc -c src/test_player.c
+	gcc -c test/test_player.c
 	gcc -o player player.o test_player.o resource.o building.o worker.o position.o
 
 board:
@@ -76,12 +78,12 @@ board:
 	gcc -c src/player.c
 	gcc -c src/resource.c
 	gcc -c src/placement.c
-	gcc -c src/test_board.c
+	gcc -c test/test_board.c
 	gcc -o board board.o test_board.o position.o worker.o building.o player.o resource.o 
 
 placement:
 	gcc -c src/placement.c
-	gcc -c src/test_placement.c
+	gcc -c test/test_placement.c
 	gcc -c src/board.c
 	gcc -c src/worker.c
 	gcc -c src/position.c

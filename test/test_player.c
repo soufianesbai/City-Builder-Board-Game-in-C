@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "player.h"
-#include "resource.h"
-#include "worker.h"
-#include "building.h"
+#include "../src/player.h"
+#include "../src/resource.h"
+#include "../src/worker.h"
+#include "../src/building.h"
 
 int main()
 {
