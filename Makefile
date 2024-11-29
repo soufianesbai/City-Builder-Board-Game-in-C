@@ -11,6 +11,13 @@ all: project
 
 project: project.o
 	$(CC) $(CFLAGS) project.o -o project
+        gcc -c src/project.c
+        gcc -c src/board.c
+	gcc -c src/worker.c
+	gcc -c src/position.c
+	gcc -c src/building.c
+	gcc -c src/resource.c
+        gcc -o project project.o board.o worker.o building.o position.o resource.o
 
 test:
 	$(CC) $(CFLAGS) test_project.o -o test_project
@@ -82,6 +89,5 @@ placement:
 	gcc -c src/building.c
 	gcc -c src/resource.c
 	gcc -o placement placement.o test_placement.o board.o worker.o building.o position.o resource.o
-
 
 
