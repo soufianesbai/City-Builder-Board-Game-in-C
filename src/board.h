@@ -13,11 +13,11 @@
 // Structure représentant le plateau de jeu
 struct game_board_t
 {
-
   struct position_t *grid[MAX_X][MAX_Y];      // Grille de positions
   struct building_t *buildings[MAX_X][MAX_Y]; // Tableau des bâtiments
   struct worker_t *workers[MAX_X][MAX_Y];     // Tableau d'employés
-  struct player_t players[MAX_PLAYERS];       // Joueurs
+  int ressources[MAX_X][MAX_Y][NUM_RESOURCES];
+  struct player_t players[MAX_PLAYERS]; // Joueurs
 };
 
 // Fonction pour créer un plateau de jeu vide

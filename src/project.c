@@ -1,13 +1,16 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
-#include <string.h>
-
+#include "position.h"
 #include "board.h"
-
+#include <string.h>
 #define NUM_ROUNDS 3
 
 struct game_board_t board;
+void recuperer_ressources(struct game_board_t board, struct position_t *pos, struct player_t)
+{
+  resource_add(player.ressources, board.ressources[position_x(pos)][position_y(pos)], player.ressources);
+}
 
 int main(int argc, char *argv[])
 {
@@ -30,7 +33,6 @@ int main(int argc, char *argv[])
       player[i].buildings[j] = (struct building_t){0}; // Initialisation des bâtiments à 0
     }
   }
-
   for (int i = 0; i < num_player; i++)
   {
     printf("Joueur %d : %s\n", i + 1, player[i].name);
