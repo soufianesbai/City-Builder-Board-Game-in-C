@@ -58,6 +58,12 @@
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "files.associations": {
     "stdio.h": "c",
-    "resource.h": "c"
+    "resource.h": "c",
+    "building.h": "c",
+    "string.h": "c",
+    "position.h": "c",
+    "player.h": "c",
+    "stdlib.h": "c",
+    "worker.h": "c"
   }
 }

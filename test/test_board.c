@@ -17,6 +17,7 @@ int main()
     struct building_t test_building = {"Ferme", {10, 10, 10, 10, 10, 10}};
     struct worker_t test_worker = {"Employé1"};
     // Créer un plateau de jeu
+    create_game_board(&board);
 
     // Afficher un message de confirmation de création du plateau
     printf("Plateau de jeu créé avec succès.\n");
