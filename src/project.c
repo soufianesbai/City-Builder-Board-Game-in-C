@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <string.h>
+
 #include "position.h"
 #include "board.h"
-#include <string.h>
+
 #define NUM_ROUNDS 3
 
 struct game_board_t board;

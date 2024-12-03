@@ -1,10 +1,9 @@
 #include <stdio.h>
-
+#include <stdlib.h>
 #include "board.h"
-#include "position.h"
 #include "worker.h"
 #include "building.h"
-#include "player.h"
+#include "position.h"
 
 int main()
 {
@@ -16,7 +15,9 @@ int main()
     // Définir des bâtiments et employés de test
     struct building_t test_building = {"Ferme", {10, 10, 10, 10, 10, 10}};
     struct worker_t test_worker = {"Employé1"};
+
     // Créer un plateau de jeu
+    struct game_board_t board;
     create_game_board(&board);
 
     // Afficher un message de confirmation de création du plateau
@@ -52,24 +53,6 @@ int main()
     if (!place_worker(&board, test_pos_2, &test_worker))
     {
         printf("Échec du placement du employé à la position (%d, %d) : déjà occupée.\n", position_x(test_pos_2), position_y(test_pos_2));
-    }
-
-    // Tester la récupération d'un employé
-    struct worker_t *retrieved_worker = get_worker_at(&board, test_pos_2);
-    if (retrieved_worker != NULL)
-    {
-        printf("Employé récupéré à la position (%d, %d) : %s\n", position_x(test_pos_2), position_y(test_pos_2), retrieved_worker->name);
-    }
-    else
-    {
-        printf("Aucun employé trouvé à la position (%d, %d).\n", position_x(test_pos_2), position_y(test_pos_2));
-    }
-
-    // Tester la récupération d'un employé inexistant
-    retrieved_worker = get_worker_at(&board, test_pos_3);
-    if (retrieved_worker == NULL)
-    {
-        printf("Aucun employé trouvé à la position (%d, %d).\n", position_x(test_pos_3), position_y(test_pos_3));
     }
 
     return 0;

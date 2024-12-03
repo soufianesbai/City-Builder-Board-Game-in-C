@@ -18,6 +18,14 @@ typedef enum
   MINE,
 } cell_type;
 
+typedef enum
+{
+  CORN,
+  FISH,
+  WOOD,
+  STONE
+} mine_type;
+
 struct cell_t
 {
   cell_type type;
@@ -33,9 +41,16 @@ struct game_board_t
 
 struct mine_t
 {
-  char type;                    // Type de la mine (par exemple, 'w' pour blé, 'f' pour forêt)
-  int resources[NUM_RESOURCES]; // Quantité de ressources présentes dans la mine
-  struct position_t *position;  // Position de la mine sur le plateau
+  char type;                   // Type de la mine (par exemple, 'w' pour blé, 'f' pour forêt)
+  int resources[4];            // Quantité de ressources présentes dans la mine
+  struct position_t *position; // Position de la mine sur le plateau
+};
+
+// Structure pour stocker une liste de positions
+struct empty_neighbors_position_t
+{
+  struct position_t *positions[MAX_X * MAX_Y]; // Assumons que le nombre maximum de voisins vides est MAX_X * MAX_Y
+  int count;                                   // Nombre de voisins vides trouvés
 };
 
 // Fonction pour créer un plateau de jeu vide
@@ -47,5 +62,11 @@ int place_building(struct game_board_t *board, struct position_t *position, stru
 int place_worker(struct game_board_t *board, struct position_t *position, struct worker_t *worker);
 
 int place_mine(struct game_board_t *board, struct position_t *position, struct mine_t *mine);
+
+void initialize_mines(struct game_board_t *board, unsigned int seed);
+
+// Fonction qui renvoie une liste de pointeurs vers les positions des voisins vides
+
+struct position_list_t get_empty_neighbours(struct game_board_t *board, struct position_t *pos);
 
 #endif // GAME_BOARD_H
