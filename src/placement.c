@@ -10,9 +10,9 @@
 #include "position.h"
 
 // Fonction pour calculer la somme des ressources à une position donnée
-unsigned int total_resources(struct position_t *p)
+unsigned int total_resources(struct position_t *position)
 {
-    if (!is_valid_position(p))
+    if (!is_valid_position(position))
     {
         return 0;
     }
@@ -20,11 +20,11 @@ unsigned int total_resources(struct position_t *p)
     unsigned int resources[NUM_RESOURCES] = {0};
 
     // Récupérer les resources disponibles à la position
-    get_wood(position_x(p), &resources[CORN]);
-    get_fish(position_y(p), &resources[FISH]);
-    get_wood(position_x(p), &resources[WOOD]);
-    get_stone(position_y(p), &resources[STONE]);
-    get_gold(position_y(p), &resources[GOLD]);
+    get_wood(position_x(position), &resources[CORN]);
+    get_fish(position_y(position), &resources[FISH]);
+    get_wood(position_x(position), &resources[WOOD]);
+    get_stone(position_y(position), &resources[STONE]);
+    get_gold(position_y(position), &resources[GOLD]);
 
     unsigned int total = 0;
     for (int i = 0; i < NUM_RESOURCES; i++)
@@ -37,33 +37,37 @@ unsigned int total_resources(struct position_t *p)
 // Fonction pour trouver les positions optimales pour placer les employés
 void place_employees_optimal(struct game_board_t *board, struct worker_t *workers[], unsigned int worker_count)
 {
+    if (board == NULL || workers == NULL || worker_count == 0)
+        return;
+
     unsigned int best_total = 0;
     struct position_t *best_positions[MAX_WORKERS_PER_PLAYER];
+    unsigned int placed_workers = 0;
 
     // Trouver les meilleurs positions pour les employés en maximisant les ressources
     for (int i = 0; i < MAX_X; i++)
     {
         for (int j = 0; j < MAX_Y; j++)
         {
-            struct position_t *p = board->grid[i][j];
+            struct position_t *position = {i, j};
 
             // Ignorer les positions déjà occupées par des bâtiments ou des employés
-            if (board->workers[i][j] != NULL || board->buildings[i][j] != NULL)
+            if (board->grid[i][j].type != EMPTY)
             {
                 continue;
             }
 
-            unsigned int total = total_resources(p);
+            unsigned int total = total_resources(position);
 
             // Maximiser le total des ressources
             if (total > best_total)
             {
                 best_total = total;
-                best_positions[worker_count] = p;
+                best_positions[worker_count] = &board->grid[i][j].position;
                 worker_count++;
 
                 // Vérifier que le nombre d'employés ne dépasse pas la limite
-                if (worker_count >= MAX_WORKERS_PER_PLAYER)
+                if (placed_workers >= worker_count)
                 {
                     break;
                 }
@@ -72,7 +76,7 @@ void place_employees_optimal(struct game_board_t *board, struct worker_t *worker
     }
 
     // Placer les employés aux meilleures positions
-    for (unsigned int i = 0; i < worker_count; i++)
+    for (unsigned int i = 0; i < placed_workers; i++)
     {
         if (best_positions[i] != NULL)
         {

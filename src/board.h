@@ -21,7 +21,8 @@ typedef enum
 struct cell_t
 {
   cell_type type;
-  void *data; // Pointeur vers une structure contenant des données spécifiques (par exemple, un bâtiment ou une mine)
+  void *data;                  // Pointeur vers une structure contenant des données spécifiques (par exemple, un bâtiment ou une mine)
+  struct position_t *position; // Position de la cellule
 };
 
 // Structure représentant le plateau de jeu
@@ -45,9 +46,6 @@ int place_building(struct game_board_t *board, struct position_t *position, stru
 // Fonction pour placer un travailleur à une position donnée
 int place_worker(struct game_board_t *board, struct position_t *position, struct worker_t *worker);
 
-// Fonction pour récupérer un travailleur à une position donnée
-struct worker_t *get_worker_at(struct game_board_t *board, struct position_t *position);
-
-void place_mine(struct game_board_t *board, struct position_t *position, struct mine_t *mine);
+int place_mine(struct game_board_t *board, struct position_t *position, struct mine_t *mine);
 
 #endif // GAME_BOARD_H

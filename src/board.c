@@ -16,6 +16,7 @@ void create_game_board(struct game_board_t *board)
         {
             board->grid[i][j].type = EMPTY; // Mark the cell as empty
             board->grid[i][j].data = NULL;  // No data associated
+            board->grid[i][j].position = POS(i, j);
         }
     }
 }
