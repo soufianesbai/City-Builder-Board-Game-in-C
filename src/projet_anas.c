@@ -50,6 +50,13 @@ void recuperer_ressources(struct game_board_t *board, const struct position_t *p
         printf("Pas de mine à (%d, %d).\n", position_x(pos), position_y(pos));
     }
 }
+void place_random_mines(struct game_board_t *board, int num_mines) {
+    for (int i = 0; i < num_mines; i++) {
+        struct position_t *pos = make_position(rand() % MAX_X, rand() % MAX_Y);
+        struct mine_t mine = { 'w', {10, 5, 0, 0, 0}, pos };  // Exemple de mine avec ressources
+        place_mine(board, pos, &mine);
+    }
+}
 
 // Affichage du plateau avec les couleurs des joueurs
 void display_board(struct game_board_t *board, struct player_t *players, int num_players) {
