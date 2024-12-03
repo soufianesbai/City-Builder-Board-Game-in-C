@@ -4,7 +4,7 @@ NUM_RESOURCES ?= 5
 BOURGADE_FLAGS = -DMAX_X=$(MAX_X) -DMAX_Y=$(MAX_Y) -DNUM_RESOURCES=$(NUM_RESOURCES)
 CFLAGS = -Wall -Wextra -std=c99 -g3 $(BOURGADE_FLAGS) -I src
 CC = gcc
-EXECUTABLES = project test_project color resource position building worker player board placement
+EXECUTABLES = project test_project color resource position building worker player board placement anas
 
 all: project
 
@@ -93,14 +93,22 @@ placement:
 	$(CC) -o placement placement.o test_placement.o board.o worker.o building.o position.o resource.o
 
 project_soufiane:
-	$(CC) -c src/project_soufiane.c
+	$(CC) -c src/projet_soufiane.c
 	$(CC) -c src/color.c
-	$(CC) -c src/placement.c
 	$(CC) -c src/player.c
 	$(CC) -c src/board.c
 	$(CC) -c src/worker.c
 	$(CC) -c src/position.c
 	$(CC) -c src/building.c
 	$(CC) -c src/resource.c
-	$(CC) -o project project_soufiane.o color.o placement.o player.o board.o worker.o building.o position.o resource.o
-
+	$(CC) -o soufiane projet_anas.o color.o player.o board.o worker.o building.o position.o resource.o
+anas :
+	$(CC) -c src/projet_anas.c
+	$(CC) -c src/color.c
+	$(CC) -c src/player.c
+	$(CC) -c src/board.c
+	$(CC) -c src/worker.c
+	$(CC) -c src/position.c
+	$(CC) -c src/building.c
+	$(CC) -c src/resource.c
+	$(CC) -o anas projet_anas.o color.o  player.o board.o worker.o building.o position.o resource.o
