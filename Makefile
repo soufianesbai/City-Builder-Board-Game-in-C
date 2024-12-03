@@ -4,7 +4,7 @@ NUM_RESOURCES ?= 5
 BOURGADE_FLAGS = -DMAX_X=$(MAX_X) -DMAX_Y=$(MAX_Y) -DNUM_RESOURCES=$(NUM_RESOURCES)
 CFLAGS = -Wall -Wextra -std=c99 -g3 $(BOURGADE_FLAGS) -I src
 CC = gcc
-EXECUTABLES = project test_project color resource position building worker player board placement
+EXECUTABLES = project test_project color resource position building worker player board placement anas
 
 all: project
 
