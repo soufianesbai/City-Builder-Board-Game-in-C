@@ -35,31 +35,31 @@ project.o: src/project.c
 
 color:
 	$(CC) -c src/color.c
-	$(CC) -c test/test_color.c
+	$(CC) -c test/test_color.c -Isrc
 	$(CC) -o color color.o test_color.o
 
 resource:
 	$(CC) -c src/resource.c
-	$(CC) -c test/test_resource.c
+	$(CC) -c test/test_resource.c -Isrc
 	$(CC) -o resource resource.o test_resource.o
 
 position:
 	$(CC) -c src/position.c
-	$(CC) -c test/test_position.c
+	$(CC) -c test/test_position.c -Isrc
 	$(CC) -o position position.o test_position.o
 
 building:
 	$(CC) -c src/building.c
 	$(CC) -c src/resource.c
 	$(CC) -c src/position.c
-	$(CC) -c test/test_building.c
+	$(CC) -c test/test_building.c -Isrc
 	$(CC) -o building building.o resource.o test_building.o position.o
 
 worker:
 	$(CC) -c src/resource.c
 	$(CC) -c src/position.c
 	$(CC) -c src/worker.c
-	$(CC) -c test/test_worker.c
+	$(CC) -c test/test_worker.c -Isrc
 	$(CC) -o worker resource.o worker.o test_worker.o position.o
 
 player:
@@ -68,7 +68,7 @@ player:
 	$(CC) -c src/building.c
 	$(CC) -c src/resource.c
 	$(CC) -c src/position.c
-	$(CC) -c test/test_player.c
+	$(CC) -c test/test_player.c -Isrc
 	$(CC) -o player player.o test_player.o resource.o building.o worker.o position.o
 
 board:
@@ -79,12 +79,12 @@ board:
 	$(CC) -c src/player.c
 	$(CC) -c src/resource.c
 	$(CC) -c src/placement.c
-	$(CC) -c test/test_board.c
+	$(CC) -c test/test_board.c -Isrc
 	$(CC) -o board board.o test_board.o position.o worker.o building.o player.o resource.o 
 
 placement:
 	$(CC) -c src/placement.c
-	$(CC) -c test/test_placement.c
+	$(CC) -c test/test_placement.c -Isrc
 	$(CC) -c src/board.c
 	$(CC) -c src/worker.c
 	$(CC) -c src/position.c

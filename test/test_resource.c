@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#include "../src/resource.h"
+#include "resource.h"
 
 int main()
 {

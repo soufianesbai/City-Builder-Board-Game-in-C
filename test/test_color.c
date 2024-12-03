@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../src/color.h"
+#include "color.h"
 
 int main()
 {

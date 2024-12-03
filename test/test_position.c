@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
-#include "../src/position.h"
+#include "position.h"
 /*
 extern struct position_t *random_positions[MAX_POSITIONS];
 

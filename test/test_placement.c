@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../src/placement.h"
-#include "../src/board.h"
-#include "../src/worker.h"
-#include "../src/position.h"
-#include "../src/building.h"
-#include "../src/position.h"
+#include "placement.h"
+#include "board.h"
+#include "worker.h"
+#include "position.h"
+#include "building.h"
+#include "position.h"
 
 // Fonction pour afficher les résultats des tests
 void print_board(struct game_board_t *board)

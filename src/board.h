@@ -39,7 +39,6 @@ struct mine_t
 
 // Fonction pour créer un plateau de jeu vide
 void create_game_board(struct game_board_t *board);
-void initialize_resources(struct game_board_t *board);
 // Fonction pour placer un bâtiment à une position donnée
 int place_building(struct game_board_t *board, struct position_t *position, struct building_t *building);
 
