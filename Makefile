@@ -92,4 +92,13 @@ placement:
 	$(CC) -c src/resource.c
 	$(CC) -o placement placement.o test_placement.o board.o worker.o building.o position.o resource.o
 
-
+anas :
+	$(CC) -c src/projet_anas.c
+	$(CC) -c src/color.c
+	$(CC) -c src/player.c
+	$(CC) -c src/board.c
+	$(CC) -c src/worker.c
+	$(CC) -c src/position.c
+	$(CC) -c src/building.c
+	$(CC) -c src/resource.c
+	$(CC) -o anas projet_anas.o color.o  player.o board.o worker.o building.o position.o resource.o
