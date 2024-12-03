@@ -49,7 +49,7 @@ void place_employees_optimal(struct game_board_t *board, struct worker_t *worker
     {
         for (int j = 0; j < MAX_Y; j++)
         {
-            struct position_t *position = {i, j};
+            struct position_t *position = POS(i, j);
 
             // Ignorer les positions déjà occupées par des bâtiments ou des employés
             if (board->grid[i][j].type != EMPTY)
@@ -63,7 +63,7 @@ void place_employees_optimal(struct game_board_t *board, struct worker_t *worker
             if (total > best_total)
             {
                 best_total = total;
-                best_positions[worker_count] = &board->grid[i][j].position;
+                best_positions[worker_count] = board->grid[i][j].position;
                 worker_count++;
 
                 // Vérifier que le nombre d'employés ne dépasse pas la limite
