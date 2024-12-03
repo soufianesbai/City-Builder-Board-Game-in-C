@@ -8,7 +8,6 @@ struct position_t
 {
     unsigned int x;
     unsigned int y;
-    
 };
 
 /*
@@ -119,7 +118,7 @@ void position_to_string(const struct position_t *p, char *buf)
 // A position is valid if it lies within the limits defined by MAX_X and MAX_Y
 int is_valid_position(const struct position_t *p)
 {
-    return (p != NULL && p->x < MAX_X && p->y < MAX_Y); // Checks if the position is within bounds
+    return (p != NULL && p->x >= 0 && p->x < MAX_X && p->y >= 0 && p->y < MAX_Y); // Checks if the position is within bounds
 }
 
 // Function to list the valid neighbors of a position
