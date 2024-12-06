@@ -281,7 +281,7 @@ void activate_neighbor_buildings(struct player_t *activating_player, struct game
 {
     for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++)
     {
-        struct worker_t *worker = &activating_player->placed_workers[i];
+        struct worker_t *worker = &activating_player->workers[i];
 
         // Vérifier si l'employé est placé sur le plateau
         if (!worker->is_placed)

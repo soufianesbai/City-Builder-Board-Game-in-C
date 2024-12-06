@@ -133,7 +133,7 @@ void print_resources(struct player_t *player)
     }
     printf("\n");
 }
-struct player_t get_random_player(struct player_t players[MAX_PLAYERS])
+struct player_t get_random_player(struct player_t players[MAX_PLAYERS], unsigned int num_players)
 {
-    return players[rand() % MAX_PLAYERS];
+    return players[rand() % num_players];
 }

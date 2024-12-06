@@ -31,7 +31,6 @@ int main(int argc, char *argv[])
 
   struct game_board_t board;
   struct player_t players[MAX_PLAYERS];
-  struct position_t empty_positions[MAX_X * MAX_Y];
 
   srand(seed);
   create_game_board(&board);

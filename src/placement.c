@@ -58,7 +58,6 @@ void place_employees_optimal(struct game_board_t *board, struct worker_t *worker
             }
 
             unsigned int total = total_resources(position);
-
             // Maximiser le total des ressources
             if (total > best_total)
             {
