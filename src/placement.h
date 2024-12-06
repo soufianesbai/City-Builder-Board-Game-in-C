@@ -8,12 +8,8 @@
 #include "building.h"
 #include "position.h"
 
-extern struct game_board_t board;
-
-// Fonction pour calculer la somme des ressources à une position donnée
-unsigned int total_resources(struct position_t *position);
-
-// Fonction pour trouver les positions optimales pour placer les employés
-void place_employees_optimal(struct game_board_t *board, struct worker_t *workers[], unsigned int worker_count);
+struct cell_t *get_cell_at_position(struct position_t *position, struct game_board_t *board);
+unsigned int total_resources(struct position_t *position, struct game_board_t *board);
+void place_employees_optimal(struct game_board_t *board, struct worker_t *worker);
 
 #endif // PLACEMENT_H

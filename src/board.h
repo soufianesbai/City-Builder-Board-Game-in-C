@@ -33,9 +33,9 @@ struct game_board_t
 
 struct mine_t
 {
-  enum resource_t type;        // Type de la mine
-  int resources[4];            // Quantité de ressources présentes dans la mine
-  struct position_t *position; // Position de la mine sur le plateau
+  enum resource_t type;         // Type de la mine
+  int resources[NUM_RESOURCES]; // Quantité de ressources présentes dans la mine
+  struct position_t *position;  // Position de la mine sur le plateau
 };
 
 // Structure pour stocker une liste de positions
@@ -56,14 +56,18 @@ void activate_building(struct building_t *building, struct player_t *activating_
 struct player_t get_random_player(struct player_t players[MAX_PLAYERS]);
 #endif // GAME_BOARD_H
 int exists_empty_position(struct game_board_t *board);
-void find_empty_position(struct game_board_t *board, struct position_t *result) {
-    for (int x = 0; x < MAX_X; x++) {
-        for (int y = 0; y < MAX_Y; y++) {
-            if (board->grid[x][y].type == EMPTY) {
-                *result = *make_position(x, y); // Utiliser make_position pour initialiser result
-                return;
-            }
-        }
+void find_empty_position(struct game_board_t *board, struct position_t *result)
+{
+  for (int x = 0; x < MAX_X; x++)
+  {
+    for (int y = 0; y < MAX_Y; y++)
+    {
+      if (board->grid[x][y].type == EMPTY)
+      {
+        *result = *make_position(x, y); // Utiliser make_position pour initialiser result
+        return;
+      }
     }
-    *result = *make_position(-1, -1); // Aucun emplacement libre trouvé
+  }
+  *result = *make_position(-1, -1); // Aucun emplacement libre trouvé
 }

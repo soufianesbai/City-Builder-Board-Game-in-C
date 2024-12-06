@@ -339,24 +339,26 @@ void activate_neighbor_buildings(struct player_t *activating_player, struct game
         }
     }
 }
-int exists_empty_position(struct game_board_t *board) {
-    for (int x = 0; x < MAX_X; x++) {
-        for (int y = 0; y < MAX_Y; y++) {
-            if (board->grid[x][y].type == EMPTY) {
-                return 1;  // Une position vide existe
+int exists_empty_position(struct game_board_t *board)
+{
+    for (int x = 0; x < MAX_X; x++)
+    {
+        for (int y = 0; y < MAX_Y; y++)
+        {
+            if (board->grid[x][y].type == EMPTY)
+            {
+                return 1; // Une position vide existe
             }
         }
     }
-    return 0;  // Aucune position vide
+    return 0; // Aucune position vide
 }
-void find_empty_position(struct game_board_t *board, struct position_t *result) {
-    for (int x = 0; x < MAX_X; x++) {
-        for (int y = 0; y < MAX_Y; y++) {
-            if (board->grid[x][y].type == EMPTY) {
-                result =make_position(x, y); // Utiliser make_position pour initialiser result
-                return;
-            }
-        }
-    }
-    result = make_position(-1, -1); // Aucun emplacement libre trouvé
+
+int wishes_to_activate()
+{
+    return rand() % 2;
+}
+int wishes_to_build()
+{
+    return rand() % 2;
 }

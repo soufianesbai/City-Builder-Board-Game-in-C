@@ -138,8 +138,8 @@ void list_neighbors(const struct position_t *p, struct position_t **ns)
         unsigned int ny = p->y + dy[i]; // Calculate the new y-coordinate
 
         if (nx < MAX_X && ny < MAX_Y)
-        {                                                        // Check if the neighbor lies within bounds)
-            struct position_t *neighbor = make_position(nx, ny); // Create the neighbor position
+        {                                              // Check if the neighbor lies within bounds)
+            struct position_t *neighbor = POS(nx, ny); // Create the neighbor position
             // Check if the neighbor is valid
             if (neighbor && is_valid_position(neighbor))
             {
