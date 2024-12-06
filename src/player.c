@@ -134,3 +134,7 @@ void print_resources(struct player_t *player)
     }
     printf("\n");
 }
+struct player_t get_random_player(struct player_t players[num_players]){
+  int random_index = rand() % num_players;
+  return players[random_index];
+}
