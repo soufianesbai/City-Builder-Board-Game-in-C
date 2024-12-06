@@ -53,5 +53,5 @@ void initialize_mines(struct game_board_t *board, unsigned int seed);
 struct empty_neighbors_position_t get_empty_neighbours(struct game_board_t *board, struct position_t *position);
 void init_players(struct player_t players[MAX_PLAYERS], unsigned int player_count);
 void activate_building(struct building_t *building, struct player_t *activating_player, struct player_t *building_owner);
-
+struct player_t get_random_player(struct player_t players[MAX_PLAYERS]);
 #endif // GAME_BOARD_H

@@ -8,15 +8,16 @@
 #define MAX_BUILDINGS_PER_PLAYER 7
 #define MAX_WORKERS_PER_PLAYER 6
 #define MAX_NAME_LENGTH 50
+#define MAX_PLAYERS 4
 
 // Structure représentant un joueur
 struct player_t
 {
-  char name[MAX_NAME_LENGTH];                             // Pointeur vers le nom du joueur
-  unsigned int resources[NUM_RESOURCES];                  // Tableau de ressources
-  struct worker_t placed_workers[MAX_WORKERS_PER_PLAYER]; // Tableau d'employés placés sur la plateau
-  struct building_t buildings[MAX_BUILDINGS_PER_PLAYER];  // Tableau de bâtiments
-  unsigned int num_placed_workers;                        // Nombre d'employé
+  char name[MAX_NAME_LENGTH];                            // Pointeur vers le nom du joueur
+  unsigned int resources[NUM_RESOURCES];                 // Tableau de ressources
+  struct worker_t workers[MAX_WORKERS_PER_PLAYER];       // Tableau d'employés placés sur la plateau
+  struct building_t buildings[MAX_BUILDINGS_PER_PLAYER]; // Tableau de bâtiments
+  unsigned int num_placed_workers;                       // Nombre d'employé
 };
 
 // Fonction pour créer un joueur
@@ -49,5 +50,6 @@ int build_building(struct building_t *building,
 
 // Fonction de test pour afficher les ressources du joueur
 void print_resources(struct player_t *player);
+struct player_t get_random_player(struct player_t players[MAX_PLAYERS]);
 
 #endif // PLAYER_H
