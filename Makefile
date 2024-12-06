@@ -101,7 +101,7 @@ project_soufiane:
 	$(CC) -c src/position.c
 	$(CC) -c src/building.c
 	$(CC) -c src/resource.c
-	$(CC) -o soufiane projet_anas.o color.o player.o board.o worker.o building.o position.o resource.o
+	$(CC) -o soufiane project_soufiane.o color.o player.o board.o worker.o building.o position.o resource.o
 anas :
 	$(CC) -c src/projet_anas.c
 	$(CC) -c src/color.c

@@ -8,7 +8,7 @@
 #include "building.h"
 
 // Fonction pour créer un joueur (sans malloc)
-struct player_t create_player(char *name, unsigned int resources[NUM_RESOURCES])
+struct player_t create_player(char *name)
 {
     struct player_t player; // Déclaration d'un joueur local sur la pile
 
@@ -16,13 +16,12 @@ struct player_t create_player(char *name, unsigned int resources[NUM_RESOURCES])
     strncpy(player.name, name, MAX_NAME_LENGTH);
     player.name[MAX_NAME_LENGTH - 1] = '\0'; // S'assurer que le nom est nul-terminé
 
-    // Initialiser les ressources
     for (int i = 0; i < NUM_RESOURCES; i++)
     {
-        player.resources[i] = resources[i];
+        player.resources[i] = 0; // Initialiser les ressources à 0
     }
 
-    // Initialiser les travailleurs
+    // Initialiser les employés
     for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++)
     {
         player.workers[i] = (struct worker_t){0}; // Initialisation par défaut

@@ -9,6 +9,8 @@
 #include "resource.h"
 #include "color.h"
 
+#define NUM_ROUNDS 4
+
 // Function to create an empty game board
 void create_game_board(struct game_board_t *board)
 {
@@ -136,4 +138,204 @@ struct empty_neighbors_position_t get_empty_neighbours(struct game_board_t *boar
         }
     }
     return empty_neighbours; // Retourner la liste des voisins vides
+}
+
+// Fonction pour afficher le plateau avec les informations demandées
+void display_board(struct cell_t board[MAX_X][MAX_Y])
+{
+    // Affichage des indices de colonnes
+    printf("   ");
+    for (int x = 0; x < MAX_X; x++)
+    {
+        printf("%3d ", x);
+    }
+    printf("\n");
+
+    // Affichage de la grille avec les numéros de ligne et contenu des cellules
+    for (int y = 0; y < MAX_Y; y++)
+    {
+        printf("%3d", y); // Affichage du numéro de ligne
+
+        for (int x = 0; x < MAX_X; x++)
+        {
+            struct cell_t *cell = &board[x][y];
+
+            // Affichage de la cellule selon son type
+            if (cell->type == EMPTY)
+            {
+                printf("  .  "); // Case vide
+            }
+            else if (cell->type == MINE)
+            {
+                struct mine_t *mine = (struct mine_t *)cell->data;
+                const char *resource_name;
+                const char *resource_color;
+
+                // Choisir la couleur et le nom de la ressource en fonction du type
+                switch (mine->type)
+                {
+                case CORN:
+                    resource_name = "CORN";
+                    printf("%s%-5s%s", color_start(YELLOW), resource_name, color_stop());
+
+                    break;
+                case GOLD:
+                    resource_name = "GOLD";
+                    printf("%s%-5s%s", color_start(YELLOW), resource_name, color_stop());
+
+                    break;
+                case WOOD:
+                    resource_name = "WOOD";
+                    printf("%s%-5s%s", color_start(YELLOW), resource_name, color_stop());
+
+                    break;
+                case STONE:
+                    resource_name = "STONE";
+                    printf("%s%-5s%s", color_start(YELLOW), resource_name, color_stop());
+
+                    break;
+                default:
+                    resource_name = "NOTHING";
+                    printf("  .  ");
+                    break;
+                }
+
+                // Afficher la ressource avec sa couleur
+                printf("%-5s%s", resource_name, color_stop());
+            }
+            else if (cell->type == BUILDING)
+            {
+                struct building_t *building = (struct building_t *)cell->data;
+                printf("%-5s%s", building->name, color_stop()); // Affiche le bâtiment avec couleur
+            }
+        }
+        printf("\n");
+    }
+}
+
+void recuperer_ressources(struct game_board_t *board, struct position_t *position, struct player_t *player)
+{
+    struct cell_t *cell = &board->grid[PX(position)][PY(position)];
+    if (cell->type == MINE)
+    {
+        int *mine_resources = (int *)cell->data; // Accès aux ressources de la mine
+        for (int i = 0; i < NUM_RESOURCES; i++)
+        {
+            player->resources[i] += mine_resources[i]; // Ajout des ressources à l'inventaire du joueur
+        }
+        printf("%s a récupéré des ressources à la mine (%d, %d).\n", player->name, PX(position), PY(position));
+    }
+    else
+    {
+        printf("Aucune mine à la position (%d, %d).\n", PX(position), PY(position));
+    }
+}
+
+void play_turns(struct player_t *players, int player_count, struct game_board_t *board)
+{
+    for (int turn = 0; turn < MAX_TURNS; turn++)
+    {
+        printf("\nTour %d:\n", turn + 1);
+        for (int i = 0; i < player_count; i++)
+        {
+            // Appel de la fonction qui permet au joueur de jouer son tour
+            play_turn(&players[i], board);
+        }
+    }
+}
+
+void play_round(struct player_t *players, int num_players, struct game_board_t *board)
+{
+    for (int i = 0; i < num_players; i++)
+    {
+        play_turn(&players[i], board);
+    }
+}
+
+void init_players(struct player_t players[MAX_PLAYERS], unsigned int player_count)
+{
+    if (player_count > MAX_PLAYERS)
+    {
+        printf("Erreur : le nombre de joueurs dépasse la limite (%d).\n", MAX_PLAYERS);
+        return;
+    }
+
+    int used_colors[MAX_COLORS] = {0};
+    for (int i = 0; i < player_count; i++)
+    {
+        enum color_t color;
+        do
+        {
+            color = rand() % MAX_COLORS;
+        } while (used_colors[color]);
+        used_colors[color] = 1;
+
+        players[i] = create_player(color_to_string(color));
+        printf("%s%s%s\033[0m a été ajouté en tant que joueur %d.\n", color_start(color), color_to_string(color), color_stop(), i + 1);
+    }
+
+    printf("Le jeu commence avec %d joueurs.\n", player_count);
+}
+
+void activate_neighbor_buildings(struct player_t *activating_player, struct game_board_t *board)
+{
+    for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++)
+    {
+        struct worker_t *worker = &activating_player->placed_workers[i];
+
+        // Vérifier si l'employé est placé sur le plateau
+        if (!worker->is_placed)
+        {
+            continue;
+        }
+
+        // Obtenir les positions voisines
+        struct position_t neighbors[MAX_NEIGHBORS];
+        int neighbor_count = get_neighbors(worker->position, neighbors, board);
+
+        for (int j = 0; j < neighbor_count; j++)
+        {
+            struct position_t neighbor = neighbors[j];
+
+            // Vérifier s'il y a un bâtiment sur cette position
+            struct building_t *building = get_building_at_position(board, neighbor);
+            if (building == NULL)
+            {
+                continue;
+            }
+
+            // Obtenir le propriétaire du bâtiment
+            struct player_t *building_owner = get_building_owner(board, neighbor);
+
+            // Vérifier si le joueur actif peut activer le bâtiment
+            if (can_afford(activating_player, building->costs))
+            {
+                // Déduction des coûts
+                for (int k = 0; k < NUM_RESOURCES; k++)
+                {
+                    activating_player->resources[k] -= building->costs[k];
+                }
+
+                // Ajout des ressources fournies par le bâtiment
+                for (int k = 0; k < NUM_RESOURCES; k++)
+                {
+                    activating_player->resources[k] += building->supplies[k];
+                }
+
+                // Transfert des coûts au propriétaire
+                for (int k = 0; k < NUM_RESOURCES; k++)
+                {
+                    building_owner->resources[k] += building->costs[k];
+                }
+
+                printf("%s a activé le bâtiment %s appartenant à %s.\n",
+                       activating_player->name, building->name, building_owner->name);
+            }
+            else
+            {
+                printf("%s n'a pas assez de ressources pour activer le bâtiment %s.\n",
+                       activating_player->name, building->name);
+            }
+        }
+    }
 }

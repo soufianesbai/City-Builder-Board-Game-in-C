@@ -12,14 +12,15 @@
 // Structure représentant un joueur
 struct player_t
 {
-  char name[MAX_NAME_LENGTH];                            // Pointeur vers le nom du joueur
-  unsigned int resources[NUM_RESOURCES];                 // Tableau de ressources
-  struct worker_t workers[MAX_WORKERS_PER_PLAYER];       // Tableau de travailleurs
-  struct building_t buildings[MAX_BUILDINGS_PER_PLAYER]; // Tableau de bâtiments
+  char name[MAX_NAME_LENGTH];                             // Pointeur vers le nom du joueur
+  unsigned int resources[NUM_RESOURCES];                  // Tableau de ressources
+  struct worker_t placed_workers[MAX_WORKERS_PER_PLAYER]; // Tableau d'employés placés sur la plateau
+  struct building_t buildings[MAX_BUILDINGS_PER_PLAYER];  // Tableau de bâtiments
+  unsigned int num_placed_workers;                        // Nombre d'employé
 };
 
 // Fonction pour créer un joueur
-struct player_t create_player(char *name, unsigned int resources[NUM_RESOURCES]);
+struct player_t create_player(char *name);
 
 // Fonction pour ajouter un bâtiment au joueur
 int add_building(struct player_t *player, struct building_t *building);

@@ -1,40 +1,41 @@
 #include <stdio.h>
-#include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "color.h"
 #include "position.h"
+#include "resource.h"
+#include "worker.h"
+#include "building.h"
+#include "player.h"
 #include "board.h"
+#include "placement.h"
 
-#define NUM_ROUNDS 3
-
-struct game_board_t board;
+#define NUM_ROUNDS 4
 
 int main(int argc, char *argv[])
 {
-
-  int num_player = argc - 1;        // on écrit en arguments les noms des joueurs
-  struct player_t player[argc - 1]; // tableau des joueurs
-  for (int i = 0; i < argc - 1; i++)
+  int i = 1;
+  int seed;
+  unsigned int num_players;
+  int c = 0;
+  while (i < argc)
   {
-    strcpy(player[i].name, argv[i + 1]); // remplir le champ "name" par les noms donnés en input
-    for (int j = 0; j < NUM_RESOURCES; j++)
-    {
-      player[i].resources[j] = 0;
-    }
-    for (int j = 0; j < MAX_WORKERS_PER_PLAYER; j++)
-    {
-      player[i].workers[j] = (struct worker_t){0}; // Initialisation des employés à 0
-    }
-    for (int j = 0; j < MAX_BUILDINGS_PER_PLAYER; j++)
-    {
-      player[i].buildings[j] = (struct building_t){0}; // Initialisation des bâtiments à 0
-    }
-  }
-  for (int i = 0; i < num_player; i++)
-  {
-    printf("Joueur %d : %s\n", i + 1, player[i].name);
+    if ((strcmp(argv[i], "-s") == 0) && (i < argc - 1))
+      seed = atoi(argv[i + 1]);
+    if ((strcmp(argv[i], "-p") == 0) && (i < argc - 1))
+      num_players = atoi(argv[i + 1]);
+    if ((strcmp(argv[i], "-c") == 0) && (i < argc - 1))
+      c = atoi(argv[i + 1]);
   }
 
-  return 1;
+  struct game_board_t board;
+  struct player_t players[MAX_PLAYERS];
+  struct position_t empty_positions[MAX_X * MAX_Y];
+
+  srand(seed);
+  create_game_board(&board);
+  init_players(players, num_players);
+
+  return 0;
 }

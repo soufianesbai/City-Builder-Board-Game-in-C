@@ -13,6 +13,7 @@ struct worker_t
     char name[MAX_NAME_LENGTH];                   // Nom de l'employé
     unsigned int maintenance_cost[NUM_RESOURCES]; // Coût d'entretien (tableau des ressources)
     struct position_t *position;                  // Position de l'employé
+    int is_placed;
 };
 
 // Fonction pour initialiser un employé avec un nom et des coûts d'entretien
