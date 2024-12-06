@@ -4,6 +4,7 @@
 
 #include "position.h"
 #define NUM_RESOURCES 6
+
 struct position_t
 {
     unsigned int x;

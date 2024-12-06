@@ -6,6 +6,8 @@
 #include "worker.h"
 #include "building.h"
 #include "position.h"
+#include "resource.h"
+#include "color.h"
 
 // Function to create an empty game board
 void create_game_board(struct game_board_t *board)
@@ -79,7 +81,7 @@ void initialize_mines(struct game_board_t *board, unsigned int seed)
     int num_mines = (MAX_X * MAX_Y) / 4;
     int mines_placed = 0;
 
-    mine_type mine_types[] = {CORN, STONE, FISH, WOOD};
+    enum resource_t mine_types[] = {CORN, STONE, FISH, WOOD};
     int mine_type_index = 0;
 
     while (mines_placed < num_mines)
@@ -88,7 +90,7 @@ void initialize_mines(struct game_board_t *board, unsigned int seed)
         {
             for (int j = 0; j < MAX_Y; j++)
             {
-                struct position *position = POS(i, j);
+                struct position_t *position = POS(i, j);
                 if (board->grid[i][j].type == EMPTY)
                 {
                     struct mine_t mine;
@@ -111,7 +113,7 @@ void initialize_mines(struct game_board_t *board, unsigned int seed)
 }
 
 // Fonction qui renvoie une liste de voisins vides
-struct empty_neighbors_position_t get_empty_neighbours(struct game_board_t *board, struct position_t *pos)
+struct empty_neighbors_position_t get_empty_neighbours(struct game_board_t *board, struct position_t *position)
 {
     int directions[8][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {1, 1}, {-1, 1}, {1, -1}};
     struct empty_neighbors_position_t empty_neighbours = {{0}, 0}; // Initialise la liste des voisins vides avec 0 voisins
@@ -119,8 +121,8 @@ struct empty_neighbors_position_t get_empty_neighbours(struct game_board_t *boar
     // Parcourir les 8 directions
     for (int i = 0; i < 8; i++)
     {
-        int nx = PX(pos) + directions[i][0];
-        int ny = PY(pos) + directions[i][1];
+        int nx = PX(position) + directions[i][0];
+        int ny = PY(position) + directions[i][1];
 
         // Vérifier si la position est valide (dans les limites du plateau)
         if (nx >= 0 && nx < MAX_X && ny >= 0 && ny < MAX_Y)

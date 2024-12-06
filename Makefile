@@ -93,7 +93,7 @@ placement:
 	$(CC) -o placement placement.o test_placement.o board.o worker.o building.o position.o resource.o
 
 project_soufiane:
-	$(CC) -c src/projet_soufiane.c
+	$(CC) -c src/project_soufiane.c
 	$(CC) -c src/color.c
 	$(CC) -c src/player.c
 	$(CC) -c src/board.c
