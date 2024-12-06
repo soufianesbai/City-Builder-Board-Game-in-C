@@ -1,6 +1,6 @@
 #ifndef GAME_BOARD_H
 #define GAME_BOARD_H
-
+#define num_players 3
 #include "resource.h"
 #include "placement.h"
 #include "position.h"
@@ -60,5 +60,5 @@ void initialize_mines(struct game_board_t *board, unsigned int seed);
 // Fonction qui renvoie une liste de pointeurs vers les positions des voisins vides
 
 struct empty_neighbors_position_t get_empty_neighbours(struct game_board_t *board, struct position_t *position);
-
+struct player_t get_random_player(struct player_t players[num_players]);
 #endif // GAME_BOARD_H

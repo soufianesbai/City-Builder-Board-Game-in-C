@@ -48,5 +48,6 @@ int build_building(struct building_t *building,
 
 // Fonction de test pour afficher les ressources du joueur
 void print_resources(struct player_t *player);
-
+struct player_t get_random_player(struct player_t players[num_players]);
+							 
 #endif // PLAYER_H
