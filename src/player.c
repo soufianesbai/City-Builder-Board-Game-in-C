@@ -26,7 +26,7 @@ void init_player(player_t *player, const char *name, unsigned int num_workers)
     }
 
     player->num_free_workers = num_workers;
-    for (int i = 0; i < num_workers; i++)
+    for (unsigned int i = 0; i < num_workers; i++)
     {
         if (worker_index < MAX_TOTAL_WORKERS)
         {
@@ -78,6 +78,7 @@ int can_afford(player_t *player, building_t *building, char *action)
     {
         return (resource_le_than(building->value, player->resources)) && (player->num_buildings < MAX_BUILDINGS_PER_PLAYER);
     }
+    return 0;
 }
 
 void print_resources(player_t *player)

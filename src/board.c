@@ -40,7 +40,7 @@ void init_players(player_t *players[MAX_PLAYERS], unsigned int num_players, unsi
     }
 
     int used_colors[MAX_COLORS] = {0};
-    for (int i = 0; i < num_players; i++)
+    for (unsigned int i = 0; i < num_players; i++)
     {
         enum color_t color;
         do
@@ -287,7 +287,6 @@ void show_board(board_t *board)
             {
                 mine_t *mine = (mine_t *)cell->data;
                 const char *resource_name;
-                const char *resource_color;
 
                 switch (mine->type)
                 {
@@ -411,8 +410,8 @@ void build_building(player_t *players[MAX_PLAYERS], unsigned int num_players, pl
     resource_sub(player->resources, building->costs, player->resources);
     place_building(board, worker->position, building);
     player->buildings[player->num_buildings++] = building;
-    for (int i = 0; i < num_players; i++) {
-        if (players[i] = player) {
+    for (unsigned int i = 0; i < num_players; i++) {
+        if (players[i] == player) {
             building->owner_index = i;
         }
     }
@@ -494,12 +493,12 @@ player_t *next_player(player_t *players[MAX_PLAYERS], int num_players, player_t 
 
 void reset_board(board_t *board, player_t *players[MAX_PLAYERS], unsigned int num_players, unsigned int num_workers)
 {
-    for (int player_index = 0; player_index < num_players; player_index++)
+    for (unsigned int player_index = 0; player_index < num_players; player_index++)
     {
         player_t *current_player = players[player_index];
         unsigned int total_to_pay[NUM_RESOURCES] = {0};
 
-        for (int i = current_player->num_free_workers;; i < num_workers, i++)
+        for (unsigned int i = current_player->num_free_workers; i < num_workers; i++)
         {
             worker_t *worker = current_player->workers[i];
             resource_add(total_to_pay, worker->maintenance_cost, total_to_pay);
@@ -513,7 +512,7 @@ void reset_board(board_t *board, player_t *players[MAX_PLAYERS], unsigned int nu
         {
             current_player->is_eliminated = 1;
             current_player->num_buildings = 0;
-            for (int k = 0; k < current_player->num_buildings; k++)
+            for (unsigned int k = 0; k < current_player->num_buildings; k++)
             {
                 struct position_t *building_position = current_player->buildings[k]->position;
                 cell_t *building_cell = &board->grid[PX(building_position)][PY(building_position)];
@@ -533,7 +532,7 @@ void reset_board(board_t *board, player_t *players[MAX_PLAYERS], unsigned int nu
 int remaining_players(player_t *players[MAX_PLAYERS], unsigned num_players)
 {
     int count = 0;
-    for (int i = 0; i < num_players; i++)
+    for (unsigned int i = 0; i < num_players; i++)
     {
         player_t *player = players[i];
         if (player->is_eliminated == 0)
@@ -545,13 +544,13 @@ int remaining_players(player_t *players[MAX_PLAYERS], unsigned num_players)
 }
 
 
-void is_winner(int num_players, player_t *players[MAX_PLAYERS]) {
+void is_winner(unsigned int num_players, player_t *players[MAX_PLAYERS]) {
     unsigned int max_gold = 0;
     unsigned int num_winners = 0;
     player_t *winner = NULL; 
     player_t *winners[MAX_PLAYERS]; 
 
-    for (int i = 0; i < num_players; i++) {
+    for (unsigned int i = 0; i < num_players; i++) {
         player_t *player = players[i]; 
         if (player->resources[GOLD] > max_gold) {
             max_gold = player->resources[GOLD];
@@ -559,7 +558,7 @@ void is_winner(int num_players, player_t *players[MAX_PLAYERS]) {
         }
     }
 
-    for (int i = 0; i < num_players; i++) {
+    for (unsigned int i = 0; i < num_players; i++) {
         player_t *player = players[i];
         if (player->resources[GOLD] == max_gold) {
             winners[num_winners++] = player; 
@@ -570,7 +569,7 @@ void is_winner(int num_players, player_t *players[MAX_PLAYERS]) {
         printf("%s is the WINNER by GOLD\n", color_to_string(winner->color));
     } else {
         printf("There is a tie between %d players for the maximum gold:\n", num_winners);
-        for (int i = 0; i < num_winners; i++) {
+        for (unsigned int i = 0; i < num_winners; i++) {
             printf("%s\n", color_to_string(winners[i]->color));
         }
     }
@@ -622,12 +621,9 @@ void game_loop(board_t *board, player_t *players[MAX_PLAYERS], int num_players)
     //show_players(players, num_players);
     //show_workers(players, num_workers);
     player_t *current_player = NULL;
-    building_t *array_affordable_buildings[MAX_BUILDINGS_PER_PLAYER] = {};
-    enum color_t color;
     for (int i = 0; i < NUM_ROUNDS; i++)
     {
         current_player = get_random_player(players, num_players);
-        color = current_player->color;
         if (remaining_players(players, num_players) <= 1)
         {
             break;
@@ -635,7 +631,6 @@ void game_loop(board_t *board, player_t *players[MAX_PLAYERS], int num_players)
         while (current_player->is_eliminated)
         {
             current_player = next_player(players, num_players, current_player);
-            color = current_player->color;
         }
         printf("Round %d - It's %s's turn!\n", i + 1, current_player->name);
         printf("Remaining players: %d\n", remaining_players(players, num_players));
@@ -656,7 +651,6 @@ void game_loop(board_t *board, player_t *players[MAX_PLAYERS], int num_players)
                 activate_buildings(players, current_player, board);
             }
             current_player = next_player(players, num_players, current_player);
-            color = current_player->color;
             reset_board(board, players, num_players, num_workers);
             //show_players(players);
             show_board(board);
