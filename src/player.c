@@ -2,13 +2,21 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "player.h"
+#include "color.h"
+#include "position.h"
 #include "resource.h"
+#include "player.h"
 
-player_t *init_player(char *name, unsigned int num_workers)
+#define MAX_TOTAL_WORKERS (MAX_PLAYERS * MAX_WORKERS_PER_PLAYER)
+#define MAX_TOTAL_BUILDINGS (MAX_PLAYERS * MAX_BUILDINGS_PER_PLAYER)
+
+static worker_t all_workers[MAX_TOTAL_WORKERS];
+static building_t all_buildings[MAX_TOTAL_BUILDINGS];
+static int worker_index = 0; 
+static int building_index = 0; 
+
+void init_player(player_t *player, const char *name, unsigned int num_workers)
 {
-    player_t *player;
-
     strncpy(player->name, name, MAX_NAME_LENGTH);
     player->name[MAX_NAME_LENGTH - 1] = '\0';
 
@@ -17,19 +25,32 @@ player_t *init_player(char *name, unsigned int num_workers)
         player->resources[i] = 0;
     }
 
-    for (int i = 0; i < MAX_WORKERS_PER_PLAYER; i++)
+    player->num_free_workers = num_workers;
+    for (int i = 0; i < num_workers; i++)
     {
-        player->workers[i] = (worker_t){0};
+        if (worker_index < MAX_TOTAL_WORKERS)
+        {
+            player->workers[i] = &all_workers[worker_index++];
+        }
+        else
+        {
+            printf("Erreur : Pas assez de workers disponibles.\n");
+            exit(1);
+        }
     }
 
+    player->num_buildings = 0;
     for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++)
     {
-        player->buildings[i] = (building_t){0};
+        if (building_index < MAX_TOTAL_BUILDINGS)
+        {
+            player->buildings[i] = &all_buildings[building_index++];
+        }
+        else
+        {
+            player->buildings[i] = NULL; 
+        }
     }
-
-    player->num_free_workers = num_workers;
-
-    return player;
 }
 
 void update_resources(player_t *player, unsigned int change[NUM_RESOURCES])

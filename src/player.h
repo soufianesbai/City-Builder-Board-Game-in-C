@@ -2,6 +2,7 @@
 #define PLAYER_H
 
 #include "resource.h"
+#include "color.h"
 
 #define MAX_BUILDINGS_PER_PLAYER 7
 #define MAX_WORKERS_PER_PLAYER 6
@@ -23,7 +24,7 @@ typedef struct
   unsigned int costs[NUM_RESOURCES];
   unsigned int supplies[NUM_RESOURCES];
   struct position_t *position;
-  player_t *owner;
+  unsigned int owner_index;
 } building_t;
 
 typedef struct
@@ -35,10 +36,10 @@ typedef struct
   building_t *buildings[MAX_BUILDINGS_PER_PLAYER];
   unsigned int num_free_workers;
   unsigned int num_buildings;
-  unsigned int is_eliminated
+  unsigned int is_eliminated;
 } player_t;
 
-player_t *init_player(char *name, unsigned int num_workers);
+void init_player(player_t *player, const char *name, unsigned int num_workers);
 void update_resources(player_t *player, unsigned int change[NUM_RESOURCES]);
 int can_afford(player_t *player, building_t *building, char *action);
 void print_resources(player_t *player);

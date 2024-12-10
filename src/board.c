@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
+#include <string.h>
 
 #include "color.h"
 #include "position.h"
@@ -11,10 +11,12 @@
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
 
-static building_t *buildings[4] = {{"Farm", {0, 0, 0, 1, 0, 0}, {0, 0, 0, 0, 0, 3}, {0, 0, 0, 0, 0, 1}, {0, 1, 0, 0, 0, 0}},
-                            {"Sawmill", {0, 0, 0, 2, 0, 0}, {0, 0, 0, 0, 0, 4}, {0, 0, 0, 0, 0, 1}, {0, 0, 0, 3, 0, 0}},
-                            {"Pontoon", {0, 0, 0, 3, 0, 0}, {0, 0, 0, 0, 0, 5}, {0, 0, 0, 0, 0, 1}, {0, 0, 2, 0, 0, 0}},
-                            {"Quarry", {0, 0, 0, 3, 0, 0}, {0, 0, 0, 0, 0, 5}, {0, 0, 0, 0, 0, 2}, {0, 0, 0, 0, 2, 0}}};
+static building_t buildings[4] = {
+    {"Farm", {0, 0, 0, 1, 0, 0}, {0, 0, 0, 0, 0, 3}, {0, 0, 0, 0, 0, 1}, {0, 1, 0, 0, 0, 0}, NULL, -1},
+    {"Sawmill", {0, 0, 0, 2, 0, 0}, {0, 0, 0, 0, 0, 4}, {0, 0, 0, 0, 0, 1}, {0, 0, 0, 3, 0, 0}, NULL, -1},
+    {"Pontoon", {0, 0, 0, 3, 0, 0}, {0, 0, 0, 0, 0, 5}, {0, 0, 0, 0, 0, 1}, {0, 0, 2, 0, 0, 0}, NULL, -1},
+    {"Quarry", {0, 0, 0, 3, 0, 0}, {0, 0, 0, 0, 0, 5}, {0, 0, 0, 0, 0, 2}, {0, 0, 0, 0, 2, 0}, NULL, -1}
+};
 
 void init_board(board_t *board)
 {
@@ -47,7 +49,7 @@ void init_players(player_t *players[MAX_PLAYERS], unsigned int num_players, unsi
         } while (used_colors[color]);
         used_colors[color] = 1;
 
-        players[i] = init_player(color_to_string(color), num_workers);
+        init_player(players[i], color_to_string(color), num_workers);
         printf("%s%s%s a été ajouté en tant que joueur %d.\n", color_start(color), color_to_string(color), color_stop(), i + 1);
     }
 
@@ -57,10 +59,11 @@ void init_players(player_t *players[MAX_PLAYERS], unsigned int num_players, unsi
 void init_workers(player_t* players[MAX_PLAYERS], int num_players, int num_workers)
 {
     for (int i = 0; i < num_players; i++) {
-        player_t *player = &players[i];
+        player_t *player = players[i];
         for (int j = 0; j < num_workers; j++) {
-            worker_t *worker = &player->workers[j];
-            snprintf(worker->name, MAX_NAME_LENGTH, "worker_%s_%d",player->name, j); 
+            worker_t *worker = player->workers[j];
+            int available_space = MAX_NAME_LENGTH - strlen("worker_") - 10;  
+            snprintf(worker->name, MAX_NAME_LENGTH, "worker_%.*s_%d", available_space, player->name, j); 
             int init_worker_resources = rand() % NUM_RESOURCES;
             memset(worker->maintenance_cost, 0, sizeof(worker->maintenance_cost));
             worker->maintenance_cost[init_worker_resources] = 1;
@@ -107,15 +110,14 @@ void init_mines(board_t *board)
 void place_worker(board_t *board, struct position_t *position, worker_t *worker)
 {
     if (!is_valid_position(position))
-        return 0;
+        return;
 
     if (board->grid[PX(position)][PY(position)].type != EMPTY && board->grid[PX(position)][PY(position)].type != WORKER)
     {
-        return 0;
+        return ;
     }
     board->grid[PX(position)][PY(position)].type = WORKER;
     board->grid[PX(position)][PY(position)].data = worker;
-    return 1;
 }
 
 unsigned int total_resources(struct position_t *position, board_t *board)
@@ -260,7 +262,7 @@ empty_neighbors_position_t get_empty_neighbours(board_t *board, struct position_
     return empty_neighbours;
 }
 
-void show_board(cell_t board[MAX_X][MAX_Y])
+void show_board(board_t *board)
 {
     printf("   ");
     for (int x = 0; x < MAX_X; x++)
@@ -275,7 +277,7 @@ void show_board(cell_t board[MAX_X][MAX_Y])
 
         for (int x = 0; x < MAX_X; x++)
         {
-            cell_t *cell = &board[x][y];
+            cell_t *cell = &board->grid[x][y];
 
             if (cell->type == EMPTY)
             {
@@ -283,7 +285,7 @@ void show_board(cell_t board[MAX_X][MAX_Y])
             }
             else if (cell->type == MINE)
             {
-                mine_t *mine = (struct mine_t *)cell->data;
+                mine_t *mine = (mine_t *)cell->data;
                 const char *resource_name;
                 const char *resource_color;
 
@@ -319,7 +321,7 @@ void show_board(cell_t board[MAX_X][MAX_Y])
             }
             else if (cell->type == BUILDING)
             {
-                building_t *building = (struct building_t *)cell->data;
+                building_t *building = (building_t *)cell->data;
                 printf("%-5s%s", building->name, color_stop());
             }
         }
@@ -351,9 +353,9 @@ void collect_resources(board_t *board, struct position_t *position, player_t *pl
     }
 }
 
-void activate_buildings(player_t *activating_player, board_t *board)
+void activate_buildings(player_t *players[MAX_PLAYERS],player_t *activating_player, board_t *board)
 {
-    worker_t *worker = &activating_player->workers[activating_player->num_free_workers];
+    worker_t *worker = activating_player->workers[activating_player->num_free_workers];
 
     struct position_t *neighbors[MAX_NEIGHBORS];
     list_neighbors(worker->position, neighbors);
@@ -384,16 +386,18 @@ void activate_buildings(player_t *activating_player, board_t *board)
         int building_index = rand() % num_neighbor_buildings;
         struct position_t *neighbor_building = neighbors[list_indices_neighbor_buildings[building_index]];
         cell_t *building_cell = &board->grid[PX(neighbor_building)][PY(neighbor_building)];
-        resource_add(activating_player->resources, ((building_t *)building_cell->data)->supplies, activating_player->resources);
-        resource_sub(activating_player->resources, ((building_t *)building_cell->data)->costs, activating_player->resources);
-        resource_add(((building_t *)building_cell->data)->owner, ((building_t *)building_cell->data)->costs, ((building_t *)building_cell->data)->owner);
-        printf("%s activated the %s in position (%d, %d)\n", activating_player->name, ((building_t *)building_cell->data)->name, PX(((building_t *)building_cell->data)->position), PY(((building_t *)building_cell->data)->position));
+        building_t *building = (building_t *)building_cell->data;
+        player_t *owner = players[building->owner_index];
+        resource_add(activating_player->resources, building->supplies, activating_player->resources);
+        resource_sub(activating_player->resources, building->costs, activating_player->resources);
+        resource_add(owner->resources, building->costs, owner->resources);
+        printf("%s activated the %s in position (%d, %d)\n", activating_player->name, building->name, PX(building->position), PY(building->position));
     }
 }
 
-void build_building(player_t *player, board_t *board)
+void build_building(player_t *players[MAX_PLAYERS], unsigned int num_players, player_t *player, board_t *board)
 {
-    worker_t *worker = &player->workers[player->num_free_workers];
+    worker_t *worker = player->workers[player->num_free_workers];
 
     int count_affordable = 0;
     building_t *array_affordable_buildings[MAX_BUILDINGS_PER_PLAYER];
@@ -405,11 +409,14 @@ void build_building(player_t *player, board_t *board)
     int decision = rand() % count_affordable;
     building_t *building = array_affordable_buildings[decision];
     resource_sub(player->resources, building->costs, player->resources);
-    place_building(board, player, worker->position, building);
+    place_building(board, worker->position, building);
     player->buildings[player->num_buildings++] = building;
+    for (int i = 0; i < num_players; i++) {
+        if (players[i] = player) {
+            building->owner_index = i;
+        }
+    }
     printf("%s builded a %s in position (%d, %d)\n", player->name, building->name, PX(worker->position), PY(worker->position));
-
-    return 1;
 }
 
 void affordable_buildings(building_t *array_affordable_buildings[4], player_t *player, char *action)
@@ -428,32 +435,6 @@ void affordable_buildings(building_t *array_affordable_buildings[4], player_t *p
     {
         array_affordable_buildings[count] = NULL;
     }
-}
-
-int buy_building(player_t *player, unsigned int cost[NUM_RESOURCES])
-{
-    if (can_afford(player, cost))
-    {
-        resource_sub(player->resources, cost, player->resources);
-        return 1;
-    }
-    else
-    {
-        return 0;
-    }
-}
-
-int add_building(player_t *player, building_t *building)
-{
-    for (int i = 0; i < MAX_BUILDINGS_PER_PLAYER; i++)
-    {
-        if (player->buildings[i].name[0] == '\0')
-        {
-            player->buildings[i] = building;
-            return 1;
-        }
-    }
-    return 0;
 }
 
 int exists_empty_position(board_t *board)
@@ -476,65 +457,75 @@ int player_wishes()
     return rand() % 2;
 }
 
-player_t *get_random_player(player_t players[MAX_PLAYERS], int num_players)
+player_t *get_random_player(player_t *players[MAX_PLAYERS], int num_players)
 {
     int i = rand() % num_players;
-    return &(players[i]);
+    return players[i];
 }
 
 player_t *next_player(player_t *players[MAX_PLAYERS], int num_players, player_t *current_player)
 {
+    if (current_player == NULL || num_players == 0) {
+        return NULL;
+    }
+
     unsigned int player_index = -1;
     for (int i = 0; i < MAX_PLAYERS; i++)
     {
-        player_t *player = &players[i];
-        if (player == current_player)
+        if (players[i] == current_player)
         {
             player_index = (i == num_players - 1) ? 0 : i + 1;
             break;
         }
     }
-    while (players[player_index % num_players]->is_eliminated == 1)
+    int attempts = 0;
+    while (players[player_index % num_players]->is_eliminated == 1 && attempts < num_players )
     {
         player_index++;
+        attempts++;
     }
-    return &players[player_index % num_players];
+
+    if (attempts == num_players) {
+        return NULL;
+    }
+
+    return players[player_index % num_players];
 }
 
 void reset_board(board_t *board, player_t *players[MAX_PLAYERS], unsigned int num_players, unsigned int num_workers)
 {
     for (int player_index = 0; player_index < num_players; player_index++)
     {
-        player_t *player = &players[player_index];
-        unsigned int total_to_pay[NUM_RESOURCES] = 0;
+        player_t *current_player = players[player_index];
+        unsigned int total_to_pay[NUM_RESOURCES] = {0};
 
-        for (int i = player->num_free_workers;; i < num_workers, i++)
+        for (int i = current_player->num_free_workers;; i < num_workers, i++)
         {
-            worker_t *worker = &player->workers[i];
+            worker_t *worker = current_player->workers[i];
             resource_add(total_to_pay, worker->maintenance_cost, total_to_pay);
-            struct position_t *worker_position = player->workers[i]->position;
+            struct position_t *worker_position = current_player->workers[i]->position;
             cell_t *worker_cell = &board->grid[PX(worker_position)][PY(worker_position)];
             worker_cell->type = EMPTY;
             worker_cell->data = NULL;
         }
 
-        if (resource_le_than(total_to_pay, player->resources))
+        if (resource_le_than(total_to_pay, current_player->resources))
         {
-            player->is_eliminated = 1;
-            player->num_buildings = 0;
-            for (int k = 0; k < player->num_buildings; k++)
+            current_player->is_eliminated = 1;
+            current_player->num_buildings = 0;
+            for (int k = 0; k < current_player->num_buildings; k++)
             {
-                struct position_t *building_position = player->buildings[k]->position;
+                struct position_t *building_position = current_player->buildings[k]->position;
                 cell_t *building_cell = &board->grid[PX(building_position)][PY(building_position)];
                 building_cell->type = EMPTY;
                 building_cell->data = NULL;
             }
-            printf("%s is eliminated!!\n", color_to_string(player->color));
+            printf("%s is eliminated!!\n", color_to_string(current_player->color));
         }
         else
         {
-            resource_sub(player->resources, total_to_pay, player->resources);
-            printf("%s payed all of his employees\n", color_to_string(player->color));
+            resource_sub(current_player->resources, total_to_pay, current_player->resources);
+            printf("%s payed all of his employees\n", color_to_string(current_player->color));
         }
     }
 }
@@ -544,8 +535,8 @@ int remaining_players(player_t *players[MAX_PLAYERS], unsigned num_players)
     int count = 0;
     for (int i = 0; i < num_players; i++)
     {
-        player_t *players = &players[i];
-        if (players->is_eliminated == 0)
+        player_t *player = players[i];
+        if (player->is_eliminated == 0)
         {
             count++;
         }
@@ -553,24 +544,6 @@ int remaining_players(player_t *players[MAX_PLAYERS], unsigned num_players)
     return count;
 }
 
-void show_winner(player_t *players[MAX_PLAYERS], unsigned int num_players)
-{
-    if (remaining_players(players, num_players) > 1)
-    {
-        is_winner(num_players);
-    }
-    else if (remaining_players(players, num_players) == 1)
-    {
-        player_t *player = &players[0];
-        while (player->is_eliminated)
-        {
-            player = next_player(players, num_players, player);
-        }
-        printf("%s Is The Winner!\n", color_to_string(player->color));
-    }
-    else
-        printf("GAME OVER , all players lost :(\n");
-}
 
 void is_winner(int num_players, player_t *players[MAX_PLAYERS]) {
     unsigned int max_gold = 0;
@@ -603,6 +576,24 @@ void is_winner(int num_players, player_t *players[MAX_PLAYERS]) {
     }
 }
 
+void show_winner(player_t *players[MAX_PLAYERS], unsigned int num_players)
+{
+    if (remaining_players(players, num_players) > 1)
+    {
+        is_winner(num_players, players);
+    }
+    else if (remaining_players(players, num_players) == 1)
+    {
+        player_t *player = players[0];
+        while (player->is_eliminated)
+        {
+            player = next_player(players, num_players, player);
+        }
+        printf("%s Is The Winner!\n", color_to_string(player->color));
+    }
+    else
+        printf("GAME OVER , all players lost :(\n");
+}
 
 int remaining_positions(board_t *board) {
     int count = 0;
@@ -625,10 +616,11 @@ void game_loop(board_t *board, player_t *players[MAX_PLAYERS], int num_players)
     int num_workers = MIN(MAX_WORKERS_PER_PLAYER, (N / 3) / num_players);
     init_board(board);
     init_mines(board);
-    show_board(board->grid);
+    show_board(board);
     init_players(players, num_players, num_workers);
-    init_workers(players, num_players, num_workers)
-    show_workers(players, num_workers);
+    init_workers(players, num_players, num_workers);
+    //show_players(players, num_players);
+    //show_workers(players, num_workers);
     player_t *current_player = NULL;
     building_t *array_affordable_buildings[MAX_BUILDINGS_PER_PLAYER] = {};
     enum color_t color;
@@ -652,19 +644,21 @@ void game_loop(board_t *board, player_t *players[MAX_PLAYERS], int num_players)
         while (current_player->num_free_workers > 0 && exists_empty_position(board))
         {
             place_employees_optimal(board, current_player);
+            building_t *array_affordable_buildings[MAX_BUILDINGS_PER_PLAYER];
+            affordable_buildings(array_affordable_buildings, current_player, "build");
             if (player_wishes() && array_affordable_buildings[0] != NULL)
             {
-                build_building(current_player, board);
+                build_building(players, num_players, current_player, board);
             }
             else
             {
                 collect_resources(board, current_player->workers[current_player->num_free_workers]->position, current_player);
-                activate_buildings(current_player, board);
+                activate_buildings(players, current_player, board);
             }
             current_player = next_player(players, num_players, current_player);
             color = current_player->color;
             reset_board(board, players, num_players, num_workers);
-            show_players(players);
+            //show_players(players);
             show_board(board);
         }
     }
