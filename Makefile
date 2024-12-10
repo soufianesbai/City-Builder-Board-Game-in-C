@@ -12,13 +12,13 @@ all: project
 	$(CC) -c $(CFLAGS) $< -o $@
 
 project:
-	$(CC) -c src/project.c
-	$(CC) -c src/color.c
-	$(CC) -c src/position.c
-	$(CC) -c src/resource.c
-	$(CC) -c src/player.c
-	$(CC) -c src/board.c
-	$(CC) -o project project.o color.o position.o resource.o player.o board.o
+	$(CC) $(CFLAGS) -c src/project.c
+	$(CC) $(CFLAGS) -c src/color.c
+	$(CC) $(CFLAGS) -c src/position.c
+	$(CC) $(CFLAGS) -c src/resource.c
+	$(CC) $(CFLAGS) -c src/player.c
+	$(CC) $(CFLAGS) -c src/board.c
+	$(CC) $(CFLAGS) -o project project.o color.o position.o resource.o player.o board.o
 
 test:
 	$(CC) $(CFLAGS) test_project.o -o test_project

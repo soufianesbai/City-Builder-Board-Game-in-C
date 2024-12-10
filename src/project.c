@@ -13,8 +13,8 @@
 int main(int argc, char *argv[])
 {
   int i = 1;
-  int seed;
-  unsigned int num_players;
+  int seed = 42;
+  unsigned int num_players = 4;
   int c = 0;
   while (i < argc)
   {
