@@ -58,10 +58,10 @@ int unique_position(struct position_t *random_positions[], const struct position
 */
 
 // Global array to store valid positions
-struct position_t positions[MAX_POSITIONS];
+static struct position_t positions[MAX_POSITIONS];
 
 // Index to keep track of the current free position in the array
-unsigned int position_index = 0;
+static unsigned int position_index = 0;
 
 // Function to create a position from its coordinates (x, y)
 // If space is available, it stores the position in `positions` and returns its address
