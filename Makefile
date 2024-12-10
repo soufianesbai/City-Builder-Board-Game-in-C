@@ -14,14 +14,11 @@ all: project
 project:
 	$(CC) -c src/project.c
 	$(CC) -c src/color.c
-	$(CC) -c src/placement.c
+	$(CC) -c src/position.c
+	$(CC) -c src/resource.c
 	$(CC) -c src/player.c
 	$(CC) -c src/board.c
-	$(CC) -c src/worker.c
-	$(CC) -c src/position.c
-	$(CC) -c src/building.c
-	$(CC) -c src/resource.c
-	$(CC) -o project project.o color.o placement.o player.o board.o worker.o building.o position.o resource.o
+	$(CC) -o project project.o color.o position.o resource.o player.o board.o
 
 test:
 	$(CC) $(CFLAGS) test_project.o -o test_project
@@ -48,60 +45,22 @@ position:
 	$(CC) -c test/test_position.c -Isrc
 	$(CC) -o position position.o test_position.o
 
-building:
-	$(CC) -c src/building.c
-	$(CC) -c src/resource.c
-	$(CC) -c src/position.c
-	$(CC) -c test/test_building.c -Isrc
-	$(CC) -o building building.o resource.o test_building.o position.o
-
-worker:
-	$(CC) -c src/resource.c
-	$(CC) -c src/position.c
-	$(CC) -c src/worker.c
-	$(CC) -c test/test_worker.c -Isrc
-	$(CC) -o worker resource.o worker.o test_worker.o position.o
-
 player:
 	$(CC) -c src/player.c
-	$(CC) -c src/worker.c
-	$(CC) -c src/building.c
 	$(CC) -c src/resource.c
 	$(CC) -c src/position.c
 	$(CC) -c test/test_player.c -Isrc
-	$(CC) -o player player.o test_player.o resource.o building.o worker.o position.o
+	$(CC) -o player player.o test_player.o resource.o position.o
 
 board:
 	$(CC) -c src/board.c
 	$(CC) -c src/position.c
-	$(CC) -c src/worker.c
-	$(CC) -c src/building.c
 	$(CC) -c src/player.c
 	$(CC) -c src/resource.c
 	$(CC) -c src/placement.c
 	$(CC) -c test/test_board.c -Isrc
-	$(CC) -o board board.o test_board.o position.o worker.o building.o player.o resource.o 
+	$(CC) -o board board.o test_board.o position.o player.o resource.o 
 
-placement:
-	$(CC) -c src/placement.c
-	$(CC) -c test/test_placement.c -Isrc
-	$(CC) -c src/board.c
-	$(CC) -c src/worker.c
-	$(CC) -c src/position.c
-	$(CC) -c src/building.c
-	$(CC) -c src/resource.c
-	$(CC) -o placement placement.o test_placement.o board.o worker.o building.o position.o resource.o
-
-project_soufiane:
-	$(CC) -c src/project_soufiane.c
-	$(CC) -c src/color.c
-	$(CC) -c src/player.c
-	$(CC) -c src/board.c
-	$(CC) -c src/worker.c
-	$(CC) -c src/position.c
-	$(CC) -c src/building.c
-	$(CC) -c src/resource.c
-	$(CC) -o soufiane project_soufiane.o color.o player.o board.o worker.o building.o position.o resource.o
 anas :
 	$(CC) -c src/projet_anas.c
 	$(CC) -c src/color.c

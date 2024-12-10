@@ -5,11 +5,8 @@
 #include "color.h"
 #include "position.h"
 #include "resource.h"
-#include "worker.h"
-#include "building.h"
 #include "player.h"
 #include "board.h"
-#include "placement.h"
 
 #define NUM_ROUNDS 4
 
@@ -29,12 +26,11 @@ int main(int argc, char *argv[])
       c = atoi(argv[i + 1]);
   }
 
-  struct game_board_t board;
-  struct player_t players[MAX_PLAYERS];
+  board_t *board;
+  player_t *players[MAX_PLAYERS];
 
   srand(seed);
-  create_game_board(&board);
-  init_players(players, num_players);
+  game_loop(board, players, num_players);
 
   return 0;
 }
