@@ -2,15 +2,14 @@
 #include <stdbool.h>
 #include<time.h>
 #include"board.h"
-#include<
 #define X 5  // taille du plateau (exemple de 5x5)
 #define Y 5  // taille du plateau (exemple de 5x5)
 
-int grid[X][Y];  // plateau de jeu
-bool visited[X][Y];  // pour marquer les mines déjà visitées
+static int grid[X][Y];  // plateau de jeu
+static bool visited[X][Y];  // pour marquer les mines déjà visitées
 
 // Directions possibles (haut, bas, gauche, droite)
-int directions[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+static int directions[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
 // Fonction DFS pour parcourir une composante connexe
 void dfs(int x, int y, int *size) {
