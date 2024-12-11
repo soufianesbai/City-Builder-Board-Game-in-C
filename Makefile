@@ -16,9 +16,8 @@ project:
 	$(CC) $(CFLAGS) -c src/color.c
 	$(CC) $(CFLAGS) -c src/position.c
 	$(CC) $(CFLAGS) -c src/resource.c
-	$(CC) $(CFLAGS) -c src/player.c
 	$(CC) $(CFLAGS) -c src/board.c
-	$(CC) $(CFLAGS) -o project project.o color.o position.o resource.o player.o board.o
+	$(CC) $(CFLAGS) -o project project.o color.o position.o resource.o board.o
 
 test:
 	$(CC) $(CFLAGS) test_project.o -o test_project

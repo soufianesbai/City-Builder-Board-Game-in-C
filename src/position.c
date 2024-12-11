@@ -126,8 +126,8 @@ int is_valid_position(const struct position_t *p)
 void list_neighbors(const struct position_t *p, struct position_t **ns)
 {
     // Direction vectors for neighbors (8 possible directions)
-    static const int dx[] = {1, -1, 0, 0, 1, -1, 1, -1};
-    static const int dy[] = {0, 0, 1, -1, 1, -1, -1, 1};
+    static const int dx[MAX_NEIGHBORS] = {1, -1, 0, 0, 1, -1, 1, -1};
+    static const int dy[MAX_NEIGHBORS] = {0, 0, 1, -1, 1, -1, -1, 1};
 
     int count = 0;
     // Loop through each direction and calculate the new neighbor position
