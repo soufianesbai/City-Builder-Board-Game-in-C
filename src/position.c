@@ -57,10 +57,7 @@ int unique_position(struct position_t *random_positions[], const struct position
 */
 
 // Global array to store valid positions
-static struct position_t positions[MAX_POSITIONS];
-
-// Index to keep track of the current free position in the array
-static unsigned int position_index = 0;
+static struct position_t positions[MAX_X][MAX_Y];
 
 // Function to create a position from its coordinates (x, y)
 // If space is available, it stores the position in `positions` and returns its address
@@ -68,13 +65,13 @@ static unsigned int position_index = 0;
 struct position_t *make_position(unsigned int x, unsigned int y)
 {
     // Check if there's space available in the `positions` array
-    if (position_index < MAX_POSITIONS && x < MAX_X && y < MAX_Y)
+    if (x < MAX_X && y < MAX_Y)
     {
         // Assign x and y coordinates to the position
-        positions[position_index].x = x;
-        positions[position_index].y = y;
+        positions[x][y].x = x;
+        positions[x][y].y = y;
         // Return the address of the newly created position and increment the index
-        return &positions[position_index++];
+        return &positions[x][y];
     }
     return NULL; // Return NULL if the array is full
 }
@@ -148,8 +145,10 @@ void list_neighbors(const struct position_t *p, struct position_t **ns)
     }
 
     // Mark the remaining slots in `ns` as invalid
-    for (int i = count; i < MAX_NEIGHBORS; i++)
-    {
-        ns[i] = make_invalid_position(); // Assign invalid positions to the remaining slots
+    if (count < MAX_NEIGHBORS) {
+        for (int i = count; i < MAX_NEIGHBORS; i++)
+        {
+            ns[i] = make_invalid_position(); // Assign invalid positions to the remaining slots
+        }
     }
 }

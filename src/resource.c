@@ -116,6 +116,6 @@ void resource_sub(unsigned int r1[NUM_RESOURCES],
 {
   for (int i = 0; i < NUM_RESOURCES; i++)
   {
-    res[i] = (r1[i] >= r2[i]) ? r1[i] - r2[i] : 0;
+    res[i] = r1[i] - r2[i] ;
   }
 }
