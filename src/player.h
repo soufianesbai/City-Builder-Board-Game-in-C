@@ -1,0 +1,29 @@
+#ifndef PLAYER_H
+#define PLAYER_H
+
+#include "color.h"
+#include "position.h"
+#include "resource.h"
+#include "worker.h"
+#include "building.h"
+
+#define MAX_BUILDINGS_PER_PLAYER 7
+#define MAX_WORKERS_PER_PLAYER 6
+#define MAX_PLAYERS 4
+#define MAX_NAME_LENGTH 50
+
+typedef struct
+{
+  enum color_t color;                        
+  unsigned int resources[NUM_RESOURCES];                 
+  worker_t workers[MAX_WORKERS_PER_PLAYER];       
+  building_t *buildings[MAX_BUILDINGS_PER_PLAYER];
+  unsigned int num_free_workers;                                                
+  unsigned int num_buildings;
+  unsigned int is_eliminated;
+  unsigned int player_index;
+} player_t;
+
+void init_players(unsigned int num_players,unsigned int num_workers, player_t array_players[MAX_PLAYERS]);
+
+#endif // PLAYER_H
