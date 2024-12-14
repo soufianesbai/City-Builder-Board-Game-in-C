@@ -4,42 +4,11 @@
 #include "color.h"
 #include "position.h"
 #include "resource.h"
+#include "worker.h"
+#include "building.h"
+#include "player.h"
 
-#define MAX_BUILDINGS_PER_PLAYER 7
-#define MAX_WORKERS_PER_PLAYER 6
 #define MAX_NAME_LENGTH 50
-#define MAX_PLAYERS 4
-
-typedef struct
-{
-  char name[MAX_NAME_LENGTH];
-  unsigned int maintenance_cost[NUM_RESOURCES];
-  struct position_t *position;
-} worker_t;
-
-typedef struct
-{
-  char name[MAX_NAME_LENGTH];
-  unsigned int value[NUM_RESOURCES];
-  unsigned int earns[NUM_RESOURCES];
-  unsigned int costs[NUM_RESOURCES];
-  unsigned int supplies[NUM_RESOURCES];
-  struct position_t *position;
-  unsigned int owner_index;
-} building_t;
-
-typedef struct
-{
-  char name[MAX_NAME_LENGTH];
-  enum color_t color;
-  unsigned int resources[NUM_RESOURCES];
-  worker_t workers[MAX_WORKERS_PER_PLAYER];
-  building_t *buildings[MAX_BUILDINGS_PER_PLAYER];
-  unsigned int num_free_workers;
-  unsigned int num_buildings;
-  unsigned int is_eliminated;
-  unsigned int player_index;
-} player_t;
 
 typedef enum
 {
@@ -74,13 +43,14 @@ typedef struct
   int count;
 } empty_neighbors_position_t;
 
+void copy_array(unsigned int destination[NUM_RESOURCES], unsigned int source[NUM_RESOURCES]);
 void init_board(board_t *board);
-void init_mines(board_t *board);
+void init_mines(board_t *board, mine_t mines[MAX_POSITIONS/4]);
 void update_resources(player_t *player, unsigned int change[NUM_RESOURCES]);
 int can_afford(player_t *player, building_t *building, char *action);
 void print_resources(player_t *player);
-void init_players(unsigned int num_players, unsigned int num_workers);
-void init_workers(unsigned int num_players, unsigned int num_workers);
+void init_players(unsigned int num_players, unsigned int num_workers, player_t array_players[MAX_PLAYERS]);
+void init_workers(unsigned int num_players, unsigned int num_workers, player_t array_players[MAX_PLAYERS]);
 void place_worker(board_t *board, struct position_t *position, worker_t *worker);
 unsigned int total_resources(struct position_t *position, board_t *board);
 void place_employees_optimal(board_t *board, player_t *player);

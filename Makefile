@@ -19,14 +19,6 @@ project:
 	$(CC) $(CFLAGS) -c src/board.c
 	$(CC) $(CFLAGS) -o project project.o color.o position.o resource.o board.o
 
-test:
-	$(CC) $(CFLAGS) -c test/test_board.c -Isrc
-	$(CC) $(CFLAGS) -c src/color.c
-	$(CC) $(CFLAGS) -c src/position.c
-	$(CC) $(CFLAGS) -c src/resource.c
-	$(CC) $(CFLAGS) -c src/board.c
-	$(CC) $(CFLAGS) -o test_project test_board.o color.o position.o resource.o board.o
-
 clean:
 	@rm -f $(EXECUTABLES) *.o *~ src/*~ test/*~ src/*.o
 
@@ -34,44 +26,13 @@ project.o: src/project.c
 
 .PHONY: all clean test
 
-color:
-	$(CC) -c src/color.c
-	$(CC) -c test/test_color.c -Isrc
-	$(CC) -o color color.o test_color.o
-
-resource:
-	$(CC) -c src/resource.c
-	$(CC) -c test/test_resource.c -Isrc
-	$(CC) -o resource resource.o test_resource.o
-
-position:
-	$(CC) -c src/position.c
-	$(CC) -c test/test_position.c -Isrc
-	$(CC) -o position position.o test_position.o
-
-player:
-	$(CC) -c src/player.c
-	$(CC) -c src/resource.c
-	$(CC) -c src/position.c
-	$(CC) -c test/test_player.c -Isrc
-	$(CC) -o player player.o test_player.o resource.o position.o
-
-board:
-	$(CC) -c src/board.c
-	$(CC) -c src/position.c
-	$(CC) -c src/player.c
-	$(CC) -c src/resource.c
-	$(CC) -c src/placement.c
-	$(CC) -c test/test_board.c -Isrc
-	$(CC) -o board board.o test_board.o position.o player.o resource.o 
-
-anas :
-	$(CC) -c src/projet_anas.c
-	$(CC) -c src/color.c
-	$(CC) -c src/player.c
-	$(CC) -c src/board.c
-	$(CC) -c src/worker.c
-	$(CC) -c src/position.c
-	$(CC) -c src/building.c
-	$(CC) -c src/resource.c
-	$(CC) -o anas projet_anas.o color.o  player.o board.o worker.o building.o position.o resource.o
+test:
+	$(CC) $(CFLAGS) -c test/test.c -Isrc
+	$(CC) $(CFLAGS) -c src/color.c
+	$(CC) $(CFLAGS) -c src/position.c
+	$(CC) $(CFLAGS) -c src/resource.c
+	$(CC) $(CFLAGS) -c src/worker.c
+	$(CC) $(CFLAGS) -c src/building.c
+	$(CC) $(CFLAGS) -c src/player.c
+	$(CC) $(CFLAGS) -c src/board.c
+	$(CC) $(CFLAGS) -o test_all test.o color.o position.o resource.o worker.o building.o player.o board.o
