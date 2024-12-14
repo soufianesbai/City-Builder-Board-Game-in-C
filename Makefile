@@ -20,7 +20,12 @@ project:
 	$(CC) $(CFLAGS) -o project project.o color.o position.o resource.o board.o
 
 test:
-	$(CC) $(CFLAGS) test_project.o -o test_project
+	$(CC) $(CFLAGS) -c test/test_board.c -Isrc
+	$(CC) $(CFLAGS) -c src/color.c
+	$(CC) $(CFLAGS) -c src/position.c
+	$(CC) $(CFLAGS) -c src/resource.c
+	$(CC) $(CFLAGS) -c src/board.c
+	$(CC) $(CFLAGS) -o test_project test_board.o color.o position.o resource.o board.o
 
 clean:
 	@rm -f $(EXECUTABLES) *.o *~ src/*~ test/*~ src/*.o

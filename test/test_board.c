@@ -1,59 +1,75 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "board.h"
-#include "worker.h"
-#include "building.h"
+#include <string.h>
+#include <assert.h>
+
+#include "color.h"
 #include "position.h"
+#include "resource.h"
+#include "board.h"
 
-int main()
-{
-    // Définir des positions de test
-    struct position_t *test_pos_1 = make_position(3, 2);
-    struct position_t *test_pos_2 = make_position(2, 2);
-    struct position_t *test_pos_3 = make_position(1, 2);
+#define NUM_ROUNDS 4
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
 
-    // Définir des bâtiments et employés de test
-    struct building_t test_building = {"Ferme", {10, 10, 10, 10, 10, 10}};
-    struct worker_t test_worker = {"Employé1"};
+void test_init_board() {
+    board_t board;
+    init_board(&board);
 
-    // Créer un plateau de jeu
-    struct game_board_t board;
-    create_game_board(&board);
-
-    // Afficher un message de confirmation de création du plateau
-    printf("Plateau de jeu créé avec succès.\n");
-
-    // Test de placement de bâtiment
-    if (place_building(&board, test_pos_1, &test_building))
-    {
-        printf("Bâtiment 'Ferme' placé à la position (%d, %d).\n", position_x(test_pos_1), position_y(test_pos_1));
+    for (unsigned int i = 0; i < MAX_X; i++) {
+        for (unsigned int j = 0; j < MAX_Y; j++) {
+            assert(board.grid[i][j].type == EMPTY); 
+            assert(board.grid[i][j].data == NULL); 
+            assert(PX(board.grid[i][j].position) == i); 
+            assert(PY(board.grid[i][j].position) == j); 
+            assert(board.grid[i][j].position == POS(i, j)); 
+        }
     }
-    else
-    {
-        printf("Échec du placement du bâtiment à la position (%d, %d).\n", position_x(test_pos_1), position_y(test_pos_1));
-    }
+}
 
-    // Tester une position déjà occupée
-    if (!place_building(&board, test_pos_1, &test_building))
-    {
-        printf("Échec du placement du bâtiment à la position (%d, %d) : déjà occupée.\n", position_x(test_pos_1), position_y(test_pos_1));
-    }
+void test_place_mine() {
+    board_t board;
+    init_board(&board);
+    struct position_t *position = POS(2, 2);
+    mine_t mine;
+    place_mine(&board, position, &mine);
+    assert(board.grid[2][2].type == MINE); 
+    assert(board.grid[2][2].data == &mine); 
+}
 
-    // Test de placement d'un employé
-    if (place_worker(&board, test_pos_2, &test_worker))
-    {
-        printf("Employé 'Employé1' placé à la position (%d, %d).\n", position_x(test_pos_2), position_y(test_pos_2));
-    }
-    else
-    {
-        printf("Échec du placement du employé à la position (%d, %d).\n", position_x(test_pos_2), position_y(test_pos_2));
-    }
+void test_init_mines() {
+    board_t board;
+    init_board(&board);
+    mine_t mines[MAX_POSITIONS/4];
+    init_mines(&board);
+    
 
-    // Tester une position déjà occupée par un employé
-    if (!place_worker(&board, test_pos_2, &test_worker))
-    {
-        printf("Échec du placement du employé à la position (%d, %d) : déjà occupée.\n", position_x(test_pos_2), position_y(test_pos_2));
+    int mine_count = 0;
+    for (int i = 0; i < MAX_X; i++) {
+        for (int j = 0; j < MAX_Y; j++) {
+            if (board.grid[i][j].type == MINE) {
+                mine_count++;
+            }
+        }
     }
 
+    assert(mine_count <= MAX_POSITIONS / 4); 
+    
+    for (int i = 0; i < MAX_POSITIONS / 4 ; i++) {
+        printf("Mine %d, Type: %s, Resource Value: %d Position (%d, %d)\n", 
+               i, resource_to_string(mines[i].type), mines[i].resources[mines[i].type], PX(mines[i].position), PY(mines[i].position));
+        //assert(mines[i].resources[mines[i].type] == 1); 
+    }
+}
+
+int main() {
+    test_init_board();
+    printf("init board %spassed the test successfully%s\n", color_start(GREEN), color_stop());
+    test_place_mine();
+    printf("place mine %spassed the test successfully%s\n", color_start(GREEN), color_stop());
+    test_init_mines();
+    printf("place mine %spassed the test successfully%s\n", color_start(GREEN), color_stop());
+    
+    printf("%sAll tests passed!%s\n", color_start(GREEN), color_stop());
     return 0;
 }

@@ -64,7 +64,7 @@ typedef struct
 typedef struct
 {
   enum resource_t type;
-  unsigned int resources[NUM_RESOURCES];
+  int resources[NUM_RESOURCES];
   struct position_t *position;
 } mine_t;
 
@@ -74,13 +74,13 @@ typedef struct
   int count;
 } empty_neighbors_position_t;
 
+void init_board(board_t *board);
+void init_mines(board_t *board);
 void update_resources(player_t *player, unsigned int change[NUM_RESOURCES]);
 int can_afford(player_t *player, building_t *building, char *action);
 void print_resources(player_t *player);
-void init_board(board_t *board);
 void init_players(unsigned int num_players, unsigned int num_workers);
 void init_workers(unsigned int num_players, unsigned int num_workers);
-void init_mines(board_t *board);
 void place_worker(board_t *board, struct position_t *position, worker_t *worker);
 unsigned int total_resources(struct position_t *position, board_t *board);
 void place_employees_optimal(board_t *board, player_t *player);
