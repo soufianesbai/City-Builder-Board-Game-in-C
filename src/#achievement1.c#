@@ -1,0 +1,102 @@
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define BOARD_SIZE 8 // Par exemple, un plateau 8x8
+
+typedef struct {
+    bool valid;       // Si la position est valide
+        int neighbors[8]; // Liste des voisins
+	    int neighbor_count;
+	    } Position;
+
+Position board[BOARD_SIZE][BOARD_SIZE];
+
+void init_positions_cardinal_distance2() {
+    for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+	                board[i][j].neighbor_count = 0;
+
+            // Directions cardinales à distance 2
+	                int deltas[4][2] = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
+			            for (int d = 0; d < 4; d++) {
+				                    int ni = i + deltas[d][0];
+						                    int nj = j + deltas[d][1];
+								                    if (ni >= 0 && ni < BOARD_SIZE && nj >= 0 && nj < BOARD_SIZE) {
+										                        board[i][j].neighbors[board[i][j].neighbor_count++] = ni * BOARD_SIZE + nj;
+													                }
+															            }
+																            }
+																	        }
+																		}
+
+void init_positions_diagonal_distance2() {
+    for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+	                board[i][j].neighbor_count = 0;
+
+            // Directions diagonales à distance 2
+	                int deltas[4][2] = {{-2, -2}, {-2, 2}, {2, -2}, {2, 2}};
+			            for (int d = 0; d < 4; d++) {
+				                    int ni = i + deltas[d][0];
+						                    int nj = j + deltas[d][1];
+								                    if (ni >= 0 && ni < BOARD_SIZE && nj >= 0 && nj < BOARD_SIZE) {
+										                        board[i][j].neighbors[board[i][j].neighbor_count++] = ni * BOARD_SIZE + nj;
+													                }
+															            }
+																            }
+																	        }
+																		}
+
+void init_positions_toroidal() {
+    for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+	                board[i][j].neighbor_count = 0;
+
+            // Directions cardinales avec géométrie torique
+	                int deltas[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+			            for (int d = 0; d < 4; d++) {
+				                    int ni = (i + deltas[d][0] + BOARD_SIZE) % BOARD_SIZE;
+						                    int nj = (j + deltas[d][1] + BOARD_SIZE) % BOARD_SIZE;
+								                    board[i][j].neighbors[board[i][j].neighbor_count++] = ni * BOARD_SIZE + nj;
+										                }
+												        }
+													    }
+													    }
+
+void init_positions_infernal() {
+    for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+	                // Les positions où x et y sont impairs sont invalides
+			            board[i][j].valid = !((i % 2 == 1) && (j % 2 == 1));
+				                board[i][j].neighbor_count = 0;
+
+            if (board[i][j].valid) {
+	                    // Directions cardinales standard
+			                    int deltas[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+					                    for (int d = 0; d < 4; d++) {
+							                        int ni = i + deltas[d][0];
+										                    int nj = j + deltas[d][1];
+												                        if (ni >= 0 && ni < BOARD_SIZE && nj >= 0 && nj < BOARD_SIZE && board[ni][nj].valid) {
+															                        board[i][j].neighbors[board[i][j].neighbor_count++] = ni * BOARD_SIZE + nj;
+																		                    }
+																				                    }
+																						                }
+																								        }
+																									    }
+																									    }
+
+void init_positions() {
+    if (strcmp(game_mode, "cardinal") == 0) {
+            init_positions_cardinal_distance2();
+	        } else if (strcmp(game_mode, "diagonal") == 0) {
+		        init_positions_diagonal_distance2();
+			    } else if (strcmp(game_mode, "toroidal") == 0) {
+			            init_positions_toroidal();
+				        } else if (strcmp(game_mode, "infernal") == 0) {
+					        init_positions_infernal();
+						    } else {
+						            printf("Mode inconnu : %s\n", game_mode);
+							            exit(1);
+								        }
+									}
