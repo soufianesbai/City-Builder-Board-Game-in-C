@@ -245,11 +245,13 @@ void place_building(board_t *board, struct position_t *position, building_t *bui
 void collect_resources(board_t *board, struct position_t *position, player_t *player, int print)
 {   
     int valid_neighbors = 0;
-    struct position_t *neighbors[MAX_NEIGHBORS];
+    struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
     list_neighbors(position, neighbors);
     for (int i = 0; i < MAX_NEIGHBORS; i++)
     {
         struct position_t *neighbor = neighbors[i];
+        if (neighbor == NULL) continue; 
+        if (!is_valid_position(neighbor)) continue;
         cell_t *neighbor_cell = &board->grid[PX(neighbor)][PY(neighbor)];
         if (is_valid_position(neighbor) && neighbor_cell->type == MINE)
         {
@@ -273,7 +275,7 @@ void collect_resources(board_t *board, struct position_t *position, player_t *pl
 void activate_buildings(player_t array_players[MAX_PLAYERS], player_t *activating_player, board_t *board, struct position_t *position, int print)
 {
     //printf("worker position (%d, %d).\n", PX(activating_player->workers[activating_player->num_free_workers+1].position), PY(activating_player->workers[activating_player->num_free_workers+1].position));
-    struct position_t *neighbors[MAX_NEIGHBORS];
+    struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
     list_neighbors(position, neighbors);
     int list_indices_neighbor_buildings[MAX_NEIGHBORS];
     int i = 0;
