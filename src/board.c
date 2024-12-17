@@ -134,6 +134,43 @@ void place_worker(board_t *board, struct position_t *position, worker_t *worker)
 
 unsigned int total_resources(struct position_t *position, board_t *board)
 {
+    if (!is_valid_position(position))
+    {
+        return 0;
+    }
+
+    struct position_t *neighbors[MAX_NEIGHBORS] = {NULL}; 
+    list_neighbors(position, neighbors);
+
+    unsigned int total = 0;
+    for (int i = 0; i < MAX_NEIGHBORS; i++) 
+    {
+        if (neighbors[i] == NULL)
+        {
+            break;
+        }
+
+        struct position_t *neighbor = neighbors[i];
+
+        if (PX(neighbor) >= MAX_X || PY(neighbor) >= MAX_Y)
+        {
+            continue; 
+        }
+
+        cell_t *cell = &board->grid[PX(neighbor)][PY(neighbor)];
+        if (cell != NULL && cell->type == MINE && cell->data != NULL)
+        {
+            mine_t *mine = (mine_t *)cell->data;
+
+            total += mine->resources[WOOD] + mine->resources[FISH] +
+                     mine->resources[STONE] + mine->resources[CORN];
+        }
+    }
+    return total;
+}
+/*
+unsigned int total_resources(struct position_t *position, board_t *board)
+{
      if (!is_valid_position(position))
     {
         return 0;
@@ -156,7 +193,7 @@ unsigned int total_resources(struct position_t *position, board_t *board)
     }
     return total;
 }
-
+*/  
 void place_employees_optimal(board_t *board, player_t *player)
 {
     unsigned int best_total = 0;
