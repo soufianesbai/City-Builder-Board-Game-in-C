@@ -82,8 +82,8 @@ struct position_t *make_invalid_position()
 {
     static struct position_t invalid_position; // Static declaration so the position persists
     // Generate random invalid coordinates outside of valid ranges
-    invalid_position.x = rand() % (MAX_X + 10); // Generates an invalid x-coordinate
-    invalid_position.y = rand() % (MAX_X + 10); // Generates an invalid y-coordinate
+    invalid_position.x = rand() % (MAX_X) + MAX_X; // Generates an invalid x-coordinate
+    invalid_position.y = rand() % (MAX_Y) + MAX_Y; // Generates an invalid y-coordinate
     return &invalid_position;                   // Return the address of the invalid position
 }
 

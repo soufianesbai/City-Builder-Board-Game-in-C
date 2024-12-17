@@ -2,18 +2,20 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "player.h"
+#include "color.h"
+#include "position.h"
 #include "resource.h"
 #include "worker.h"
 #include "building.h"
+#include "player.h"
 
-void init_players(unsigned int num_players, unsigned int num_workers, player_t array_players[MAX_PLAYERS]) 
+void init_players(unsigned int num_players, unsigned int num_workers, player_t players[MAX_PLAYERS]) 
 {
     int used_colors[MAX_COLORS] = {0};
 
     for (unsigned int i = 0; i < num_players; i++) 
     {
-        player_t *player = &array_players[i];
+        player_t *player = &players[i];
 
         enum color_t color = rand() % MAX_COLORS;
 
@@ -41,4 +43,129 @@ void init_players(unsigned int num_players, unsigned int num_workers, player_t a
         player->is_eliminated = 0;
         player->player_index = i;
     }
+}
+
+int can_afford(player_t *player, building_t *building, char *action)
+{
+    if (strcmp(action, "activate") == 0)
+    {
+        return (resource_le_than(building->costs, player->resources)) && (player->num_buildings < MAX_BUILDINGS_PER_PLAYER);
+    }
+    else if (strcmp(action, "build") == 0)
+    {
+        return (resource_le_than(building->value, player->resources)) && (player->num_buildings < MAX_BUILDINGS_PER_PLAYER);
+    }
+    return -1;
+}
+
+void is_winner(unsigned int num_players, player_t players[MAX_PLAYERS]) {
+    unsigned int max_gold = 0;
+    unsigned int num_winners = 0;
+    player_t *winner = NULL; 
+    player_t *winners[MAX_PLAYERS]; 
+
+    for (unsigned int i = 0; i < num_players; i++) {
+        player_t *player = &players[i]; 
+        if (player->resources[GOLD] > max_gold) {
+            max_gold = player->resources[GOLD];
+            winner = player; 
+        }
+    }
+
+    for (unsigned int i = 0; i < num_players; i++) {
+        player_t *player = &players[i];
+        if (player->resources[GOLD] == max_gold) {
+            winners[num_winners++] = player; 
+        }
+    }
+
+    if (num_winners == 1) {
+        printf("%s is the WINNER by GOLD\n", color_to_string(winner->color));
+    } else {
+        printf("There is a tie between %d players for the maximum gold:\n", num_winners);
+        for (unsigned int i = 0; i < num_winners; i++) {
+            printf("%s\n", color_to_string(winners[i]->color));
+        }
+    }
+}
+
+void show_winner(unsigned int num_players, player_t players[MAX_PLAYERS])
+{
+    if (remaining_players(num_players, players) > 1)
+    {
+        is_winner(num_players, players);
+    }
+    else if (remaining_players(num_players, players) == 1)
+    {
+        player_t *player = &players[0];
+        while (player->is_eliminated)
+        {
+            player = next_player(num_players, player, players);
+        }
+        printf("%s Is The Winner!\n", color_to_string(player->color));
+    }
+    else
+        printf("GAME OVER , all players lost :(\n");
+}
+
+int remaining_players(unsigned num_players, player_t players[MAX_PLAYERS])
+{
+    int count = 0;
+    for (unsigned int i = 0; i < num_players; i++)
+    {
+        player_t *player = &players[i];
+        if (player->is_eliminated == 0)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+
+player_t *get_random_player(int num_players, player_t players[MAX_PLAYERS])
+{
+    int i = rand() % num_players;
+    return &players[i];
+}
+
+player_t *next_player(unsigned int num_players, player_t *current_player, player_t players[MAX_PLAYERS])
+{
+    unsigned int next_player_index = 0;
+    for (unsigned int i = 0; i < MAX_PLAYERS; i++)
+    {
+        if (&players[i] == current_player)
+        {
+            next_player_index = (i == (num_players - 1)) ? 0 : i + 1;
+            break;
+        }
+    }
+    unsigned int start_index = next_player_index;
+    do {
+        if (players[next_player_index].is_eliminated == 0)
+        {
+            return &players[next_player_index];  
+        }
+
+        next_player_index = (next_player_index == num_players - 1) ? 0 : next_player_index + 1;
+
+    } while (next_player_index != start_index);
+    return current_player;
+}
+
+int player_wishes()
+{
+    return rand() % 2;
+}
+
+int affordable_buildings(int array_index_affordable_buildings[4], player_t *player, char *action)
+{
+    int count = 0;
+    for (unsigned int i = 0; i < 4; i++)
+    {
+        if (can_afford(player, get_building_adress(i), action))
+        {
+            array_index_affordable_buildings[count++] = i;
+        }
+    }
+    return count;
 }

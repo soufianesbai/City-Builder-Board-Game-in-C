@@ -4,7 +4,7 @@ NUM_RESOURCES ?= 5
 BOURGADE_FLAGS = -DMAX_X=$(MAX_X) -DMAX_Y=$(MAX_Y) -DNUM_RESOURCES=$(NUM_RESOURCES)
 CFLAGS = -Wall -Wextra -std=c99 -g3 $(BOURGADE_FLAGS) -I src
 CC = gcc
-EXECUTABLES = project test_project color resource position building worker player board placement anas
+EXECUTABLES = project color resource position building worker player board test_all
 
 all: project
 
@@ -16,8 +16,11 @@ project:
 	$(CC) $(CFLAGS) -c src/color.c
 	$(CC) $(CFLAGS) -c src/position.c
 	$(CC) $(CFLAGS) -c src/resource.c
+	$(CC) $(CFLAGS) -c src/worker.c
+	$(CC) $(CFLAGS) -c src/building.c
+	$(CC) $(CFLAGS) -c src/player.c
 	$(CC) $(CFLAGS) -c src/board.c
-	$(CC) $(CFLAGS) -o project project.o color.o position.o resource.o board.o
+	$(CC) $(CFLAGS) -o project project.o color.o position.o resource.o worker.o building.o player.o board.o
 
 clean:
 	@rm -f $(EXECUTABLES) *.o *~ src/*~ test/*~ src/*.o

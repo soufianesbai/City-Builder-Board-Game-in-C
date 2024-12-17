@@ -97,9 +97,9 @@ int resource_le_than(unsigned int r1[NUM_RESOURCES], unsigned int r2[NUM_RESOURC
   for (int i = 0; i < NUM_RESOURCES; i++)
   {
     if (r1[i] > r2[i])
-      return 1;
+      return 0;
   }
-  return 0;
+  return 1;
 }
 
 void resource_add(unsigned int r1[NUM_RESOURCES], unsigned int r2[NUM_RESOURCES], unsigned int res[NUM_RESOURCES])

@@ -24,6 +24,13 @@ typedef struct
   unsigned int player_index;
 } player_t;
 
-void init_players(unsigned int num_players,unsigned int num_workers, player_t array_players[MAX_PLAYERS]);
-
-#endif // PLAYER_H
+void init_players(unsigned int num_players,unsigned int num_workers, player_t players[MAX_PLAYERS]);
+int can_afford(player_t *player, building_t *building, char *action); 
+void is_winner(unsigned int num_players, player_t players[MAX_PLAYERS]);
+void show_winner(unsigned int num_players, player_t players[MAX_PLAYERS]);
+int remaining_players(unsigned num_players, player_t players[MAX_PLAYERS]);
+player_t *get_random_player(int num_players, player_t players[MAX_PLAYERS]);
+player_t *next_player(unsigned int num_players, player_t *current_player, player_t players[MAX_PLAYERS]);
+int player_wishes();
+int affordable_buildings(int array_index_affordable_buildings[4], player_t *player, char *action);
+#endif 

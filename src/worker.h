@@ -16,4 +16,4 @@ typedef struct
 
 void init_worker(worker_t *worker);
 
-#endif // WORKER_H
+#endif 
