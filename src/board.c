@@ -367,9 +367,11 @@ void reset_board(board_t *board, unsigned int num_players, unsigned int num_work
             worker_t *worker = &current_player->workers[i];
             resource_add(total_to_pay, worker->maintenance_cost, total_to_pay);
             struct position_t *worker_position = worker->position;
-            cell_t *worker_cell = &board->grid[PX(worker_position)][PY(worker_position)];
-            worker_cell->type = EMPTY;
-            worker_cell->data = NULL;
+            if (worker_position != NULL) {
+                cell_t *worker_cell = &board->grid[PX(worker_position)][PY(worker_position)];
+                worker_cell->type = EMPTY;
+                worker_cell->data = NULL;
+            }
         }
         current_player->num_free_workers = num_workers;
         if (resource_le_than(current_player->resources, total_to_pay))
@@ -411,6 +413,130 @@ int remaining_positions(board_t *board) {
     }
     return count;
 }
+/*
+//--------------------------------------------------------- Achievement 2 ---------------------------------------------------------//
+void explore_cluster(board_t *board, mine_t mines[MAX_POSITIONS / 4], int visited[MAX_POSITIONS / 4], int *size, int index) {
+    visited[index] = 1;  
+    (*size)++;  
+
+    struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
+    list_neighbors(mines[index].position, neighbors);  
+
+    
+    for (int i = 0; i < MAX_NEIGHBORS; i++) {
+        if (neighbors[i] == NULL) break;  
+
+        for (int j = 0; j < MAX_POSITIONS / 4; j++) {
+            if (PX(mines[j].position) == PX(neighbors[i]) && PY(mines[j].position) == PY(neighbors[i])) {
+                if (visited[j] == 0) {
+                    explore_cluster(board, mines, visited, size, j);  
+                }
+            }
+        }
+    }
+}
+
+void clusters_size(int cluster_size[MAX_POSITIONS / 4], board_t *board, mine_t mines[MAX_POSITIONS / 4]) {
+    int visited[MAX_POSITIONS / 4] = {0};  
+
+    for (int i = 0; i < MAX_POSITIONS / 4; i++) {
+        if (visited[i] == 0) {  
+            int size = 0;  
+            explore_cluster(board, mines, visited, &size, i);  
+            cluster_size[i] = size;  
+        }
+    }
+}
+
+int cout_clusters(int cluster_size[MAX_POSITIONS / 4]) {
+    int cout = 0;
+    for (int i = 0; i < MAX_POSITIONS / 4; i++) {
+        cout += cluster_size[i] * cluster_size[i];  
+    }
+    return cout;
+}
+
+void init_mines(board_t *board, mine_t mines[MAX_POSITIONS/4])
+{
+    for (int i = 0; i < MAX_POSITIONS / 4; i++) {
+        for (int j = 0; j < NUM_RESOURCES; j++) {
+            mines[i].resources[j] = 0;
+        } 
+    }
+    int num_mines = MAX_POSITIONS / 4;
+    int mines_placed = 0;
+
+    enum resource_t mine_types[4] = {CORN, FISH, WOOD, STONE};
+    int mine_type_index = 0;
+
+    while (mines_placed < num_mines)
+    {
+        int i = rand() % MAX_X;
+        int j = rand() % MAX_Y;
+        
+        if (board->grid[i][j].type == EMPTY)
+        {
+            struct position_t *position = POS(i, j);
+            mine_t *mine = &mines[mines_placed];
+            mine->type = mine_types[mine_type_index];
+            mine->resources[mine_types[mine_type_index]] = 1;
+            mine->position = position;
+            place_mine(board, position, mine);
+            mines_placed++;
+            mine_type_index = (mine_type_index + 1) % 4;
+        }
+        if (mines_placed == num_mines)
+        {
+                return;
+        }
+    }
+}
+
+void optimize_mine_placement(int cluster_size[MAX_POSITIONS / 4], board_t *board, mine_t mines[MAX_POSITIONS / 4]) {
+    init_mines(board, mines);      
+    
+    clusters_size(cluster_size, board, mines);
+    int initial_cost = cout_clusters(cluster_size);  
+
+    int best_cost = initial_cost;  
+    mine_t best_mines[MAX_POSITIONS / 4];  
+
+    memcpy(best_mines, mines, sizeof(mine_t) * (MAX_POSITIONS / 4));
+
+    for (int i = 0; i < 100; i++) {
+        init_mines(board, mines);      
+        
+        clusters_size(cluster_size, board, mines);  
+        int new_cost = cout_clusters(cluster_size);  
+
+        if (new_cost < best_cost) {
+            best_cost = new_cost;
+            memcpy(best_mines, mines, sizeof(mine_t) * (MAX_POSITIONS / 4));
+            printf("New best cost : %d\n", best_cost);
+        }
+    }
+
+    memcpy(mines, best_mines, sizeof(mine_t) * (MAX_POSITIONS / 4));
+    printf("Best cost after optimization: %d\n", best_cost);
+}
+
+void optimize_mine_placement(int cluster_size[MAX_POSITIONS / 4], board_t *board, mine_t mines[MAX_POSITIONS / 4]) {
+
+    int best_cost = 0;  
+    mine_t best_mines[MAX_POSITIONS / 4];
+
+    memcpy(best_mines, mines, sizeof(mine_t) * (MAX_POSITIONS / 4));
+    for (int i = 0; i < 1; i++) {  
+        init_mines(board, mines);      
+        clusters_size(cluster_size, board, mines);
+        int new_cost = cout_clusters(cluster_size);
+        if (new_cost > initial_cost) {
+            initial_cost = new_cost;
+            printf("New cost : %d\n", new_cost);
+        }
+    }
+}*/
+//---------------------------------------------------------------------------------------------------------------------------------//
 
 void game_loop(board_t *board, int num_players)
 {
@@ -426,6 +552,7 @@ void game_loop(board_t *board, int num_players)
     }
     */
     mine_t mines[MAX_POSITIONS/4];
+    //int cluster_size[MAX_POSITIONS / 4] = {0};
     init_mines(board, mines);
     /*
     int count = 0;
