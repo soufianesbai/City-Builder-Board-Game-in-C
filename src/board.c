@@ -257,7 +257,7 @@ void collect_resources(board_t *board, struct position_t *position, player_t *pl
         if (neighbor == NULL) continue; 
         if (!is_valid_position(neighbor)) continue;
         cell_t *neighbor_cell = &board->grid[PX(neighbor)][PY(neighbor)];
-        if (is_valid_position(neighbor) && neighbor_cell->type == MINE)
+        if (neighbors[i] != NULL && is_valid_position(neighbor) && neighbor_cell->type == MINE)
         {
             mine_t *mine = (mine_t *)neighbor_cell->data;
             unsigned int mine_resources[NUM_RESOURCES] = {0};
@@ -284,7 +284,7 @@ void activate_buildings(player_t array_players[MAX_PLAYERS], player_t *activatin
     int i = 0;
     int num_neighbor_buildings = 0;
 
-    while (i < MAX_NEIGHBORS && is_valid_position(neighbors[i]))
+    while (i < MAX_NEIGHBORS && neighbors[i] != NULL && is_valid_position(neighbors[i]))
     {
         struct position_t *neighbor = neighbors[i];
         cell_t *neighbor_cell = &board->grid[PX(neighbor)][PY(neighbor)];
@@ -427,7 +427,7 @@ int explore_cluster(int current_mine, mine_t mines[MAX_POSITIONS / 4], int visit
     list_neighbors(mines[current_mine].position, neighbors);
 
     for (int i = 0; i < MAX_NEIGHBORS; i++) {
-        if (!is_valid_position(neighbors[i])) break;  
+        if (neighbors[i] && !is_valid_position(neighbors[i])) break;  
 
         for (int j = 0; j < MAX_POSITIONS / 4; j++) {
             if (!visited[j] &&
@@ -600,7 +600,7 @@ void collect_position_resources(board_t *board, struct position_t *position, uns
     struct position_t *neighbors[MAX_NEIGHBORS];
     list_neighbors(position, neighbors);
     for (int i = 0; i < MAX_NEIGHBORS; i++) {
-        if (!is_valid_position(neighbors[i])) break;
+        if (neighbors[i] != NULL && !is_valid_position(neighbors[i])) break;
         if (board->grid[PX(neighbors[i])][PY(neighbors[i])].type == MINE) {
             cell_t *cell = &board->grid[PX(neighbors[i])][PY(neighbors[i])];
             mine_t *mine = (mine_t *)cell->data;
