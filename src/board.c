@@ -54,7 +54,7 @@ void place_mine(board_t *board, struct position_t *position, mine_t *mine)
 }
 
 int valid_mine(board_t *board, struct position_t *position) {
-    struct position_t *neighbors[MAX_NEIGHBORS];
+    struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
     list_neighbors(position, neighbors);
     for (int i = 0; i < MAX_NEIGHBORS; i++) {
         if (board->grid[PX(neighbors[i])][PY(neighbors[i])].type == EMPTY)
@@ -493,7 +493,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
                     }
 
                     struct position_t *current_position = mines[j].position;
-                    struct position_t *neighbors[MAX_NEIGHBORS];
+                    struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
                     list_neighbors(current_position, neighbors);
 
                     for (int k = 0; k < MAX_NEIGHBORS; k++) {
@@ -558,7 +558,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
             continue; 
         }
 
-        struct position_t *neighbors[MAX_NEIGHBORS];
+        struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
         list_neighbors(position, neighbors);   
 
         invalid_mine_position[PX(position)][PY(position)] = 1;  
@@ -597,7 +597,7 @@ int is_comparable(unsigned int array1[NUM_RESOURCES], unsigned int array2[NUM_RE
 }
 
 void collect_position_resources(board_t *board, struct position_t *position, unsigned int resources_collected[NUM_RESOURCES]) {
-    struct position_t *neighbors[MAX_NEIGHBORS];
+    struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
     list_neighbors(position, neighbors);
     for (int i = 0; i < MAX_NEIGHBORS; i++) {
         if (neighbors[i] != NULL && !is_valid_position(neighbors[i])) break;
