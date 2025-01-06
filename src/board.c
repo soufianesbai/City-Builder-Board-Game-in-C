@@ -416,7 +416,7 @@ int remaining_positions(board_t *board) {
 }
 
 //--------------------------------------------------------- Achievement 2 ---------------------------------------------------------//
-/*
+
 int explore_cluster(int current_mine, mine_t mines[MAX_POSITIONS / 4], int visited[MAX_POSITIONS / 4]) {
     if (visited[current_mine]) return 0;  
 
@@ -515,7 +515,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
                 }
             }
             clusters_cost(mines);  
-        } */
+        } 
         //----Version de base ( place les mines jusqu'à atteindre count_invalid == MAX_POSITIONS puis place le reste aléatoirement )------//
         /*
         if (count_invalid == MAX_POSITIONS) {
@@ -539,7 +539,6 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
         }
         */
         //--------------------------------------------------------------------//
-        /*
         struct position_t *position;
         do {
             position = POS(rand() % MAX_X, rand() % MAX_Y);
@@ -578,7 +577,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
         }
     }
 }
-*/
+
 //---------------------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------- Achievement 3 ---------------------------------------------------------//
@@ -879,15 +878,18 @@ void building_powers(board_t *board, player_t players[MAX_PLAYERS]) {
 //---------------------------------------------------------------------------------------------------------------------------------//
 
 
-void game_loop(board_t *board, int num_players)
+void game_loop(board_t *board, int num_players, int c)
 {
     int N = MAX_X * MAX_Y;
     int num_workers = MIN(MAX_WORKERS_PER_PLAYER, (N / 3) / num_players);
-    init_board(board);
-    //init_board_infernal(board);
+    if (c == 3) {
+        init_board_infernal(board);
+    } else {
+        init_board(board);
+    }
     mine_t mines[MAX_POSITIONS/4];
-    init_mines(board, mines); 
-    //optimized_init_mines(board, mines); // For achievement 2
+    //init_mines(board, mines); 
+    optimized_init_mines(board, mines); // For achievement 2
     printf("-----------------------------Game starting!-----------------------------\n");
     //struct position_t *mini_positions[MAX_POSITIONS];
     //minimal_positions(board, mini_positions, num_workers);

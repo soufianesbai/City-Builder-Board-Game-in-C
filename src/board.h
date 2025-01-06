@@ -59,6 +59,6 @@ int exists_empty_position(board_t *board);
 void reset_board(board_t *board, unsigned int num_players, unsigned int num_workers, player_t array_players[MAX_PLAYERS], int print);
 int remaining_positions(board_t *board);
 void optimize_mine_placement(int cluster_size[MAX_POSITIONS / 4], board_t *board, mine_t mines[MAX_POSITIONS / 4]);
-void game_loop(board_t *board, int num_players);
+void game_loop(board_t *board, int num_players, int c);
 
 #endif 

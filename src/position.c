@@ -61,7 +61,7 @@ int is_valid_position(const struct position_t *p)
     return (p != NULL && p->x < MAX_X && p->y < MAX_Y); 
 }
 
-void list_neighbors/*_normal*/(const struct position_t *p, struct position_t **ns)
+void list_neighbors_normal(const struct position_t *p, struct position_t **ns)
 {
     static const int dx[MAX_NEIGHBORS] = {1, -1, 0, 0, 1, -1, 1, -1};
     static const int dy[MAX_NEIGHBORS] = {0, 0, 1, -1, 1, -1, -1, 1};
@@ -89,7 +89,7 @@ void list_neighbors/*_normal*/(const struct position_t *p, struct position_t **n
         }
     }
 }
-/*
+
 void list_neighbors_distance_2(const struct position_t *p, struct position_t **ns)
 {
     static const int dx[MAX_NEIGHBORS] = {2, -2, 0, 0, 2, -2, 2, -2};
@@ -190,4 +190,3 @@ void list_neighbors(const struct position_t* p, struct position_t** ns) {
     break;
   }  
 }
-*/
