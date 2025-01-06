@@ -63,27 +63,27 @@ const char *resource_color_start(enum resource_t r)
   switch (r)
   {
   case NOTHING:
-    return "\x1b[0m"; // Réinitialiser la couleur
+    return "\x1b[0m"; 
   case CORN:
-    return "\x1b[33m"; // Jaune pour le maïs
+    return "\x1b[93m"; 
   case FISH:
-    return "\x1b[34m"; // Bleu pour le poisson
+    return "\x1b[34m"; 
   case WOOD:
-    return "\x1b[32m"; // Vert pour le bois
+    return "\x1b[32m"; 
   case STONE:
-    return "\x1b[37m"; // Gris pour la pierre
+    return "\x1b[37m"; 
   case GOLD:
-    return "\x1b[33m"; // Jaune doré pour l'or
+    return "\x1b[33m"; 
   case RUBY:
-    return "\x1b[31m"; // Rouge pour le rubis
+    return "\x1b[31m"; 
   case SILVER:
-    return "\x1b[37m"; // Gris clair pour l'argent
+    return "\x1b[37m"; 
   case SAPPHIRE:
-    return "\x1b[36m"; // Bleu clair pour le saphir
+    return "\x1b[36m"; 
   case EMERALD:
-    return "\x1b[32m"; // Vert clair pour l'émeraude
+    return "\x1b[32m"; 
   default:
-    return "\x1b[0m"; // Réinitialiser la couleur pour une valeur inconnue
+    return "\x1b[0m"; 
   }
 }
 

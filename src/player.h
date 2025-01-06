@@ -33,4 +33,7 @@ player_t *get_random_player(int num_players, player_t players[MAX_PLAYERS]);
 player_t *next_player(unsigned int num_players, player_t *current_player, player_t players[MAX_PLAYERS]);
 int player_wishes();
 int affordable_buildings(int array_index_affordable_buildings[4], player_t *player, char *action);
+void show_players(player_t players[MAX_PLAYERS], int num_players);
+void show_workers(player_t players[MAX_PLAYERS], int num_players, int num_workers);
+
 #endif 

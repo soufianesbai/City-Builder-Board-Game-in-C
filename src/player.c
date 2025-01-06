@@ -169,3 +169,32 @@ int affordable_buildings(int array_index_affordable_buildings[4], player_t *play
     }
     return count;
 }
+
+void show_players(player_t players[MAX_PLAYERS], int num_players) {
+    printf("\n");
+    for (int i = 0; i < num_players; i++) {
+        player_t *player = &players[i];
+        if (player->is_eliminated == 1) continue;
+        printf("Player %s%s%s has %d free workers and %d buildings and resources : ", color_start(player->color), color_to_string(player->color), color_stop(), player->num_free_workers, player->num_buildings);
+        for (int j = 1; j < NUM_RESOURCES; j++) {
+            printf("%s%s%s : %d   ",resource_color_start(j), resource_to_string(j), color_stop(),player->resources[j]);
+        }
+        printf("\n");
+    }
+}
+
+void show_workers(player_t players[MAX_PLAYERS], int num_players, int num_workers) {
+    printf("\nEvery player has %d workers\n", num_workers);
+    for (int i = 0; i < num_players; i++) {
+        player_t *player = &players[i];
+        printf("Player %s%s%s has :\n", color_start(player->color), color_to_string(player->color), color_stop());
+        for(int j = 0; j < num_workers; j++) {
+            printf("Worker %d maintenance cost is : ",j);
+            for (int k = 1 ; k < NUM_RESOURCES ; k++){
+                printf("%s%s%s : %d   ",resource_color_start(k), resource_to_string(k), color_stop(), player->workers[j].maintenance_cost[k]);
+            }
+            printf("\n");
+        }
+    }
+  printf("\n");
+}

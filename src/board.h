@@ -13,6 +13,7 @@
 typedef enum
 {
   EMPTY,
+  INVALID,
   BUILDING,
   WORKER,
   MINE,
@@ -46,7 +47,7 @@ typedef struct
 void init_board(board_t *board);
 void place_mine(board_t *board, struct position_t *position, mine_t *mine);
 void init_mines(board_t *board, mine_t mines[MAX_POSITIONS/4]);
-void show_board(board_t *board);
+void show_board(board_t *board, player_t players[MAX_PLAYERS]);
 void place_worker(board_t *board, struct position_t *position, worker_t *worker);
 unsigned int total_resources(struct position_t *position, board_t *board);
 void place_employees_optimal(board_t *board, player_t *player);

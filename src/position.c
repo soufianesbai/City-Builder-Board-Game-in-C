@@ -10,145 +10,184 @@ struct position_t
     unsigned int y;
 };
 
-/*
-// Declaration of a global array of pointers to store random positions
-struct position_t *random_positions[MAX_POSITIONS];
+static int board_type;
 
-// Function to initialize the array of positions with random valid and unique values
-// `seed` is used to initialize the random number generator
-void init_positions(unsigned int seed) {
-    srand(seed);
-    position_index = 0; // Réinitialise l'indice
-    for (unsigned int i = 0; i < MAX_POSITIONS; i++) {
-        unsigned int x = rand() % MAX_X;
-        unsigned int y = rand() % MAX_Y;
+ void init_positions(unsigned int seed) {
+    board_type = seed;
+ }
 
-        // Crée une nouvelle position si elle est unique
-        bool unique = true;
-        for (unsigned int j = 0; j < position_index; j++) {
-            if (positions[j].x == x && positions[j].y == y) {
-                unique = false;
-                break;
-            }
-        }
-
-        if (unique) {
-            positions[position_index].x = x;
-            positions[position_index].y = y;
-            position_index++;
-        }
-    }
-}
-
-// Fonction qui vérifie si une position est unique dans le tableau random_positions
-int unique_position(struct position_t *random_positions[], const struct position_t *pos)
-{
-    for (int i = 0; i < MAX_POSITIONS; i++)
-    {
-        if (random_positions[i] != NULL &&
-            random_positions[i]->x == pos->x &&
-            random_positions[i]->y == pos->y)
-        {
-            return 0; // Trouvé un doublon
-        }
-    }
-    return 1; // Pas de doublon, la position est unique
-}
-*/
-
-// Global array to store valid positions
 static struct position_t positions[MAX_X][MAX_Y];
 
-// Function to create a position from its coordinates (x, y)
-// If space is available, it stores the position in `positions` and returns its address
-// If the array is full, it returns NULL
 struct position_t *make_position(unsigned int x, unsigned int y)
 {
-    // Check if there's space available in the `positions` array
     if (x < MAX_X && y < MAX_Y)
     {
-        // Assign x and y coordinates to the position
         positions[x][y].x = x;
         positions[x][y].y = y;
-        // Return the address of the newly created position and increment the index
         return &positions[x][y];
     }
-    return NULL; // Return NULL if the array is full
+    return NULL; 
 }
 
-// Function to create an invalid position
-// This function returns a position that exceeds the valid coordinate limits
 struct position_t *make_invalid_position()
 {
-    static struct position_t invalid_position; // Static declaration so the position persists
-    // Generate random invalid coordinates outside of valid ranges
-    invalid_position.x = rand() % (MAX_X) + MAX_X; // Generates an invalid x-coordinate
-    invalid_position.y = rand() % (MAX_Y) + MAX_Y; // Generates an invalid y-coordinate
-    return &invalid_position;                   // Return the address of the invalid position
+    static struct position_t invalid_position; 
+    invalid_position.x = rand() % (MAX_X) + MAX_X; 
+    invalid_position.y = rand() % (MAX_Y) + MAX_Y; 
+    return &invalid_position;                   
 }
 
-// Getter function to retrieve the x-coordinate of a position
-// If the position is NULL, it returns 0
 unsigned int position_x(const struct position_t *p)
 {
-    return p ? p->x : 0; // Return 0 if the pointer is NULL
+    return p ? p->x : 0; 
 }
 
-// Getter function to retrieve the y-coordinate of a position
-// If the position is NULL, it returns 0
 unsigned int position_y(const struct position_t *p)
 {
-    return p ? p->y : 0; // Return 0 if the pointer is NULL
+    return p ? p->y : 0;
 }
 
-// Function to convert a position into a string representation
-// Fills the `buf` buffer with a textual representation of the position
 void position_to_string(const struct position_t *p, char *buf)
 {
-    if (p && buf) // Check if both pointers are not NULL
+    if (p && buf) 
     {
-        snprintf(buf, MAX_POS_STR - 1, "(%u, %u)", p->x, p->y); // Format the position as a string
+        snprintf(buf, MAX_POS_STR - 1, "(%u, %u)", p->x, p->y); 
     }
 }
 
-// Function to check if a position is valid
-// A position is valid if it lies within the limits defined by MAX_X and MAX_Y
+
 int is_valid_position(const struct position_t *p)
 {
-    return (p != NULL && p->x < MAX_X && p->y < MAX_Y); // Checks if the position is within bounds
+    return (p != NULL && p->x < MAX_X && p->y < MAX_Y); 
 }
 
-// Function to list the valid neighbors of a position
-// Fills the `ns` array with up to `MAX_NEIGHBORS` neighbors of `p`
-void list_neighbors(const struct position_t *p, struct position_t **ns)
+void list_neighbors/*_normal*/(const struct position_t *p, struct position_t **ns)
 {
-    // Direction vectors for neighbors (8 possible directions)
     static const int dx[MAX_NEIGHBORS] = {1, -1, 0, 0, 1, -1, 1, -1};
     static const int dy[MAX_NEIGHBORS] = {0, 0, 1, -1, 1, -1, -1, 1};
 
     int count = 0;
-    // Loop through each direction and calculate the new neighbor position
     for (int i = 0; i < MAX_NEIGHBORS; i++)
     {
-        unsigned int nx = p->x + dx[i]; // Calculate the new x-coordinate
-        unsigned int ny = p->y + dy[i]; // Calculate the new y-coordinate
+        unsigned int x = p->x + dx[i]; 
+        unsigned int y = p->y + dy[i]; 
 
-        if (nx < MAX_X && ny < MAX_Y)
-        {                                              // Check if the neighbor lies within bounds)
-            struct position_t *neighbor = POS(nx, ny); // Create the neighbor position
-            // Check if the neighbor is valid
+        if (x < MAX_X && y < MAX_Y)
+        {                                              
+            struct position_t *neighbor = POS(x, y); 
             if (neighbor && is_valid_position(neighbor))
             {
-                ns[count++] = neighbor; // Add valid neighbors to the list
+                ns[count++] = neighbor; 
             }
         }
     }
 
-    // Mark the remaining slots in `ns` as invalid
     if (count < MAX_NEIGHBORS) {
         for (int i = count; i < MAX_NEIGHBORS; i++)
         {
-            ns[i] = make_invalid_position(); // Assign invalid positions to the remaining slots
+            ns[i] = make_invalid_position(); 
         }
     }
 }
+/*
+void list_neighbors_distance_2(const struct position_t *p, struct position_t **ns)
+{
+    static const int dx[MAX_NEIGHBORS] = {2, -2, 0, 0, 2, -2, 2, -2};
+    static const int dy[MAX_NEIGHBORS] = {0, 0, 2, -2, 2, -2, -2, 2};
+
+    int count = 0;
+    for (int i = 0; i < MAX_NEIGHBORS; i++) 
+    {
+        unsigned int x = p->x + dx[i]; 
+        unsigned int y = p->y + dy[i]; 
+
+        if (x < MAX_X && y < MAX_Y)  
+        {                                              
+            struct position_t *neighbor = POS(x, y); 
+            if (neighbor && is_valid_position(neighbor))
+            {
+                ns[count++] = neighbor;  
+            }
+        }
+    }
+
+    if (count < MAX_NEIGHBORS) {
+        for (int i = count; i < MAX_NEIGHBORS; i++)
+        {
+            ns[i] = make_invalid_position(); 
+        }
+    }
+}
+
+void list_neighbors_torique(const struct position_t *p, struct position_t **ns)
+{
+    static const int dx[MAX_NEIGHBORS] = {1, -1, 0, 0, 1, -1, 1, -1};
+    static const int dy[MAX_NEIGHBORS] = {0, 0, 1, -1, 1, -1, -1, 1};
+
+    int count = 0;
+    for (int i = 0; i < MAX_NEIGHBORS; i++)  
+    {
+        int x = (p->x + dx[i] + MAX_X) % MAX_X;  
+        int y = (p->y + dy[i] + MAX_Y) % MAX_Y;  
+
+        struct position_t *neighbor = POS(x, y); 
+        if (neighbor && is_valid_position(neighbor))
+        {
+            ns[count++] = neighbor;  
+        }
+    }
+
+    if (count < MAX_NEIGHBORS) {
+        for (int i = count; i < MAX_NEIGHBORS; i++)
+        {
+            ns[i] = make_invalid_position(); 
+        }
+    }
+}
+
+void list_neighbors_infernal(const struct position_t *p, struct position_t **ns)
+{
+    static const int dx[MAX_NEIGHBORS] = {1, -1, 0, 0, 1, -1, 1, -1};
+    static const int dy[MAX_NEIGHBORS] = {0, 0, 1, -1, 1, -1, -1, 1};
+
+    int count = 0;
+    for (int i = 0; i < MAX_NEIGHBORS; i++)
+    {
+        unsigned int x = p->x + dx[i]; 
+        unsigned int y = p->y + dy[i]; 
+
+        if (x < MAX_X && y < MAX_Y && (x % 2 == 0 || y % 2 == 0))
+        {                                              
+            struct position_t *neighbor = POS(x, y); 
+            if (neighbor && is_valid_position(neighbor))
+            {
+                ns[count++] = neighbor; 
+            }
+        }
+    }
+
+    if (count < MAX_NEIGHBORS) {
+        for (int i = count; i < MAX_NEIGHBORS; i++)
+        {
+            ns[i] = make_invalid_position(); 
+        }
+    }
+}
+
+void list_neighbors(const struct position_t* p, struct position_t** ns) {
+  switch(board_type) {
+  case 0:
+    list_neighbors_normal(p,ns);
+    break;
+  case 1:
+    list_neighbors_distance_2(p,ns);
+    break;
+  case 2:
+    list_neighbors_torique(p,ns);
+    break;
+  case 3:
+    list_neighbors_infernal(p,ns);
+    break;
+  }  
+}
+*/

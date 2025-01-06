@@ -32,6 +32,7 @@ int main(int argc, char *argv[])
   board_t board;
 
   srand(seed);
+  //init_positions(c);
   game_loop(&board, num_players);
 
   return 0;
