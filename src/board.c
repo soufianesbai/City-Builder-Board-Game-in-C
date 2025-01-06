@@ -471,7 +471,12 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
 
     int num_mines = MAX_POSITIONS / 4;
     int mines_placed = 0;
-    int invalid_mine_position[MAX_X][MAX_Y] = {0};
+    int invalid_mine_position[MAX_X][MAX_Y];
+    for (int i = 0; i < MAX_X; i++) {
+        for (int j = 0; j < MAX_Y; j++) {
+            invalid_mine_position[i][j] = 0;
+        }
+    }
     int count_invalid = 0;
 
     enum resource_t mine_types[4] = {CORN, FISH, WOOD, STONE};
@@ -484,7 +489,6 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
             for (int target_cluster_size = 2; target_cluster_size <= (MAX_POSITIONS / 4); target_cluster_size++) {
                 for (int j = 0; j < mines_placed; j++) {
                     if (mines_placed == num_mines) {
-                        clusters_cost(mines);  
                         return;
                     }
 
@@ -501,6 +505,9 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
                             place_mine(board, neighbors[k], mine);
 
                             int visited[MAX_POSITIONS / 4] = {0};
+                            if (mines[mines_placed].position == NULL) {
+                                continue;
+                            }
                             int cluster_size = explore_cluster(mines_placed, mines, visited);
 
                             if (cluster_size == target_cluster_size) {
@@ -513,8 +520,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
                         }
                     }
                 }
-            }
-            clusters_cost(mines);  
+            }  
         } 
         //----Version de base ( place les mines jusqu'à atteindre count_invalid == MAX_POSITIONS puis place le reste aléatoirement )------//
         /*
@@ -542,6 +548,9 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
         struct position_t *position;
         do {
             position = POS(rand() % MAX_X, rand() % MAX_Y);
+            if (position == NULL || PX(position) >= MAX_X || PY(position) >= MAX_Y) {
+                continue; 
+            }
         } while (invalid_mine_position[PX(position)][PY(position)] == 1 || board->grid[PX(position)][PY(position)].type != EMPTY);
 
 
@@ -556,7 +565,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
         count_invalid++;
 
         for (int i = 0; i < MAX_NEIGHBORS; i++) {
-            if (neighbors[i] != NULL && is_valid_position(neighbors[i]) && invalid_mine_position[PX(neighbors[i])][PY(neighbors[i])] == 0) {
+            if (neighbors[i] != NULL && is_valid_position(neighbors[i]) && PX(neighbors[i]) < MAX_X && PY(neighbors[i]) < MAX_Y && invalid_mine_position[PX(neighbors[i])][PY(neighbors[i])] == 0) {
                 invalid_mine_position[PX(neighbors[i])][PY(neighbors[i])] = 1;  
                 count_invalid++;
             }
@@ -566,6 +575,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
         mine->type = mine_types[mine_type_index];
         mine->resources[mine_types[mine_type_index]] = 1;
         mine->position = position;
+        if (mine->position == NULL) return;
         place_mine(board, position, mine);
 
         mines_placed++;
@@ -895,6 +905,7 @@ void game_loop(board_t *board, int num_players, int c)
     //minimal_positions(board, mini_positions, num_workers);
     player_t array_players[MAX_PLAYERS];
     init_players(num_players, num_workers, array_players);
+    clusters_cost(mines);
     show_board(board, array_players);  
     building_t all_buildings[MAX_BUILDINGS_PER_PLAYER * MAX_PLAYERS];
     unsigned int building_index = 0;
