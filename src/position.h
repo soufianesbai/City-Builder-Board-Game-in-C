@@ -29,7 +29,7 @@ struct position_t;
 
 /** Initializes the positions depending on an integer `seed`.
     Can be called multiple times. Can also do nothing. */
- void init_positions(unsigned int seed);
+void init_positions(unsigned int seed);
 
 /** Creates a position in the board and returns its address.
     May return an invalid position. */

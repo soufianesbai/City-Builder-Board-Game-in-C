@@ -471,12 +471,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
 
     int num_mines = MAX_POSITIONS / 4;
     int mines_placed = 0;
-    int invalid_mine_position[MAX_X][MAX_Y];
-    for (int i = 0; i < MAX_X; i++) {
-        for (int j = 0; j < MAX_Y; j++) {
-            invalid_mine_position[i][j] = 0;
-        }
-    }
+    int invalid_mine_position[MAX_X][MAX_Y] = {0};
     int count_invalid = 0;
 
     enum resource_t mine_types[4] = {CORN, FISH, WOOD, STONE};
