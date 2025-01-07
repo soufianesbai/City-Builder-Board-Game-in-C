@@ -587,6 +587,130 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
 
 //--------------------------------------------------------- Achievement 3 ---------------------------------------------------------//
 /*
+void remove_resource(unsigned int resources[][NUM_RESOURCES], int k, int *count) {
+    for (int i = k; i < (*count) - 1; i++) {
+        copy_array(resources[i], resources[i+1]);
+    }
+}
+
+int compare_resource(unsigned int resource1[NUM_RESOURCES], unsigned int resource2[NUM_RESOURCES]) {
+    if (resource_le_than(resource1, resource2)) return 1; // if resource 1 <= resource 2
+    if (resource_le_than(resource2, resource1)) return -1; // if resource 2 < resource 1
+    return 0; // resource 1 and resource 2 are incomparable
+}
+
+int compare_positions_resources(board_t *board, struct position_t *position1, struct position_t *position2) {
+    unsigned int resources_collected1[NUM_RESOURCES] = {0, 0, 0, 0, 0, 0};
+    unsigned int resources_collected2[NUM_RESOURCES] = {0, 0, 0, 0, 0, 0};
+    collect_position_resources(board, position1, resources_collected1);
+    collect_position_resources(board, position2, resources_collected2);
+    if ((resource_le_than(resources_collected1, resources_collected2) && resource_le_than(resources_collected2, resources_collected1))) return 2; // The positions resources are equal
+    if (resource_le_than(resources_collected1, resources_collected2)) return 1; // Resources of position 1 are less (strict) than position 2
+    if (resource_le_than(resources_collected1, resources_collected2)) return -1; // Resources of position 2 are less (strict) than position 1
+    return 0; // Resources of position1 and position2 are incomparable
+}
+
+int is_in_old_max_positions(struct *old_max_positions[MAX_POSITIONS], struct position_t *position) {
+    int i = 0;
+    while (old_max_positions[i] != NULL) {
+        if (old_max_positions[i] == position)
+        return 1;
+    i++;
+    }
+    return 0;
+}
+
+int inf_position(board_t *board, struct position_t *new_max_positions[MAX_POSITIONS], int num_inf, int index_inf_positions[MAX_POSITIONS], int num_workers) {
+    if (num_inf == 1) return inddex_inf_positions[MAX_POSITIONS];
+    int max_positions_bigger = 0;
+    int index_max=_positions_bigger = 0;
+    for (int i = 0; i < num_inf; i++) {
+        int num_sup_positions = 0;
+        for (int j = 0; j < num_inf; j++) {
+            int compare = compare_positions(board, new_max_positions[index_inf_positions[i]], new_max_positions[index_inf_positions[j]]);
+            if (compare == 1 || compare == 2) {
+                num_sup_positions++;
+            }
+        }
+        if (num_sup_positions == num_inf) return infdex_inf_positions[i];
+        if (num_sup_positions >= max_positions_bigger) {
+            max_positions_bigger = num_sup_positions;
+            index_max_positions_bigger = i;
+        }
+    }
+    if (max_positions_bigger >= nnum_workers) return infdex_inf_positions[index_max_positions_bigger];
+    return -1;
+}
+
+int max_positions(board_t *board, struct position_t *old_max_positions[MAX_POSITIONS], struct position_t *new_max_positions[MAX_POSITIONS], int num_workers) {
+    int size = 0;
+    for (int x = 0; x < MAX_X; x++) {
+        for (int y = 0; y < MAX_Y; y++) {
+            struct position_t *position = POS(x, y);
+            if (board->grid[x][y].type != EMPTY || is_in_old_max_positions(old_max_positions, position)) continue;
+
+            int comparable = 0;
+            int num_sup = 0;
+            int num_inf = 0;
+            int index_inf_positions[MAX_POSITIONS] = {0};
+            for (int i = 0; i < count; i++) {
+                int compare = compare_positions_resources(board, position, new_max_positions[i]);
+                if (compare == -1 || compare == 2) {
+                    int comparable = 1;
+                    index_inf_positions[num_inf++] = i;
+                    continue;
+                }
+                else if (compare == 1) {
+                    num_sup++;
+                    comparable = 1;
+                    continue;
+                }
+                if (comparable == 0 || (num_inf + num_sup) < num_workers) new_max_positions[count++] = position;
+                else if (nb_inf) {
+                    int l = inf_position(board, new_max_positions, num_inf, index_inf_positions, num_workers);
+                    if (l != -1) new_max_positions[l] = position;
+                    else new_max_positions[count++] = position;
+                }
+            }
+        }
+    }
+    new_max_positions[count] = NULL;
+    return count;
+}
+
+int max_positions(board, struct position_t *max_positions[MAX_POSITIONS], int num_workers) {
+    int count = 0;
+    int x;
+    while (count < num_workers) {
+        struct position_t *new_mini_positions[MAX_POSITIONS];
+        x = complete_max_positions(board, max_positions, new_max_positions);
+        for (int i = count; i < count + x; i++) {
+            printf("(%d,%d) ", PX(new_max_positions[i - count]), PY(new_max_positions[i - count]));
+            max_positions[i] = new_max_positions[i - count];
+        }
+        count += x;
+    }
+    max_positions[count] = NULL;
+    return count;
+}
+
+void handle_new_vector_max
+void positions_to_reserves(board_t *board, struct positions *max_positions[MAX_POSITIONS], unsigned int reserves[][NUM_RESOURCES], int bool_combinaisons[], int n, int num_workers, int size_of_combinaison, int start, int *count) {
+    if (size_of_combinaison == num_workers) {
+        printf("treating the combination :\n");
+        for (int i = 0; i < n; i++)
+            printf(" %d ", bool_ar[i]);
+        handle_new_vector_max(board, max_positions, reserves, boll_combinaisons, n, count);
+        printf("\ncount here is : %d \n", *count);
+        return;
+    }
+    for (int i = start; i < n; i++) {
+        bool_combinaisons[i] = 1;
+        positions_to_reserves(board, max_positions, reserves, bool_combinaisons, n, k, size_of_combinaison + 1, i + 1, count);
+        bool_combinaisons[i] = 0;
+    }
+}*/
+/*
 int is_comparable(unsigned int array1[NUM_RESOURCES], unsigned int array2[NUM_RESOURCES]) {
     return (resource_le_than(array1, array2) || resource_le_than(array2, array1));
 }

@@ -38,4 +38,8 @@ test:
 	$(CC) $(CFLAGS) -c src/building.c
 	$(CC) $(CFLAGS) -c src/player.c
 	$(CC) $(CFLAGS) -c src/board.c
-	$(CC) $(CFLAGS) -o test_all test.o color.o position.o resource.o worker.o building.o player.o board.o
+	$(CC) $(CFLAGS) -c test/test_worker.c
+	$(CC) $(CFLAGS) -c test/test_building.c
+	$(CC) $(CFLAGS) -c test/test_player.c
+	$(CC) $(CFLAGS) -c test/test_board.c
+	$(CC) $(CFLAGS) -o test_all test.o test_worker.o test_building.o test_player.o test_board.o color.o position.o resource.o worker.o building.o player.o board.o

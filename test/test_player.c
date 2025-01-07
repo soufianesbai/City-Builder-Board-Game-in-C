@@ -9,6 +9,7 @@
 #include "worker.h"
 #include "building.h"
 #include "player.h"
+
 void test_init_players() {
     unsigned int num_players = 3;
     unsigned int num_workers = 5;

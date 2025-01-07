@@ -7,6 +7,7 @@
 #include "position.h"
 #include "resource.h"
 #include "worker.h"
+
 void test_init_worker() {
     worker_t worker;
     init_worker(&worker);
@@ -22,6 +23,7 @@ void test_init_worker() {
     assert(worker.position == NULL);
 
 }
+
 void test_worker(){
   printf("-----------------------Testing worker-----------------------\n ");
       test_init_worker();

@@ -2,7 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <assert.h>
+
 #include "building.h"
+
 void test_copy_array() {
     unsigned int source[NUM_RESOURCES] = {1, 2, 3, 4, 5};
     unsigned int destination[NUM_RESOURCES] = {0, 0, 0, 0, 0}; 
