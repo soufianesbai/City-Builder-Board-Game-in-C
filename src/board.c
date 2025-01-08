@@ -424,7 +424,7 @@ int explore_cluster(int current_mine, mine_t mines[MAX_POSITIONS / 4], int visit
     list_neighbors(mines[current_mine].position, neighbors);
 
     for (int i = 0; i < MAX_NEIGHBORS; i++) {
-        if (neighbors[i] != NULL && !is_valid_position(neighbors[i])) continue;  
+        if (neighbors[i] && !is_valid_position(neighbors[i])) continue;  
 
         for (int j = 0; j < MAX_POSITIONS / 4; j++) {
             if (!visited[j] &&
