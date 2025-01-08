@@ -261,14 +261,14 @@ void collect_resources(board_t *board, struct position_t *position, player_t *pl
             copy_array(mine_resources, ((mine_t *)neighbor_cell->data)->resources);
             player->resources[mine->type] += mine_resources[mine->type];
             if (print == 1) {
-            printf("%s%s%s a récupéré des ressources à la mine (%d, %d).\n", color_start(player->color), color_to_string(player->color), color_stop(), PX(neighbor_cell->position), PY(neighbor_cell->position));
+            printf("%s%s%s had collected ressources at the mine (%d, %d).\n", color_start(player->color), color_to_string(player->color), color_stop(), PX(neighbor_cell->position), PY(neighbor_cell->position));
             }
             valid_neighbors++;
         }
     }
     if (print == 1) {
         if (valid_neighbors == 0) {
-            printf("Aucune mine autour de la position (%d, %d).\n", PX(position), PY(position));
+            printf("No resources to collect at the position (%d, %d).\n", PX(position), PY(position));
         }
     }
 }
@@ -296,7 +296,7 @@ void activate_buildings(player_t array_players[MAX_PLAYERS], player_t *activatin
     if (num_neighbor_buildings == 0)
     {
         if (print == 1) {
-            printf("Aucun bâtiment disponible à activer à proximité.\n");
+            printf("No building available to activate.\n");
         }
         return;
     }
