@@ -34,7 +34,7 @@ void test_init_building() {
     assert(new_building->player_index == player_index);       
 }
 void test_building(){
-    printf("-----------------------Testing player-----------------------\n");
+    printf("-----------------------Testing building-----------------------\n");
    test_copy_array();
     printf("copy array %spassed the test successfully%s\n", color_start(GREEN), color_stop());
     test_init_building();

@@ -355,8 +355,8 @@ void test_build_building() {
     assert(board.grid[PX(position)][PY(position)].type == BUILDING);
 }
 void test_board(){
-  printf("-------------------testing board---------------------\n");
-  test_init_board();
+    printf("-----------------------Testing board-----------------------\n");
+    test_init_board();
     printf("init board %spassed the test successfully%s\n", color_start(GREEN), color_stop());
     test_place_mine();
     printf("place mine %spassed the test successfully%s\n", color_start(GREEN), color_stop());

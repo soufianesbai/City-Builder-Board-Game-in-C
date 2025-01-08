@@ -2,6 +2,7 @@
 #define ACHIEVEMENT1_H
 
 #include "position.h"
-void test_list_neighbors_normal();
+
+void test_achievement1();
 
 #endif

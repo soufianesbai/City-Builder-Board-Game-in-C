@@ -12,7 +12,7 @@ all: project
 	$(CC) -c $(CFLAGS) $< -o $@
 
 project:
-	$(CC) $(CFLAGS) -c src/project.c
+	$(CC) $(CFLAGS) -D_POSIX_C_SOURCE=200809L -c src/project.c
 	$(CC) $(CFLAGS) -c src/color.c
 	$(CC) $(CFLAGS) -c src/position.c
 	$(CC) $(CFLAGS) -c src/resource.c
@@ -30,7 +30,6 @@ project.o: src/project.c
 .PHONY: all clean test
 
 test:
-	$(CC) $(CFLAGS) -c test/test.c -Isrc
 	$(CC) $(CFLAGS) -c src/color.c
 	$(CC) $(CFLAGS) -c src/position.c
 	$(CC) $(CFLAGS) -c src/resource.c
@@ -42,4 +41,7 @@ test:
 	$(CC) $(CFLAGS) -c test/test_building.c
 	$(CC) $(CFLAGS) -c test/test_player.c
 	$(CC) $(CFLAGS) -c test/test_board.c
-	$(CC) $(CFLAGS) -o test_all test.o test_worker.o test_building.o test_player.o test_board.o color.o position.o resource.o worker.o building.o player.o board.o
+	$(CC) $(CFLAGS) -c test/test.c -Isrc
+	$(CC) $(CFLAGS) -c test/test_achievement1.c -Isrc
+	$(CC) $(CFLAGS) -c test/test_achievement2.c -Isrc
+	$(CC) $(CFLAGS) -o test_all test.o test_worker.o test_building.o test_player.o test_board.o test_achievement1.o test_achievement2.o color.o position.o resource.o worker.o building.o player.o board.o

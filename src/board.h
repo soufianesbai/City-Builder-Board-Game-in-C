@@ -45,7 +45,9 @@ typedef struct
 } empty_neighbors_position_t;
 
 void init_board(board_t *board);
+void init_board_infernal(board_t *board);
 void place_mine(board_t *board, struct position_t *position, mine_t *mine);
+int valid_mine(board_t *board, struct position_t *position);
 void init_mines(board_t *board, mine_t mines[MAX_POSITIONS/4]);
 void show_board(board_t *board, player_t players[MAX_PLAYERS]);
 void place_worker(board_t *board, struct position_t *position, worker_t *worker);
@@ -58,7 +60,8 @@ void build_building(building_t array_buildings[MAX_BUILDINGS_PER_PLAYER * MAX_PL
 int exists_empty_position(board_t *board);
 void reset_board(board_t *board, unsigned int num_players, unsigned int num_workers, player_t array_players[MAX_PLAYERS], int print);
 int remaining_positions(board_t *board);
-void optimize_mine_placement(int cluster_size[MAX_POSITIONS / 4], board_t *board, mine_t mines[MAX_POSITIONS / 4]);
+int clusters_cost(mine_t mines[MAX_POSITIONS / 4]);
+void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4]);
 void game_loop(board_t *board, int num_players, int c);
 
 #endif 

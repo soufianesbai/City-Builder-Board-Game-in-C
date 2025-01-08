@@ -91,11 +91,8 @@ void init_mines(board_t *board, mine_t mines[MAX_POSITIONS/4])
             mines_placed++;
             mine_type_index = (mine_type_index + 1) % 4;
         }
-        if (mines_placed == num_mines)
-        {
-            return;
-        }
     }
+    return;
 }
 
 void show_board(board_t *board, player_t players[MAX_PLAYERS])
@@ -427,7 +424,7 @@ int explore_cluster(int current_mine, mine_t mines[MAX_POSITIONS / 4], int visit
     list_neighbors(mines[current_mine].position, neighbors);
 
     for (int i = 0; i < MAX_NEIGHBORS; i++) {
-        if (neighbors[i] && !is_valid_position(neighbors[i])) break;  
+        if (neighbors[i] != NULL && !is_valid_position(neighbors[i])) continue;  
 
         for (int j = 0; j < MAX_POSITIONS / 4; j++) {
             if (!visited[j] &&
@@ -440,7 +437,7 @@ int explore_cluster(int current_mine, mine_t mines[MAX_POSITIONS / 4], int visit
     return size;
 }
 
-void clusters_cost(mine_t mines[MAX_POSITIONS / 4]) {
+int clusters_cost(mine_t mines[MAX_POSITIONS / 4]) {
     int visited[MAX_POSITIONS / 4] = {0};  
     int cost = 0;
 
@@ -452,7 +449,7 @@ void clusters_cost(mine_t mines[MAX_POSITIONS / 4]) {
             }
         }
     }
-    printf("Cost of mine: %d\n", cost);
+    return cost;
 }
 
 void remove_mine(board_t *board, struct position_t *position) {
@@ -517,7 +514,7 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
                 }
             }  
         } 
-        //----Version de base ( place les mines jusqu'à atteindre count_invalid == MAX_POSITIONS puis place le reste aléatoirement )------//
+        //----Version basique ( place les mines jusqu'à atteindre count_invalid == MAX_POSITIONS puis place le reste aléatoirement )------//
         /*
         if (count_invalid == MAX_POSITIONS) {
             printf("Toutes les positions sont invalides\n"); 
@@ -1024,7 +1021,8 @@ void game_loop(board_t *board, int num_players, int c)
     //minimal_positions(board, mini_positions, num_workers);
     player_t array_players[MAX_PLAYERS];
     init_players(num_players, num_workers, array_players);
-    clusters_cost(mines);
+    int cost = clusters_cost(mines);
+    printf("Cost of mine: %d\n", cost);
     show_board(board, array_players);  
     building_t all_buildings[MAX_BUILDINGS_PER_PLAYER * MAX_PLAYERS];
     unsigned int building_index = 0;

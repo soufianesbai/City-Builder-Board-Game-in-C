@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "color.h"
 #include "position.h"
@@ -11,6 +12,8 @@
 
 int main(int argc, char *argv[])
 {
+  /*
+  ----------------------Sans utilisation de getopt----------------------
   int i = 1;
   int seed = 42;
   unsigned int num_players = 4;
@@ -19,15 +22,40 @@ int main(int argc, char *argv[])
   {
     if ((strcmp(argv[i], "-s") == 0) && (i < argc - 1)) {
       seed = atoi(argv[i + 1]);
-      i++;
     }
     if ((strcmp(argv[i], "-p") == 0) && (i < argc - 1)) {
       num_players = atoi(argv[i + 1]);
-      i++;
     }
     if ((strcmp(argv[i], "-c") == 0) && (i < argc - 1))
       c = atoi(argv[i + 1]);
     i++;
+  }
+  */
+  int seed = 42;               
+  unsigned int num_players = 4; 
+  int c = 0;                    
+
+  int opt;
+  while ((opt = getopt(argc, argv, "s:p:c:")) != -1) {
+    switch (opt) {
+    case 's':
+      seed = atoi(optarg); 
+      break;
+    case 'p':
+      num_players = atoi(optarg); 
+      break;
+    case 'c':
+      c = atoi(optarg); 
+      break;
+    default:
+      fprintf(stderr, "Usage: %s [-s seed] [-p num_players] [-c config]\n", argv[0]);
+      exit(EXIT_FAILURE);
+    }
+  }
+
+  if (num_players < 2 || num_players > MAX_PLAYERS) {
+    fprintf(stderr, "Erreur: nombre de joueurs doit être entre 2 et %d\n", MAX_PLAYERS);
+    exit(EXIT_FAILURE);
   }
 
   board_t board;
