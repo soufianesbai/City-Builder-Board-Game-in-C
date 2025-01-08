@@ -29,6 +29,12 @@ typedef struct
 typedef struct
 {
   cell_t grid[MAX_X][MAX_Y];
+  player_t players[MAX_PLAYERS];
+  mine_t mines[MAX_POSITIONS/4];
+  building_t buildings[MAX_POSITIONS];
+  int num_players
+  int num_workers;
+  int num_empty_positions;
 } board_t;
 
 typedef struct
@@ -37,12 +43,6 @@ typedef struct
   unsigned int resources[NUM_RESOURCES];
   struct position_t *position;
 } mine_t;
-
-typedef struct
-{
-  struct position_t *positions[MAX_X * MAX_Y];
-  int count;
-} empty_neighbors_position_t;
 
 void init_board(board_t *board);
 void init_board_infernal(board_t *board);
