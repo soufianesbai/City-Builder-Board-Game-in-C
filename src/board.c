@@ -876,8 +876,8 @@ int count_player_connected_buildings(player_t *player, struct position_t *buildi
     return size;
 }
 
-void objectives(board_t *board, player_t players[MAX_PLAYERS], int num_workers) {
-    for (int i = 0; i < MAX_PLAYERS; i++) {
+void objectives(board_t *board, player_t players[MAX_PLAYERS], int num_workers, int num_players) {
+    for (int i = 0; i < num_players; i++) {
         int gold = 0;
         player_t *player = &players[i];
         if (player->is_eliminated == 1) continue;
@@ -901,10 +901,11 @@ void objectives(board_t *board, player_t players[MAX_PLAYERS], int num_workers) 
     }
 }
 
-void building_powers(board_t *board, player_t players[MAX_PLAYERS]) {
-    for (int i = 0; i < MAX_PLAYERS; i++) {
+void building_powers(board_t *board, player_t players[MAX_PLAYERS], int num_players) {
+    for (int i = 0; i < num_players; i++) {
         int gold = 0;
         player_t *player = &players[i];
+        if (player == NULL) continue;
         if (player->is_eliminated == 1) continue;
         for (int j = 0; j < MAX_BUILDINGS_PER_PLAYER; j++) {
             building_t *building = player->buildings[j];
@@ -1027,7 +1028,7 @@ void game_loop(board_t *board, int num_players, int c)
     player_t *current_player = NULL;
     for (int i = 0; i < NUM_ROUNDS; i++)
     {   
-        building_powers(board, array_players);
+        building_powers(board, array_players, num_players);
         if (remaining_players(num_players, array_players) <= 1)
         {
             break;
@@ -1064,6 +1065,6 @@ void game_loop(board_t *board, int num_players, int c)
         show_players(array_players, num_players);
         show_board(board, array_players);
     }
-    objectives(board, array_players, num_workers);
+    objectives(board, array_players, num_workers, num_players);
     show_winner(num_players, array_players);
 }
