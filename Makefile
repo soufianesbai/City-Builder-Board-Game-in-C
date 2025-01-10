@@ -25,10 +25,6 @@ project:
 clean:
 	@rm -f $(EXECUTABLES) *.o *~ src/*~ test/*~ src/*.o
 
-project.o: src/project.c
-
-.PHONY: all clean test
-
 test:
 	$(CC) $(CFLAGS) -c src/color.c
 	$(CC) $(CFLAGS) -c src/position.c

@@ -160,7 +160,7 @@ int player_wishes()
 int affordable_buildings(int array_index_affordable_buildings[4], player_t *player, char *action)
 {
     int count = 0;
-    for (unsigned int i = 0; i < 4; i++)
+    for (unsigned int i = 0; i < 7; i++)
     {
         if (can_afford(player, get_building_adress(i), action))
         {

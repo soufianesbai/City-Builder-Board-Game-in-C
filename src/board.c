@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdint.h>
 
 #include "color.h"
 #include "position.h"
@@ -323,7 +324,7 @@ void build_building(building_t array_buildings[MAX_BUILDINGS_PER_PLAYER * MAX_PL
             break;
         }
     }
-    int array_index_affordable_buildings[4];
+    int array_index_affordable_buildings[10];
     int decision = rand() % affordable_buildings(array_index_affordable_buildings, player, "build");
     int building_ind = array_index_affordable_buildings[decision];
     building_t *building = init_building(array_buildings, position, player_i, building_ind, building_index);
@@ -413,7 +414,6 @@ int remaining_positions(board_t *board) {
 }
 
 //--------------------------------------------------------- Achievement 2 ---------------------------------------------------------//
-
 int explore_cluster(int current_mine, mine_t mines[MAX_POSITIONS / 4], int visited[MAX_POSITIONS / 4]) {
     if (visited[current_mine]) return 0;  
 
@@ -583,284 +583,206 @@ void optimized_init_mines(board_t *board, mine_t mines[MAX_POSITIONS / 4])
 //---------------------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------- Achievement 3 ---------------------------------------------------------//
-/*
-void remove_resource(unsigned int resources[][NUM_RESOURCES], int k, int *count) {
-    for (int i = k; i < (*count) - 1; i++) {
-        copy_array(resources[i], resources[i+1]);
+void remove_resource(unsigned int reserves[][NUM_RESOURCES], int k, int *count) {
+  for (int i = k; i < (*count)-1; i++) copy_array(reserves[i], reserves[i + 1]);
+}
+
+void take_resources(board_t *board, struct position_t *position, unsigned int resources_collected[NUM_RESOURCES]) {
+    struct position_t *neighbors[MAX_NEIGHBORS];
+    list_neighbors(position, neighbors);
+    for (int i = 0; i < MAX_NEIGHBORS; i++)
+    {
+        struct position_t *neighbor = neighbors[i];
+        if (neighbor == NULL) continue; 
+        if (!is_valid_position(neighbor)) continue;
+        cell_t *neighbor_cell = &board->grid[PX(neighbor)][PY(neighbor)];
+        if (neighbor_cell->type == MINE)
+        for (int j = 0; j < NUM_RESOURCES; j++) {
+            resources_collected[j] += ((mine_t *)neighbor_cell->data)->resources[j];
+        }
     }
 }
 
-int compare_resource(unsigned int resource1[NUM_RESOURCES], unsigned int resource2[NUM_RESOURCES]) {
+int compare_resources(unsigned int resource1[NUM_RESOURCES], unsigned int resource2[NUM_RESOURCES]) {
     if (resource_le_than(resource1, resource2)) return 1; // if resource 1 <= resource 2
     if (resource_le_than(resource2, resource1)) return -1; // if resource 2 < resource 1
     return 0; // resource 1 and resource 2 are incomparable
 }
 
-int compare_positions_resources(board_t *board, struct position_t *position1, struct position_t *position2) {
-    unsigned int resources_collected1[NUM_RESOURCES] = {0, 0, 0, 0, 0, 0};
-    unsigned int resources_collected2[NUM_RESOURCES] = {0, 0, 0, 0, 0, 0};
-    collect_position_resources(board, position1, resources_collected1);
-    collect_position_resources(board, position2, resources_collected2);
-    if ((resource_le_than(resources_collected1, resources_collected2) && resource_le_than(resources_collected2, resources_collected1))) return 2; // The positions resources are equal
-    if (resource_le_than(resources_collected1, resources_collected2)) return 1; // Resources of position 1 are less (strict) than position 2
-    if (resource_le_than(resources_collected1, resources_collected2)) return -1; // Resources of position 2 are less (strict) than position 1
-    return 0; // Resources of position1 and position2 are incomparable
+void copy_combination(int * destination, int * source, int size){
+    for(int i = 0; i < size; i++) destination[i] = source[i];
 }
 
-int is_in_old_max_positions(struct *old_max_positions[MAX_POSITIONS], struct position_t *position) {
+void remove_combination(int combinaisons[][MAX_POSITIONS],int k,int count,int n) {
+    for(int i = k ; i < (count-1); i++) copy_combination(combinaisons[i],combinaisons[i+1],n);
+}
+
+void handle_new_vector_max(board_t *board, struct position_t *max_positions[MAX_POSITIONS], unsigned int reserves[][NUM_RESOURCES], int combinaisons[][MAX_POSITIONS], int bool_array[], int size_of_max_positions, int *count) {
+    unsigned int total_position_resources[NUM_RESOURCES] = {0};
+    for (int i = 0; i < size_of_max_positions; i++) {
+        if (bool_array[i]) take_resources(board, max_positions[i], total_position_resources);
+    }
+
+    int already_placed = 0;
+    int comparable = 0;
+    int res;
+    for (int k = 0; k < (*count); k++) {
+        res = compare_resources(total_position_resources, reserves[k]);
+        if (res == -1) {
+            comparable = 1;
+            if (already_placed) {
+                printf("Vector resources %d is deleted\n",k);
+                printf("\nk: %d  count:  %d****\n",k,*count);
+                remove_resource(reserves,k,count);
+                remove_combination(combinaisons,k,*count,size_of_max_positions);
+                k--;
+                (*count)--;
+                printf("k: %d  The count is:  %d\n",k,*count);
+            } else {
+                already_placed = 1;
+                printf("\nVector resources %d is replaced--------------------------------\n",k);
+                copy_array(reserves[k], total_position_resources);
+                copy_combination(combinaisons[k],bool_array,size_of_max_positions);
+            }
+            continue;
+        } else if (res == 1) {
+            comparable = 1;
+            continue;
+        }
+    }
+    if (comparable == 0) {
+        copy_array(reserves[*count], total_position_resources);
+        copy_combination(combinaisons[*count],bool_array,size_of_max_positions);
+        *count += 1;
+        //printf("\nPosition added , count : %d", *count);
+    }
+}
+
+void positions_to_reserves(board_t *board, struct position_t *max_positions[MAX_POSITIONS], unsigned int reserves[][NUM_RESOURCES], int combinaisons[][MAX_POSITIONS], int bool_array[], int size_of_max_positions, int num_workers, int size_of_combinaison, int start, int *count) {
+    if (size_of_combinaison == num_workers) {
+        printf("\nTreating the combination :\n");
+        for (int i = 0; i < size_of_max_positions; i++) printf(" %d ", bool_array[i]);
+        handle_new_vector_max(board, max_positions, reserves, combinaisons, bool_array, size_of_max_positions, count);
+        printf("\ncount here is : %d \n", *count);
+        return;
+    }
+    for (int i = start; i < size_of_max_positions; i++) {
+        bool_array[i] = 1;
+        positions_to_reserves(board, max_positions, reserves, combinaisons,bool_array, size_of_max_positions, num_workers, size_of_combinaison + 1, i + 1, count);
+        bool_array[i] = 0;
+    }
+}
+
+int is_in_old_max_positions(struct position_t *old_max_positions[MAX_POSITIONS], struct position_t *position) {
     int i = 0;
     while (old_max_positions[i] != NULL) {
         if (old_max_positions[i] == position)
         return 1;
-    i++;
+        i++;
     }
     return 0;
 }
 
-int inf_position(board_t *board, struct position_t *new_max_positions[MAX_POSITIONS], int num_inf, int index_inf_positions[MAX_POSITIONS], int num_workers) {
-    if (num_inf == 1) return inddex_inf_positions[MAX_POSITIONS];
-    int max_positions_bigger = 0;
-    int index_max=_positions_bigger = 0;
-    for (int i = 0; i < num_inf; i++) {
-        int num_sup_positions = 0;
-        for (int j = 0; j < num_inf; j++) {
-            int compare = compare_positions(board, new_max_positions[index_inf_positions[i]], new_max_positions[index_inf_positions[j]]);
-            if (compare == 1 || compare == 2) {
-                num_sup_positions++;
-            }
+int compare_positions(board_t *board, struct position_t *position1, struct position_t *position2) {
+    unsigned int resources_collected1[NUM_RESOURCES];
+    unsigned int resources_collected2[NUM_RESOURCES];
+    memset(resources_collected1, 0, NUM_RESOURCES * sizeof(int));
+    memset(resources_collected2, 0, NUM_RESOURCES * sizeof(int));
+    take_resources(board, position1, resources_collected1);
+    take_resources(board, position2, resources_collected2);
+    if (resource_le_than(resources_collected1, resources_collected2) && resource_le_than(resources_collected2, resources_collected1)) return 2; // The positions resources are equal
+    if (resource_le_than(resources_collected1, resources_collected2)) return 1; // Resources of position 1 are less (strict) than position 2
+    if (resource_le_than(resources_collected2, resources_collected1)) return -1; // Resources of position 2 are less (strict) than position 1
+    return 0; // Resources of position1 and position2 are incomparable
+}
+
+int inf_position(board_t *board, struct position_t *new_max_positions[MAX_POSITIONS], int num_inf,int index_inf_positions[MAX_POSITIONS],int num_workers) {
+    if (num_inf == 1) return index_inf_positions[0];
+    int max_pos_bigger = 0;
+    int ind_max_pos_bigger = 0;
+    for(int i = 0; i < num_inf; i++){
+        int positions_bigger = 0;
+        for(int j = 0; j < num_inf; j++) {
+        int res = compare_positions(board,new_max_positions[index_inf_positions[i]],new_max_positions[index_inf_positions[j]]);
+        if (res == 1 || res == 2) positions_bigger++;
         }
-        if (num_sup_positions == num_inf) return infdex_inf_positions[i];
-        if (num_sup_positions >= max_positions_bigger) {
-            max_positions_bigger = num_sup_positions;
-            index_max_positions_bigger = i;
+        if (positions_bigger == num_inf) return index_inf_positions[i];
+        if (positions_bigger >= max_pos_bigger){
+        max_pos_bigger = positions_bigger;
+        ind_max_pos_bigger = i;
         }
     }
-    if (max_positions_bigger >= nnum_workers) return infdex_inf_positions[index_max_positions_bigger];
+    if (max_pos_bigger >= num_workers) return index_inf_positions[ind_max_pos_bigger];
     return -1;
 }
 
-int max_positions(board_t *board, struct position_t *old_max_positions[MAX_POSITIONS], struct position_t *new_max_positions[MAX_POSITIONS], int num_workers) {
-    int size = 0;
-    for (int x = 0; x < MAX_X; x++) {
-        for (int y = 0; y < MAX_Y; y++) {
-            struct position_t *position = POS(x, y);
-            if (board->grid[x][y].type != EMPTY || is_in_old_max_positions(old_max_positions, position)) continue;
+int complete_max_positions(board_t *board, struct position_t *old_max_positions[MAX_POSITIONS], struct position_t *new_max_positions[MAX_POSITIONS], int num_workers) {
+    int count = 0;
+    int res;
+    for (int i = 0; i < MAX_X; i++) {
+        for (int j = 0; j < MAX_Y; j++) {
+        struct position_t *p = POS(i, j);
+        if (board->grid[i][j].type != EMPTY || is_in_old_max_positions(old_max_positions, p)) continue;
 
-            int comparable = 0;
-            int num_sup = 0;
-            int num_inf = 0;
-            int index_inf_positions[MAX_POSITIONS] = {0};
-            for (int i = 0; i < count; i++) {
-                int compare = compare_positions_resources(board, position, new_max_positions[i]);
-                if (compare == -1 || compare == 2) {
-                    int comparable = 1;
-                    index_inf_positions[num_inf++] = i;
-                    continue;
-                }
-                else if (compare == 1) {
-                    num_sup++;
-                    comparable = 1;
-                    continue;
-                }
-                if (comparable == 0 || (num_inf + num_sup) < num_workers) new_max_positions[count++] = position;
-                else if (nb_inf) {
-                    int l = inf_position(board, new_max_positions, num_inf, index_inf_positions, num_workers);
-                    if (l != -1) new_max_positions[l] = position;
-                    else new_max_positions[count++] = position;
-                }
+        int comparable = 0;
+        int nb_sup=0;
+        int nb_inf=0;
+        int ind_inf[MAX_POSITIONS]={0}; 
+
+        for (int k = 0; k < count; k++) {
+            res = compare_positions(board, p, new_max_positions[k]);
+            if (res == -1 || res == 2) {
+                comparable = 1;
+                ind_inf[nb_inf++]=k;
+                continue;
+            } else if (res == 1) {
+                nb_sup++;
+                comparable = 1;
+                continue;
             }
+        }
+        if (comparable == 0 || (nb_inf + nb_sup)<num_workers) new_max_positions[count++] = p;
+        else if (nb_inf) {
+            int l = inf_position(board,new_max_positions,nb_inf,ind_inf,num_workers);
+            if (l!=-1) new_max_positions[l]=p;
+            else new_max_positions[count++] = p;
+        } 
+        for(int i = 0 ; i<count ; i++) printf(" (%d,%d) ",PX(new_max_positions[i]),PY(new_max_positions[i]));
+        printf("\n");  
         }
     }
     new_max_positions[count] = NULL;
     return count;
 }
 
-int max_positions(board, struct position_t *max_positions[MAX_POSITIONS], int num_workers) {
+int max_positions(board_t *board, struct position_t *max_positions[MAX_POSITIONS], int num_workers) {
     int count = 0;
-    int x;
+    struct position_t *new[MAX_POSITIONS] = {NULL};
     while (count < num_workers) {
-        struct position_t *new_mini_positions[MAX_POSITIONS];
-        x = complete_max_positions(board, max_positions, new_max_positions);
-        for (int i = count; i < count + x; i++) {
-            printf("(%d,%d) ", PX(new_max_positions[i - count]), PY(new_max_positions[i - count]));
-            max_positions[i] = new_max_positions[i - count];
+        int x = complete_max_positions(board, max_positions, new, num_workers);
+        for (int i = 0; i < x; i++) {
+        printf("(%d,%d) ", PX(new[i]), PY(new[i]));
+        max_positions[i + count] = new[i];
         }
         count += x;
+        max_positions[count] = NULL;
     }
-    max_positions[count] = NULL;
     return count;
 }
 
-void handle_new_vector_max
-void positions_to_reserves(board_t *board, struct positions *max_positions[MAX_POSITIONS], unsigned int reserves[][NUM_RESOURCES], int bool_combinaisons[], int n, int num_workers, int size_of_combinaison, int start, int *count) {
-    if (size_of_combinaison == num_workers) {
-        printf("treating the combination :\n");
-        for (int i = 0; i < n; i++)
-            printf(" %d ", bool_ar[i]);
-        handle_new_vector_max(board, max_positions, reserves, boll_combinaisons, n, count);
-        printf("\ncount here is : %d \n", *count);
-        return;
-    }
-    for (int i = start; i < n; i++) {
-        bool_combinaisons[i] = 1;
-        positions_to_reserves(board, max_positions, reserves, bool_combinaisons, n, k, size_of_combinaison + 1, i + 1, count);
-        bool_combinaisons[i] = 0;
-    }
-}*/
-/*
-int is_comparable(unsigned int array1[NUM_RESOURCES], unsigned int array2[NUM_RESOURCES]) {
-    return (resource_le_than(array1, array2) || resource_le_than(array2, array1));
-}
-
-void collect_position_resources(board_t *board, struct position_t *position, unsigned int resources_collected[NUM_RESOURCES]) {
-    struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
-    list_neighbors(position, neighbors);
-    for (int i = 0; i < MAX_NEIGHBORS; i++) {
-        if (neighbors[i] != NULL && !is_valid_position(neighbors[i])) break;
-        if (board->grid[PX(neighbors[i])][PY(neighbors[i])].type == MINE) {
-            cell_t *cell = &board->grid[PX(neighbors[i])][PY(neighbors[i])];
-            mine_t *mine = (mine_t *)cell->data;
-            resource_add(resources_collected, mine->resources, resources_collected); 
-        }
-    }
-}
-
-int compare_positions_resources(board_t *board, struct position_t *position1, struct position_t *position2) {
-    unsigned int resources_collected1[NUM_RESOURCES] = {0, 0, 0, 0, 0, 0};
-    unsigned int resources_collected2[NUM_RESOURCES] = {0, 0, 0, 0, 0, 0};
-    collect_position_resources(board, position1, resources_collected1);
-    collect_position_resources(board, position2, resources_collected2);*/
-    /*
-    printf("---------------------Pour la position (%d, %d) resources collected is : ------------------------------\n", PX(position1), PY(position1));
-    for (int i = 0; i < NUM_RESOURCES;i++) printf("%d ",resources_collected1[i]);
-    printf("---------------------Pour la position (%d, %d) resources collected is : ------------------------------\n", PX(position2), PY(position2));
-    for (int i = 0; i < NUM_RESOURCES;i++) printf("%d ",resources_collected2[i]);
-    printf("\n");
-    printf("\n");
-    */ /*
-    if (is_comparable(resources_collected1, resources_collected2) == 0) return 0; // The positions are incomparable
-    if (resource_le_than(resources_collected1, resources_collected2)) return 1; // Resources of position 1 are less than position 2
-    return -1; // Resources of position 2 are less than position 1
-}
-
-void remove_pos(struct position_t *positions[MAX_POSITIONS], int k, int count) {
-    for (int i = k; i < count - 1; i++) {
-        positions[i] = positions[i + 1];
-    }
-    positions[count - 1] = NULL;
-}
-
-int complete_minimal_positions(board_t *board, struct position_t *old_mini_positions[MAX_POSITIONS], struct position_t *new_mini_positions[MAX_POSITIONS]) {
-    int count = 0;
-    for (int x = 0; x < MAX_X; x++) {
-        for (int y = 0; y < MAX_Y; y++) {*/
-            /*for (int c = 0; c < count; c++) {
-                printf(("(%d, %d) "), PX(new_mini_positions[c]), PY(new_mini_positions[c]));
-            }
-            printf("\n");
-            printf("------------Treating the position (%d, %d)-----------------------\n", x, y);*//*
-            if (board->grid[x][y].type != EMPTY) {
-                //printf("The position (%d, %d) is not empty\n", x, y);
-                continue;
-            }
-            int i = 0;
-            int v = 0;
-            while (old_mini_positions[i] != NULL) {
-                if (old_mini_positions[i] == POS(x, y)) {
-                    //printf("The position (%d, %d) is already in the old array.\n", x, y);
-                    v = 1;
-                    break;
-                }
-                i++;
-            }
-            if (v == 1) continue;
-
-            if (count == 0) {
-                new_mini_positions[count++] = POS(x, y);
-                //printf("The count is 0 so we're adsding the position (%d, %d)\n", x, y);
-                continue;
-            }
-
-            if (total_resources(POS(x, y), board) == 0) {
-                //printf("The position (%d, %d) has total resources equal to 0 and is added in the array.\n", x, y);
-                new_mini_positions[0] = POS(x, y);
-                new_mini_positions[1] = NULL;
-                return 1;
-            }
-
-            int comparable = 0;
-            int already_placed = 0;
-            for (int k = 0; k < count; k++) {
-                if (compare_positions_resources(board, new_mini_positions[k], POS(x, y)) == 1) {
-                    //printf("The position (%d, %d) is comparable and greater (or equal ) than the position (%d, %d)\n", x, y, PX(new_mini_positions[k]), PY(new_mini_positions[k]));
-                    comparable = 1; 
-                    break;
-                }
-                if (compare_positions_resources(board, new_mini_positions[k], POS(x, y)) == -1) {
-                    comparable = 1;
-                    if (already_placed){
-                        //printf("The position (%d, %d) is removed from the temporary list.\n", PX(new_mini_positions[k]), PY(new_mini_positions[k]));
-                        remove_pos(new_mini_positions, k, count--);
-                        continue;
-                    }
-                    //printf("The position (%d, %d) replaced the position (%d, %d).\n", x, y, PX(new_mini_positions[k]), PY(new_mini_positions[k]));
-                    new_mini_positions[k] = POS(x, y);
-                    already_placed = 1;
-                    continue;
-                }
-            }
-
-            if (comparable == 0) {
-                //printf("The position (%d, %d) is added to the array in the end.\n", x, y);
-                new_mini_positions[count++] = POS(x, y);
-            }   */
-            /*
-            i = 0;
-            printf("at pos (%d, %d)  comparable = %d  et already_placed = %d\n",x,y,comparable,already_placed);
-            while (i < count) {
-                printf("(%d, %d) ",PX(new_mini_positions[i]), PY(new_mini_positions[i]));
-                i++;
-            } 
-            printf("\n");
-            */ /*
-        }
-    }
-    new_mini_positions[count] = NULL;
-    return count;
-}
-
-void minimal_positions(board_t *board, struct position_t *mini_positions[MAX_POSITIONS], int num_workers) {
-    int count = 0;
-    int x;
-    while (count < num_workers) {
-        struct position_t *new_mini_positions[MAX_POSITIONS];
-        x = complete_minimal_positions(board, mini_positions, new_mini_positions);
-        */
-        /*int i = 0;
-        while (new_mini_positions[i] != NULL) {
-            printf("(%d, %d) ",PX(new_mini_positions[i]), PY(new_mini_positions[i]));
-            i++;
-        }
-        printf("------------------------------------\n");
-        */ /*
-        for (int i = count; i < count + x; i++) {
-            mini_positions[i] = new_mini_positions[i - count];
-        }
-        count += x;
-    }
-    int i = 0;
-    while (mini_positions[i] != NULL) {
-        printf("(%d, %d) ",PX(mini_positions[i]), PY(mini_positions[i]));
-        i++;
-    }
-    printf("------------------------------------\n");
-}
-*/
 //---------------------------------------------------------------------------------------------------------------------------------//
 
 //--------------------------------------------------------- Achievement 4 ---------------------------------------------------------//
-/*
-void explore_connected_buildings(struct position_t *current_building_position, struct board_t *board, int visited[board->width][board->height], int *gold) {
+void explore_connected_buildings(struct position_t *current_building_position, board_t *board, int visited[MAX_X][MAX_Y], int *size) {
+    if (current_building_position == NULL) {
+        //fprintf(stderr, "Erreur : current_building_position est NULL\n");
+        return;
+    }
+
+    if ((uintptr_t)current_building_position & 0x7) {
+        //fprintf(stderr, "Erreur : current_building_position a une adresse invalide (%p)\n", current_building_position);
+        return;
+    }
     int x = PX(current_building_position); 
     int y = PY(current_building_position);  
 
@@ -881,13 +803,13 @@ void explore_connected_buildings(struct position_t *current_building_position, s
             int ny = PY(neighbors[i]);
 
             if (board->grid[nx][ny].type == BUILDING && !visited[nx][ny]) {
-                explore_connected_buildings(neighbors[i], board, visited, gold);  
+                explore_connected_buildings(neighbors[i], board, visited, size);  
             }
         }
     }
 }
 
-int count_connected_buildings(struct position_t *building_position, struct board_t *board) {
+int count_connected_buildings(struct position_t *building_position, board_t *board) {
     int size = 0;
 
     int visited[MAX_X][MAX_Y];
@@ -902,7 +824,17 @@ int count_connected_buildings(struct position_t *building_position, struct board
     return size;
 }
 
-void explore_player_connected_buildings(player_t *player, struct position_t *current_building_position, struct board_t *board, int visited[board->width][board->height], int *gold) {
+void explore_player_connected_buildings(player_t *player, struct position_t *current_building_position, board_t *board, int visited[MAX_X][MAX_Y], int *size) {
+    if (current_building_position == NULL) {
+        //fprintf(stderr, "Erreur : current_building_position est NULL\n");
+        return;
+    }
+
+    if ((uintptr_t)current_building_position & 0x7) {
+        //fprintf(stderr, "Erreur : current_building_position a une adresse invalide (%p)\n", current_building_position);
+        return;
+    }
+
     int x = PX(current_building_position); 
     int y = PY(current_building_position);  
 
@@ -922,14 +854,14 @@ void explore_player_connected_buildings(player_t *player, struct position_t *cur
             int nx = PX(neighbors[i]);
             int ny = PY(neighbors[i]);
 
-            if (board->grid[nx][ny].type == BUILDING && !visited[nx][ny]) {
-                explore_player_connected_buildings(neighbors[i], board, visited, gold);  
+            if (board->grid[nx][ny].type == BUILDING && !visited[nx][ny] && (player->player_index == ((building_t *)(board->grid[nx][ny].data))->player_index)) {
+                explore_player_connected_buildings(player, neighbors[i], board, visited, size);  
             }
         }
     }
 }
 
-int count_player_connected_buildings(player_t *player, struct position_t *building_position, struct board_t *board) {
+int count_player_connected_buildings(player_t *player, struct position_t *building_position, board_t *board) {
     int size = 0;
 
     int visited[MAX_X][MAX_Y];
@@ -939,7 +871,7 @@ int count_player_connected_buildings(player_t *player, struct position_t *buildi
         }
     }
 
-    explore_player_connected_buildings(building_position, board, visited, &size);
+    explore_player_connected_buildings(player, building_position, board, visited, &size);
 
     return size;
 }
@@ -948,23 +880,24 @@ void objectives(board_t *board, player_t players[MAX_PLAYERS], int num_workers) 
     for (int i = 0; i < MAX_PLAYERS; i++) {
         int gold = 0;
         player_t *player = &players[i];
-        if (player->num_buildings > num_workers) gold += 3;
+        if (player->is_eliminated == 1) continue;
+        if (player->num_buildings > (unsigned int)num_workers) gold += 3;
 
         int count_buildings_corn = 0;
-        for (int j = 0; j < player->num_buildings; j++) {
-            building_t *building = &player->buildings[j];
-            if (building->supplies[1] > 0 ) count_buildings_corn++
+        for (unsigned int j = 0; j < player->num_buildings; j++) {
+            building_t *building = player->buildings[j];
+            if (building == NULL) break;
+            if (building->supplies[1] > 0 ) count_buildings_corn++;
         }
         if (count_buildings_corn >= 2) gold += 2;
 
-        for (int j = 0; j < player->num_buildings; j++) {
-            building_t *building = &player->buildings[j];
+        for (unsigned int j = 0; j < player->num_buildings; j++) {
+            building_t *building = player->buildings[j];
+            if (building == NULL || building->position == NULL || player->num_buildings == 0) break;
             int connected = count_player_connected_buildings(player, building->position, board);
             if (connected >= 3) gold += 2;
-
-
-
-
+		}
+        printf("Player %s%s%s got %d gold for accomplishing objectives\n", color_start(player->color), color_to_string(player->color), color_stop(), gold);
     }
 }
 
@@ -972,8 +905,10 @@ void building_powers(board_t *board, player_t players[MAX_PLAYERS]) {
     for (int i = 0; i < MAX_PLAYERS; i++) {
         int gold = 0;
         player_t *player = &players[i];
+        if (player->is_eliminated == 1) continue;
         for (int j = 0; j < MAX_BUILDINGS_PER_PLAYER; j++) {
-            building_t *building = &player->buildings[j];
+            building_t *building = player->buildings[j];
+            if (building == NULL || building->position == NULL || player->num_buildings == 0) break;
             if (strcmp(building->name, "Cathedral") == 0) {
                 struct position_t *position = building->position;
                 struct position_t *neighbors[MAX_NEIGHBORS] = {NULL};
@@ -998,9 +933,10 @@ void building_powers(board_t *board, player_t players[MAX_PLAYERS]) {
                 }
             }
         }
+        printf("Player %s%s%s got %d gold due to buildings powers\n", color_start(player->color), color_to_string(player->color), color_stop(), gold);
     }
 }
-*/
+
 //---------------------------------------------------------------------------------------------------------------------------------//
 
 
@@ -1024,13 +960,74 @@ void game_loop(board_t *board, int num_players, int c)
     int cost = clusters_cost(mines);
     printf("Cost of mine: %d\n", cost);
     show_board(board, array_players);  
+
+    // --------------------------------Achievement 3 Optimized ( Treating only positions maximizing resources )-------------------------
+    /*
+    struct position_t *array_max_positions[MAX_POSITIONS] = {NULL};
+    int size_of_max_positions = max_positions(board, array_max_positions, num_workers); 
+    printf("\nNumber of positions left: %d\n", size_of_max_positions);
+    printf("Number of workers: %d\n", num_workers);   
+    unsigned int reserves1[10000][NUM_RESOURCES];
+    int combinaisons1[10000][MAX_POSITIONS];
+    int bool_combinaisons1[size_of_max_positions];
+    memset(bool_combinaisons1, 0, size_of_max_positions * sizeof(int));
+    int count1 = 0;
+    positions_to_reserves(board, array_max_positions, reserves1, combinaisons1, bool_combinaisons1, size_of_max_positions,  num_workers, 0, 0, &count1);
+    for (int a = 0; a < count1; a++) {
+        printf("Combinaison n %d\n", a);
+        for (int b = 0; b < size_of_max_positions; b++) {
+            printf(" %d", combinaisons1[a][b]);
+        }
+        printf("------For vector resources :");
+        for (int c = 0; c < NUM_RESOURCES; c++) {
+            printf("%d ", reserves1[a][c]);
+        }
+        printf("\n");
+    }
+    */
+    //-----------------------------------------------------------------------
+
+    // --------------------------------Achievement 3 Normal ( Treating all combinations of empty positions )-------------------------
+    /*
+    struct position_t *array_empty_positions[MAX_POSITIONS] = {NULL};
+    int size = 0;
+    for (int x = 0; x < MAX_X; x++) {
+        for (int y = 0; y < MAX_Y; y++) {
+            if (board->grid[x][y].type == EMPTY) {
+                array_empty_positions[size++] = POS(x, y);
+            }
+        }
+    }
+
+    unsigned int reserves2[10000][NUM_RESOURCES];
+    int combinaisons2[10000][MAX_POSITIONS];
+    int bool_combinaisons2[size];
+    memset(bool_combinaisons2, 0, size * sizeof(int));
+    int count2 = 0;
+    positions_to_reserves(board, array_empty_positions, reserves2, combinaisons2, bool_combinaisons2, size,  num_workers, 0, 0, &count2);
+    printf("num pos : %d\n", size);
+    for (int a = 0; a < count2; a++) {
+        printf("Combinaison n %d\n", a);
+        for (int b = 0; b < size_of_max_positions; b++) {
+            printf(" %d", combinaisons2[a][b]);
+        }
+        printf("------For vector resources :");
+        for (int c = 0; c < NUM_RESOURCES; c++) {
+            printf("%d ", reserves2[a][c]);
+        }
+        printf("\n");
+    }
+    */
+    //-----------------------------------------------------------------------
+
     building_t all_buildings[MAX_BUILDINGS_PER_PLAYER * MAX_PLAYERS];
     unsigned int building_index = 0;
     show_players(array_players, num_players);
     show_workers(array_players, num_players, num_workers);
     player_t *current_player = NULL;
     for (int i = 0; i < NUM_ROUNDS; i++)
-    {
+    {   
+        building_powers(board, array_players);
         if (remaining_players(num_players, array_players) <= 1)
         {
             break;
@@ -1067,5 +1064,6 @@ void game_loop(board_t *board, int num_players, int c)
         show_players(array_players, num_players);
         show_board(board, array_players);
     }
+    objectives(board, array_players, num_workers);
     show_winner(num_players, array_players);
 }

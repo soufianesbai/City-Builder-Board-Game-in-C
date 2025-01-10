@@ -54,7 +54,7 @@ int main(int argc, char *argv[])
   }
 
   if (num_players < 2 || num_players > MAX_PLAYERS) {
-    fprintf(stderr, "Erreur: nombre de joueurs doit être entre 2 et %d\n", MAX_PLAYERS);
+    fprintf(stderr, "Error: number of players has to be between 2 and %d\n", MAX_PLAYERS);
     exit(EXIT_FAILURE);
   }
 
