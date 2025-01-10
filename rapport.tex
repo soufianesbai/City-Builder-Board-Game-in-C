@@ -1,0 +1,561 @@
+\documentclass[12pt,titlepage]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel} 
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[top=1.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr} 
+\usepackage{lastpage}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{algorithm2e}
+\geometry{margin=1in}
+\usetikzlibrary{shapes.geometric, arrows}
+
+\tikzstyle{block} = [draw, rectangle, rounded corners, minimum height=2em, minimum width=6em, text centered, draw=blue, fill=blue!30]
+\tikzstyle{arrow} = [draw, -latex]
+
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=1,
+  numbersep=10pt,
+  frame=single,
+  tabsize=4,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  captionpos=b
+}
+
+\geometry{margin=1in}
+
+\begin{document}
+
+\pagestyle{fancy}
+
+\fancyhead[L]{\textbf{Rapport de projet d'algorithmique et de programmation}}
+\fancyhead[R]{}
+
+\fancyfoot[C]{Page \thepage\ / \pageref{LastPage}} 
+
+\renewcommand{\headrulewidth}{0.5mm} 
+\renewcommand{\footrulewidth}{0.5mm} 
+
+\begin{titlepage}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\vspace*{\fill} 
+
+\center 
+\HRule \\[0.4cm]
+{ \huge \bfseries Rapport de projet d'algorithmique et programmation S5 \\[0.15cm] }
+\HRule \\[1.5cm]
+
+\textbf{\Large Projet : Jeu de société Little Town} \\[1cm]
+\textbf{\Large ENSEIRB-MATMECA Filière Informatique} \\[1cm]
+\textbf{\Large Auteurs :} \Large Soufiane SBAI, Anas Abarrah \\[0.5cm]
+\textbf{\Large Encadrant :} \Large Pr. MOUHOUB Noureddine \\[1cm]
+
+{\Large Année 2024/2025} \\[1cm]
+
+\vspace*{\fill} 
+
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Le but de ce projet consiste à développer un programme simulant le fonctionnement du jeu de société “Little Town”. En utilisant les structures de données adéquates, et le language C , nous implémentant les actions qui découlent des règles de ce jeu et qui permettent son bon déroulement. 
+
+En ce sens, ce projet présente un défi de modélisation, en termes des règles du jeu à respecter, et d'algorithmique en terme d'utilisation d'objets informatiques et mécanismes adéquates représenter le jeu.
+
+Les principaux objectifs de ce projet sont :
+
+\begin{itemize}
+    \item La gestion des employés, des bâtiments et des joueurs, modélisés en tant qu'objets indépendants avec ses propres caractéristiques.
+    \item La représentation pratique d'un plateau de jeu de taille \( X \times Y \), permettant de manipuler efficacement les différents objets du jeu.
+    \item La simulation des stratégies des joueurs et l'automatisation totale des actions de jeu.
+    \item Amélioration du jeu en introduisant de nouvelles techniques au fur et à mesure de l'évolution du développement
+\end{itemize}
+
+Grâce à cette simulation, nous pourrons explorer différentes approches stratégiques, évaluer leurs impacts sur le déroulement du jeu, et observer leur efficacité dans le but de les améliorer.
+
+\section{Déroulement du jeu}
+Little Town est un jeu de société qui se joue sur un plateau de taille \( X \times Y \). Les joueurs manipulent des employés qu'i peuvent placer sur le plateau du jeu pour collecter des ressources provenant des mines voisines, puis construisent et activent des bâtiments. 
+
+Le jeu se joue sur 4 manches, et dans chacune d'elles les joueurs jouent au tour de rôles en plaçant un employé libre dans une position valide et vide du plateau du jeu, puis ils se permettent selon leurs choix soit de :
+\begin{itemize}
+    \item collecter toutes les resources dans les mines voisines à la position de l'employé et activer un des batiments voisins qui appratient à un des autres joueurs 
+    \item construire un batiment dans le plateau du jeu à la position qu'occupe l'employé qu'il vient de placer, s'il se dispose des resources nécessaire à cet effet
+\end{itemize}
+
+Chacune de ses actions permet au joueur de gagner des resources qui utilise à la fin de chaque manche pour payer ses employés pour leur excellent service. 
+
+A la fin de chaque manche, tous les employés placés dans le plateau du jeu sont ensuite retirés, et la distribution des salaires commencent! (les employés ont des factures à payer aussi :) ). Un joueur qui ne peut pas payer la totalité de ces employé est directement éliminée du jeu, de plus tous les batiments qui vient de construire seront malheureusement détruites et retirés du plateau du jeu.
+
+\section{Structures de données utilisées dans le projet}
+
+Dans ce projet, plusieurs structures de données ont été mises en place pour modéliser les objets principaux de ce jeu. Ces structures ont été conçues pour représenter les objets utilisés, en respectant les contraintes et les mécanismes du jeu, en assurant une organisation claire et une gestion efficace des interactions entre eux. Voici une présentation détaillée de ces structures et de leurs champs.
+
+\subsection{Structure \texttt{position\_t} : Gestion des positions}
+
+La structure \texttt{position\_t} est utilisée pour représenter une position sur le plateau. Elle contient :
+\begin{itemize}
+    \item \texttt{x} : La coordonnée horizontale de la position dans le plateau.
+    \item \texttt{y} : La coordonnée verticale de la position dans le plateau.
+\end{itemize}
+
+Cette structure sera utilisée dans plusieurs autres structures pour indiquer les emplacements des objets dans le plateau du jeu.
+
+\subsection{Structure \texttt{worker\_t} : Modélisation d'un employé}
+
+Les employés sont des objets essentiels dans le jeu, vu qu'ils sont responsable de toutes les actions principales du jeu comme la collecte de ressources, la construction et l'activation des bâtiments.
+
+La structure \texttt{worker\_t} contient des informations sur chaque employé :
+\begin{itemize}
+    \item \texttt{maintenance\_cost} : Les coûts de maintenance de l'employé sous forme de tableau de resources, où chaque case contient la quantité de la resource correspondante.
+    \item \texttt{position} : La position de l'employé sur le plateau du jeu.
+\end{itemize}
+
+\subsection{Structure \texttt{building\_t} : Modélisation d'un bâtiment}
+
+La structure \texttt{building\_t} permet de représenter un bâtiment dans le jeu. Elle contient les informations suivantes :
+\begin{itemize}
+    \item \texttt{name} : Le nom du bâtiment.
+    \item \texttt{value} : Tableau de resources présentant la valeur d'achat du bâtiment pour le construire.
+    \item \texttt{earns} : Tableau de resources présentant le gain immédiat à l'achat d'un bâtiment.
+    \item \texttt{costs} : Tableau de resources présentant le coût d'activation du bâtiment.
+    \item \texttt{supplies} : Tableau de resources présentant la production du bâtiment lorsqu'il est activé.
+    \item \texttt{position} : La position du bâtiment sur le plateau du jeu.
+    \item \texttt{player\_index} : Indice du joueur propriétaire du bâtiment dans le tableau de tous les joueurs.
+\end{itemize}
+
+\subsection{Structure \texttt{player\_t} : Modélisation d'un joueur}
+
+La structure \texttt{player\_t} représente un joueur dans le jeu. Elle inclut les informations suivantes :
+\begin{itemize}
+    \item \texttt{color} : La couleur associée au joueur, qui représentera aussi son nom.
+    \item \texttt{resources} : Tableau de ressources que le joueur possède.
+    \item \texttt{workers} : Tableau pour stocker les employés du joueur.
+    \item \texttt{buildings} : Tableau pour stocker les bâtiments du joueur.
+    \item \texttt{num\_free\_workers} : Le nombre d'employés libres que possède le joueur.
+    \item \texttt{num\_buildings} : Le nombre de bâtiments construits par le joueur.
+    \item \texttt{is\_eliminated} : Un indicateur qui montre si le joueur a été éliminé du jeu.
+    \item \texttt{player\_index} : Indice du joueur dans le tableau de tous les joueurs.
+\end{itemize}
+
+\subsection{Structure \texttt{cell\_t} : Modélisation d'une cellule du plateau du jeu}
+
+La structure \texttt{cell\_t} est utilisée pour représenter chaque cellule du plateau de jeu. Elle contient les champs suivants :
+\begin{itemize}
+    \item \texttt{type} : Ce champ de type \texttt{cell\_type} qui est une énumération, détermine le type d'objet qui occupe chaque cellule. Les valeurs possibles sont :
+    \begin{itemize}
+        \item \texttt{EMPTY} : La cellule est vide.
+        \item \texttt{INVALID} : La cellule est invalide et ne sera pas utilisée dans tout le jeu.
+        \item \texttt{BUILDING} : La cellule contient un bâtiment.
+        \item \texttt{WORKER} : La cellule contient un employé.
+        \item \texttt{MINE} : La cellule contient une mine.
+    \end{itemize}
+    \item \texttt{data} : Un pointeur générique (\texttt{void *}) pour stocker des pointeurs vers les structures des objets qui occupent la cellule (mine, employé, batiment).
+    \item \texttt{position} : Un pointeur vers une structure \texttt{position\_t} qui indique la position de la cellule sur le plateau du jeu.
+\end{itemize}
+
+\subsection{Structure \texttt{board\_t} : Représentation du plateau de jeu}
+
+La structure \texttt{board\_t} est utilisée pour représenter le plateau de jeu dans son ensemble. Elle contient un tableau bidimensionnel de \texttt{cell\_t}, appelé \texttt{grid}, pour modéliser la grille, ainsi que des informations essentielles au bon déroulement du jeu. Les dimensions du tableau (\texttt{MAX\_X} et \texttt{MAX\_Y}) définissent la taille fixe du plateau, permettant une gestion simplifiée et efficace des données. 
+
+Voici les différents composants de la structure \texttt{board\_t} :
+
+\begin{itemize}
+    \item \texttt{grid[MAX\_X][MAX\_Y]} : Une grille où chaque élément est une cellule (\texttt{cell\_t}). Cette grille permet de représenter l'état du plateau du jeu.
+    
+    \item \texttt{players[MAX\_PLAYERS]} : Un tableau contenant tous les joueurs participant à la partie.
+
+    \item \texttt{mines[MAX\_POSITIONS/4]} : Un tableau représentant les mines disponibles sur le plateau.
+
+    \item \texttt{buildings[MAX\_POSITIONS]} : Un tableau contenant les bâtiments construits dans le plateau du jeu.
+
+    \item \texttt{num\_players} : Un entier indiquant le nombre de joueurs participant à la partie.
+
+    \item \texttt{num\_workers} : Un entier représentant le nombre total d'employés par joueur. 
+
+    \item \texttt{num\_empty\_positions} : Un entier indiquant le nombre de cases vides restantes sur le plateau.
+\end{itemize}
+
+Grâce à \texttt{board\_t}, il est possible d'assurer une gestion cohérente et efficace des différentes actions des joueurs et des interactions entre les éléments du plateau.
+
+
+\subsection{Structure \texttt{mine\_t} : Modélisation d'une mine}
+
+Les mines fournissent des ressources aux joueurs. La structure \texttt{mine\_t} contient les informations suivantes :
+\begin{itemize}
+    \item \texttt{type} : Le type de ressource que contient la mine (CORN, FISH, WOOD, STONE...). Ce champ est défini par une énumération (\texttt{resource\_t}).
+    \item \texttt{resources[NUM\_RESOURCES]} : Un tableau d'entiers représentant la quantité de resources disponible pour chaque type de ressource.
+    \item \texttt{position} : Un pointeur vers une structure \texttt{position\_t} pour indiquer la position de la mine sur le plateau.
+\end{itemize}
+
+Cette structure facilite la gestion des ressources et leur collecte par les employés.
+
+Cette structure permet de suivre l'état de chaque joueur, notamment ses ressources et ses actions dans le jeu.
+
+\subsection{Justification des choix de conception}
+
+\begin{itemize}
+    \item L'utilisation d'énumérations (\texttt{enum}) pour les types de cellules et les types de ressources permettent de faciliter leur gestion en leur associant à des nombres entiers.
+    \item Les pointeurs (\texttt{void *}) dans la structure cell\_t représentant chaque cellule du plateau du jeu offrent une flexibilité pour associer des données spécifiques à chaque cellule sans restreindre leur contenu, en changeant facilement le type (void *) au type de l'objet correspondant ( (\texttt{worker\_t *}), (\texttt{building\_t *}), (\texttt{player\_t *}), (\texttt{mine\_t *}) ).
+    \item La modélisation du plateau sous forme de grille bidimensionnelle permet une gestion et un accès facile et rapide aux cellules, pour l'execution les actions du jeu.
+\end{itemize}
+
+\section{Tests}
+
+Dans le cadre du développement du projet, des tests indépendants des pour chacun des objets implémentés est ont été réalisés pour valider leur bon manipulation et fonctionnement. Ces tests ont pour objectif de vérifier que les fonctions et structures de données se comportent comme prévu, en assurant que chaque action génère le résultat attendu. Afin d'automatiser cette validation et de garantir la fiabilité du programme, nous avons utilisé la bibliothèque <assert.h> qui contient la fonction assert permettant de verifier la validité d'une assertion.
+
+\section{Explication du Makefile}
+
+Le Makefile que nous utilisons dans ce projet permet de faciliter et automatiser le processus de compilation et de gestion des dépendances pour notre code en C. Cela simplifie le processus de construction du projet, évite les répétitions et ne compile que ce qui est nécessaire lorsque le code change. Voici une explication détaillée des éléments principaux de ce fichier.
+
+\subsection{Définition des Variables}
+
+Le Makefile commence par définir plusieurs variables qui sont utilisées tout au long du processus de compilation :
+
+\begin{itemize}
+    \item \texttt{MAX\_X}, \texttt{MAX\_Y}, et \texttt{NUM\_RESOURCES} : Ces variables sont des paramètres de configuration pour le projet. Par exemple, \texttt{MAX\_X} et \texttt{MAX\_Y} déterminent les tailles maximales du plateau du jeu suivant les directions x et y, tandis que \texttt{NUM\_RESOURCES} fixe le nombre de ressources disponibles. Elles ont des valeurs par défaut de 4, 4 et 5, mais peuvent être modifiées selon les besoins. 
+    \item \texttt{BOURGADE\_FLAGS} : Ces flags sont passés au compilateur pour définir les valeurs de \texttt{MAX\_X}, \texttt{MAX\_Y}, et \texttt{NUM\_RESOURCES} au moment de la compilation en executant la commande make comme suit : 
+    \begin{lstlisting}[caption=Tableau dx et dy utilisés dans la fonction list_neighbors_distance_2]
+        make MAX_X=6 MAX_Y=6 NUM_RESOURCES=8
+    \end{lstlisting}. Cela permet au code de s'executer aisément tout en offrant un facilité de manipulation des paramètres de configuration du jeu.
+    \item \texttt{CFLAGS} : Ce sont les options que nous passons au compilateur \texttt{gcc}. Cela inclut des options de vérification des erreurs comme \texttt{-Wall} et \texttt{-Wextra}, l'utilisation du standard \texttt{C99} avec \texttt{-std=c99}, ainsi que l'ajout d'informations de débogage avec \texttt{-g3}.
+    \item \texttt{CC} : Cette variable définit quel compilateur est utilisé, ici \texttt{gcc}.
+    \item \texttt{EXECUTABLES} : Cette variable liste les différents exécutables générés à partir des fichiers sources, y compris le programme principal \texttt{project} et les différents tests.
+\end{itemize}
+
+\subsection{Les Cibles de Compilation}
+
+Le Makefile définit plusieurs cibles qui permettent de compiler et lier les fichiers nécessaires pour produire les exécutables :
+
+\begin{itemize}
+    \item \texttt{all} : La cible par défaut. Lorsqu'on exécute la commande \texttt{make} sans arguments, cela compile et génère l'exécutable principal \texttt{project}.
+    \item \texttt{\%.o: src/\%.c} : Cette règle indique comment compiler les fichiers source \texttt{.c} en fichiers objets \texttt{.o}. Cela se fait en utilisant le compilateur \texttt{gcc} avec les options définies dans \texttt{CFLAGS}. Le signe \texttt{\%} est un caractère générique qui permet de correspondre à tous les fichiers \texttt{.c} dans le répertoire \texttt{src}.
+    \item \texttt{project} : Cette cible est responsable de la compilation des fichiers source du projet et de leur lien pour produire l'exécutable final \texttt{project} permettant d'executer le jeu.
+    \item \texttt{clean} : Cette cible est utilisée pour nettoyer l'environnement de travail. Elle supprime tous les fichiers générés (exécutables, fichiers objets \texttt{.o}, fichiers temporaires) afin de repartir de zéro si nécessaire.
+\end{itemize}
+
+
+\subsection{Tests du Projet}
+
+Une section importante du Makefile concerne les tests. La cible \texttt{test} permet de compiler et exécuter les tests du projet. Les étapes sont les suivantes :
+
+\begin{itemize}
+    \item Le fichier de test \texttt{test.c} est compilé avec les options définies dans \texttt{CFLAGS}.
+    \item Ensuite, tous les fichiers nécessaires sont compilés à nouveau pour être liés avec les tests.
+    \item Finalement, un exécutable \texttt{test\_all} est créé, qui inclut tous les tests. Cet exécutable permet de lancer tous les tests du projet en une seule commande.
+\end{itemize}
+
+\section{Identification et correction des erreurs}
+
+Pendant le développement de ce projet, il arrive souvent qu'on rencontre des erreurs de segmentation (\textit{segmentation faults}). Ces erreurs se produisent lorsqu’un programme essaie d’accéder à une zone mémoire non valide ou mal gérée. Pour identifier et corriger ces problèmes, deux outils principaux nous ont beaucoup servis qui sont : \textbf{Valgrind} et \textbf{GDB}.
+
+\subsection{Valgrind : Identifier les problèmes de mémoire}
+
+Valgrind est un outil qui nous a aidé à détecter des erreurs de genre accès à des zones mémoire non valides.  
+
+Pour faire ceci, nous executons la commande suivante dans le terminal :  
+\begin{verbatim}
+valgrind ./project
+\end{verbatim}
+
+Après avoir lancé cette commande, Valgrind affiche un rapport qui explique les erreurs rencontrées, avec des informations sur les parties du code concernées.
+
+\subsection{GDB : Comprendre les erreurs pas à pas}
+
+GDB (\textit{GNU Debugger}) est un outil qui nous a permis de suivre l’exécution de notre programme ligne par ligne pour trouver exactement où l’erreur de segmentation se produit.  
+\begin{itemize}
+    \item Pour utiliser cet outil, nous executons dans le terminal la commande : \textbf{gdb ./project}
+
+    \item Une fois dans GDB, on exécute le programme avec la commande : \texttt{run}
+
+    \item Si une erreur de segmentation se produit, GDB montre l’endroit exact dans le code où ça s'est produit.
+
+    \item On a utilisé aussi la commande \texttt{backtrace} (ou \texttt{bt}) pour afficher les appels de fonctions avant l'erreur
+    
+Puis après identifier la fonction où se produit l'erreur, on peut suivre l'execution cette la fonction ligne par ligne pour comprendre son comportement et faciliter l'identification de l'erreur. Avec ces informations, il devient plus facile de comprendre pourquoi l’erreur a eu lieu et comment la corriger.
+
+Pour faire ceci, on identifie la fonction où se produit l'erreur (appelons la fonction\_erreur )et nous executons la commande : \textbf{break fonction\_erreur}
+
+\newpage
+
+\section{Achievements}
+
+\section*{Achievement 1}
+
+\subsection*{Description}
+
+L'objectif de cet achievement est de diversifier les configurations du jeu en proposant des plateaux de jeu variés. Cela permet de modifier les stratégies et d'introduire de nouvelles dynamiques dans les parties. 
+
+L'approche principale explorée consite à modifier la fonction \textbf{list\_neighbors\_normal} qui permet, à partir d'une position donnée dans le plateau du jeu, d'acceder à l'ensemble des voisins valides de cette positions, et les remplir dans un tableau de pointeurs, avec des pointeurs vers les positions des voisins selectionnés. Cette fonction utilise deux tableaux \textbf{dx} et \textbf{dy} de taille \textbf{MAX\_NEIGHBORS} définies comme suit : 
+\begin{lstlisting}[caption=Tableau dx et dy utilisés dans la fonction list_neighbors_normal]
+    static const int dx[MAX_NEIGHBORS] = {1, -1, 0, 0, 1, -1, 1, -1};
+    static const int dy[MAX_NEIGHBORS] = {0, 0, 1, -1, 1, -1, -1, 1};
+\end{lstlisting}
+
+Chaque élémént de ces tableaux permet de définir un déplacement donné suivant les cordonnées x et y puis accéder aux voisins dans les 8 directions.
+
+L'implémentation des autres fonction d"rivent dela fonction \textbf{list\_neighbors\_normal} décrite si-dessus en manipulant simplement les tableaux \textbf{dx} et \textbf{dy}, comme nous découvrons dans la suite.
+
+\subsection*{Implémentations des variantes}
+
+\subsubsection*{Plateau du jeu où les voisins sont accessibles à distance 2}
+Dans cette configuration, les voisins d'une position donnée sont définis comme les positions accessibles à une distance de 2. Ceci peut être raduit en termes d'algorithme de la même manière que la fonction \textbf{list\_neighbors\_normal} en une fonction \textbf{list\_neighbors\_distance\_2} qui manipule plutôt les tableaux \textbf{dx} et \textbf{dy} suivants : 
+\begin{lstlisting}[caption=Tableau dx et dy utilisés dans la fonction list_neighbors_distance_2]
+    static const int dx[MAX_NEIGHBORS] = {2, -2, 0, 0, 2, -2, 2, -2};
+    static const int dy[MAX_NEIGHBORS] = {0, 0, 2, -2, 2, -2, -2, 2};
+\end{lstlisting}
+
+\subsubsection*{Plateau de jeu de géométrie torique}
+Le plateau de jeu est transformé pour adopter une géométrie torique, où les bords opposés sont connectés. Par exemple, une position sur le bord gauche est directement voisine d'une position correspondante sur le bord droit.
+
+Pour implémenter cette version, appelée \textbf{list\_neighbors\_torique}, on ajoute une petite modification sur la fonction \textbf{list\_neighbors\_normal} dans la manière de gérer les cordonnées x et y pour l'accès aux voisins. Plutôt d'utiliser les déplacement x et y suivants, où p est le pointeurs vers la position concernée par la recherche des voisins : 
+\begin{lstlisting}[caption=Cordonnées x et y utilisés dans la fonction list_neighbors_torique]
+    int x = p->x + dx[i]; 
+    int y = p->y + dy[i]; 
+\end{lstlisting}
+
+On utilise plutôt les déplacement suivants :
+\begin{lstlisting}[caption=Cordonnées x et y utilisés dans la fonction list_neighbors_torique]
+    int x = (p->x + dx[i] + MAX_X) % MAX_X;  
+    int y = (p->y + dy[i] + MAX_Y) % MAX_Y; 
+\end{lstlisting}
+Cette opération permet de gérer les cas où \( p->x + dx[i] \) ou \( p->y + dy[i] \) devient négatif (par exemple, si un voisin est situé en dehors du plateau à gauche ou en bas). En ajoutant \( \text{MAX\_X} \) ou \( \text{MAX\_Y} \), on s'assure que les coordonnées restent positives avant de les réduire modulo.
+    
+L'utilisation de l'opérateur modulo permet de ramener les coordonnées dans les limites du plateau. Par exemple :  
+\begin{itemize}
+    \item Si \( p->x + dx[i] \) dépasse \( \text{MAX\_X} - 1 \), la position revient au début du plateau.  
+    \item Si \( p->x + dx[i] \) est négatif, l'ajout de \( \text{MAX\_X} \) suivi du modulo ramène la position au bon endroit valide dans le plateau du jeu.
+\end{itemize}
+    
+
+\subsubsection*{Plateau de jeu infernal}
+Dans cette version, un quart des positions du plateau est rendu invalide (on a choisi les positions d'abscisses et d'ordonnées impaires comme invalide dans ce cas). Cela introduit des obstacles et rend la manipulation de ces positions invalide dans tout le jeu.
+
+Ces modifications sont implémentées grâce à une fonction unique, \texttt{list\_neighbors}, qui adapte le comportement en fonction d'un paramètre \texttt{board\_type} passé au programme via l'option de ligne de commande \texttt{-c}.
+
+\subsection*{Utilisation de la fonction \texttt{init\_positions}}
+
+La sélection du type de plateau de jeu pose problème vu que la donnée qui permet de choisir le type du plateau du jeu, via l'option \texttt{-c} passée à l'exécutable, ne peut pas être amenée au fichier position.c en raison des inclusion et l'interdiction stricte de la modification du fichier position.h dans les consignes du projet. Donc pour résoudre ce problème, on envisage la déclaration d'une variable globale static nommée board\_type, qui est initialisée par l'appel de la fonction \texttt{init\_positions} tout au débuit du jeu, en fonction du choix de la configuration du plateau du jeu.
+
+\section*{Achievement 2}
+Cet achievement consiste à évaluer la répartition initiale des mines de ressources sur le plateau de jeu et à proposer une solution permettant d'optimiser leur placement. La répartition des ressources doit éviter les amas mal disposés et garantir qu'aucune mine de ressource ne soit inaccessible. Pour cela, deux algorithmes principaux sont proposés :
+
+\begin{itemize}
+    \item Un algorithme pour calculer le coût de la répartition initiale des ressources, basé sur les composantes connexes des mines.
+    \item Un algorithme permettant de placer les mines de manière optimisée, en minimisant le coût calculé précédemment.
+\end{itemize}
+
+\section*{Algorithmes utilisés}
+
+\subsection*{Exploration des composantes connexes}
+L'objectif de cette fonction est d'explorer une composante connexe de mines à partir d'une mine donnée, et de calculer la taille de cette amas.
+
+\begin{algorithm}[H]
+\SetAlgoLined
+Définition fonction \textbf{explore\_clusters}
+\\
+\KwIn{Une mine de resources, Tableau contenant les structure mine\_t des mines placés dans le plateau}
+\KwOut{La taille de la composante connexe de la mine donnée.}
+\BlankLine
+\If{$\text{Une mine est déja visitée}$} {
+    \Return{0}
+}
+$\text{Marquer la mine comme visitée} \gets 1$ \;
+$\text{taille} \gets 1$ \;
+$\text{voisins} \gets \text{obtenir\_voisins}(\text{mine\_courante})$ \;
+
+\For{chaque voisin dans la liste $\text{voisins}$}{
+    \If{$\text{voisin}$ est valide et non visité}{
+        \text{taille} $\gets$ \text{taille} + \text{explore\_cluster}(\text{voisin}, \text{mines}, \text{visité})\;
+    }
+}
+\Return{\text{taille}}
+\caption{Exploration d'une composante connexe}
+\end{algorithm}
+
+\section*{Analyse de l'algorithme \texttt{explore\_clusters}}
+
+\subsection*{Complexité temporelle}
+L'algorithme explore une composante connexe selon les relations de voisinage entre les mines. Voici les points principaux :
+\begin{itemize}
+    \item \textbf{Visite des mines} : Chaque mine est visitée \textbf{au plus une fois}.
+    \item \textbf{Obtention des voisins} : La fonction \texttt{obtenir\_voisins} est appelée pour chaque mine visitée. Si chaque mine a un degré moyen \(d\), cette opération coûte \(O(d)\).
+    \item \textbf{Récursivité} : L'algorithme effectue une exploration sur la composante connexe. Le coût total de l'amas est le carré du nombre de mines dans cette composante.
+\end{itemize}
+
+\subsection*{Preuves mathématiques}
+
+\paragraph*{Terminaison :} 
+Chaque mine est visitée au plus une fois, et la récursion ne se produit que pour des voisins non visités. L'algorithme termine donc après un nombre fini d'étapes.
+
+\paragraph*{Correction :}
+L'algorithme accumule la taille de la composante connexe en explorant chaque voisin valide et en marquant les mines comme visitées. Par récurrence :
+\begin{itemize}
+    \item \textbf{Base :} Si une mine n'a pas de voisins, elle forme une composante de taille \(1\), ce qui est correctement calculé par l'algorithme.
+    \item \textbf{Hérédité :} Si l'algorithme fonctionne pour toutes les mines explorées jusqu'à un voisin \(v\), alors, lorsque \(v\) est ajouté, l'appel récursif garantit que la taille de la composante connexe de \(v\) est correctement calculée et ajoutée.
+\end{itemize}
+\noindent Par induction, l'algorithme est correct.
+
+\subsection*{Calcul du coût des clusters}
+La fonction clusters\_size calcule le coût total des amas formés par les mines en appelant la fonction explore cluster sur chacun des mines du plateau du jeu. Si une composante est de taille supérieure ou égal à deux, elle est considérée dans coût total, sinon si une mine est seule, c'est à dire la taille de cette amas est 1, un considère le coût de placement de cette mine nul.
+
+\begin{algorithm}[H]
+\SetAlgoLined
+\KwIn{Tableau contenant les mines de toutes les positions.}
+\KwOut{Le coût total des amas des mines du plateau du jeu.}
+\BlankLine
+
+$\text{visité} \gets$ tableau de booléens initialisé à \text{faux}\;
+$\text{coût} \gets 0$\;
+\For{chaque mine $\text{mine}$ dans $\text{mines}$}{
+    \If{$\text{mine}$ n'a pas été visitée}{
+        $\text{taille\_cluster} \gets \text{explorer\_cluster}(\text{mine}, \text{mines}, \text{visité})$\;
+        \If{$\text{taille\_cluster} \geq 2$}{
+            $\text{coût} \gets \text{coût} + (\text{taille\_cluster})^2$\;
+        }
+    }
+}
+\Return{\text{coût}}
+\caption{Calcul du coût des clusters}
+\end{algorithm}
+
+\subsection*{Placement optimisé des mines}
+Cet algorithme place les mines de manière optimisée sur le plateau, en utilisant une approche aléatoire et en s'assurant que les mines sont placées de manière à éviter les positions invalides et à minimiser le coût des amas.
+
+Le principe de cette fonction est de placer les mines de resources dans le plateau du jeu aléatoirement en rendant toutes les positions voisines de cette mine invalide pour le placement des mines suivantes. Cette approche assure que toutes les mines placée dans le plateau de jeu ne forment pas d'amas entre eux et le coût de répartition des mines est dans ce cas nul.
+
+Mais un problème ce pose; Vu que le placement des mines est aléatoire, il se peut que les mines soient placés de manière à rendre le maximum de positions voisines invalides ( par exemple si une mine est placée au milieu du plateau du jeu, elle rend toutes ses 8 positions voisines invalides pour le placement des autres mines, alors qu'en plaçant un mine à la position (0, 0), elle ne rend que les 3 positions (0, 1), (1, 0) et (1, 1) invalides ) ce qui fais qu'il se peut qu'il soit impossible pour un seed donné, la répartition initiale des mines ne soit pas de coût nul, vu qu'on a pas pu placer toutes les mines comme voulu.
+
+Et donc pour assurer que le coût de répartition des mines reste le plus faible possible, on a implémenter un algorithme permettant dans le cas où on a pas pu placer toutes les mines de manière à ce que le coût soit nul, on passe à chercher à former que des amas de mines de taille 2, puis 3 si nécessaire ( si on peut plus placer de mines qui forment que des amas de taille 2) ainsi de suite.
+Cette approche de placement sera faite
+
+\newpage
+
+\section{Pseudo-code de la boucle de jeu et explication}
+
+Voici le pseudo-code décrivant la logique de la boucle principale du jeu et les fonctions principales impliquées :
+
+\begin{verbatim}
+fonction boucle_de_jeu()
+    init_board()
+    init_mines()
+    init_players()
+    faire NUM_ROUNDS fois
+        current_player = get_random_player()
+        tantque ((current_player a un employé disponible) et 
+                 (nombre de positions vides et valides du plateau
+                 du jeu > 0)) 
+                 faire  
+            place_employees_optimal()
+            si (current_player a les ressources nécessaires pour 
+                construire  un bâtiment et current_player choisi 
+                de construire)
+                build_building()
+            sinon
+                collect_resources()
+                activate_buildings()
+        current_player = next_player
+        reset_board()
+    show_winner()
+\end{verbatim}
+
+
+\subsection{Explications}
+init\_board initialise le plateau de jeu en réglant chaque case à un état vide. C’est une étape fondamentale pour préparer l’environnement.
+
+init\_mines place des mines aléatoirement sur le plateau, chaque mine étant associée à une ressource spécifique comme le bois ou le maïs. Ces mines deviennent des cibles stratégiques pour les joueurs.
+
+init\_players configure les joueurs avec leurs attributs de départ : un nombre déterminé de travailleurs, une quantité initiale de ressources, et une couleur pour les différencier.
+
+get\_random\_player sélectionne un joueur parmi ceux qui sont encore en jeu, garantissant une rotation aléatoire et équitable des tours.
+
+place\_employees\_optimal place un travailleur sur la position la plus stratégique du plateau.  
+L'algorithme parcourt toutes les cases vides, évalue les positions en fonction des ressources potentielles des cases voisines, et sélectionne la position qui maximise les opportunités pour le joueur.
+
+build\_building permet à un joueur de construire un bâtiment à proximité de l’un de ses travailleurs, à condition qu’il possède les ressources nécessaires et décide de le faire. Ces bâtiments offrent des avantages stratégiques comme des points ou des bonus de ressources.
+
+collect\_resources permet de récupérer les ressources des mines situées autour de la position du travailleur.
+
+activate\_buildings active les bâtiments adjacents, générant des avantages supplémentaires pour le joueur, comme des bonus ou des ressources supplémentaires.
+
+next\_player passe au joueur suivant, en sautant ceux qui sont éliminés pour maintenir le jeu fluide.
+
+reset\_board réinitialise l’état du plateau pour le prochain tour. Les travailleurs retournent à leur état initial, et les joueurs paient les coûts d’entretien.
+
+show\_winner détermine et affiche le joueur gagnant après la fin de la partie, en fonction des performances globales.
+
+\section*{\textbf{\large Architecture des includes des fichiers dans le répetrtoire src}}
+
+\begin{tikzpicture}[node distance=3cm, auto]
+
+    \node [block] (color) {color.h};
+    \node [block, right of=color, node distance=5cm] (position) {position.h};
+    \node [block, right of=position, node distance=5cm] (resources) {resources.h};
+
+    \node [block, below of=position, node distance=2cm, minimum height=0em, minimum width=0em, draw=none, fill=none] (split) {};
+
+    \node [block, left of=split, node distance=3cm, below of=split, node distance=1.5cm] (worker) {worker.h};
+    \node [block, right of=split, node distance=3cm, below of=split, node distance=1.5cm] (building) {building.h};
+
+    \node [block, below of=split, node distance=4.5cm] (player) {player.h};
+    \node [block, below of=player, node distance=3cm] (board) {board.h};
+
+    \draw [arrow] (color) |- (split);
+    \draw [arrow] (position) -- (split);
+    \draw [arrow] (resources) |- (split);
+
+    \draw [arrow] (split) -| (worker);
+    \draw [arrow] (split) -| (building);
+
+    \draw [arrow] (worker) -- ++(0,-1.5) -| (player);
+    \draw [arrow] (building) -- ++(0,-1.5) -| (player);
+
+    \draw [arrow] (player) -- (board);
+
+\end{tikzpicture}
+
+\end{center}
+
+\section{Organisation des Dépendances}
+
+Les fichiers \texttt{.h} du projet suivent une hiérarchie claire et organisée pour gérer les dépendances entre les objets du jeu et les inclusions des fichiers sources.
+
+\subsection{Base de la Hiérarchie}
+Les fichiers \texttt{color.h}, \texttt{position.h}, et \texttt{resource.h} se situent à la base. Ils définissent des éléments fondamentaux :
+\begin{itemize}
+    \item \texttt{color.h} : Gère les couleurs.
+    \item \texttt{position.h} : Gère les positions dans le plateau du jeu.
+    \item \texttt{resource.h} : Gère les ressources du jeu.
+\end{itemize}
+
+Les fichiers position.h et position.c sont des fichiers un peu différent des autres, vu que les consignes du projet interdit toute modification de position.h et oblige de définir la structure position\_t dans le fichier position.c, qui rend sa définition complète inaccessible aux autres fichiers, et qui impose l'utilisation des pointeurs et des fonctions implémentés dans position.c uniquement, pour manipuler les positions tout au long du projet.
+
+\subsection{Niveau Intermédiaire}
+Les fichiers \texttt{worker.h} et \texttt{building.h} dépendent des fichiers de base, et permettent de définir les objets worker et building ainsi que touotes les fonctions permettant leur manipulation dans le jeu
+
+\subsection{Haut de la Hiérarchie}
+\begin{itemize}
+    \item \texttt{player.h} inclut tous les fichiers d'avant, et permet de définir les joueurs du jeu et les gérer via les fonctions implémentés.
+    \item \texttt{board.h}, au sommet, orchestre tous les fichiers , qui inclue tous les fichiers cités précedemment, permettant la manipulation du plateau du jeu, ainsi que tous les mécanismes et les actions du jeu, et gérer les relations entre les différents objets implémentés précédement simuler le jeu et ses interactions.
+\end{itemize}
+
+\end{document}
